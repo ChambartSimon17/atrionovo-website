@@ -1,0 +1,70 @@
+---
+// A laptop, tablet or phone frame around an app screen
+// (the slot). Drawn in CSS, so it stays sharp and light.
+const { kind = "phone", class: className } = Astro.props;
+---
+
+<div class:list={["device", kind, className]}>
+  <div class="screen"><slot /></div>
+  {kind === "laptop" && <div class="base" />}
+</div>
+
+<style>
+  .device {
+    position: relative;
+  }
+
+  .screen {
+    background: var(--bg);
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .laptop {
+    background: #1c2421;
+    border-radius: 16px 16px 0 0;
+    padding: 10px;
+  }
+
+  .laptop .screen {
+    border-radius: 6px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .base {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    bottom: -14px;
+    height: 14px;
+    background: linear-gradient(#d3cec4, #b5afa4);
+    border-radius: 0 0 16px 16px;
+  }
+
+  .tablet {
+    background: #1c2421;
+    border-radius: 26px;
+    padding: 12px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+  }
+
+  .tablet .screen {
+    border-radius: 15px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .phone {
+    background: #1c2421;
+    border-radius: 34px;
+    padding: 8px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.22);
+  }
+
+  .phone .screen {
+    border-radius: 27px;
+    aspect-ratio: 9 / 18.5;
+    padding: 26px 12px 12px;
+  }
+</style>

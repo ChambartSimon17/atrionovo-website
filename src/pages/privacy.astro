@@ -1,0 +1,56 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../site.js";
+---
+
+<Legal
+  title="Privacyverklaring"
+  description="Hoe AtrioNovo omgaat met de gegevens van bezoekers, zaken en hun klanten."
+  updated="november 2026"
+>
+  <p>
+    {company.name}{company.address && `, ${company.address}`}{company.enterpriseNumber && `, ondernemingsnummer ${company.enterpriseNumber}`}
+    is verantwoordelijk voor deze website en voor de AtrioNovo-app. Vragen over je gegevens stel je aan
+    <a href={`mailto:${company.email}`}>{company.email}</a>.
+  </p>
+
+  <h2>Bezoekers van deze website</h2>
+  <p>
+    Vraag je een demo aan, dan bewaren we je naam, je zaak, je e-mailadres, je telefoonnummer en je bericht, om je
+    te contacteren over AtrioNovo. We bewaren die gegevens tot twee jaar na ons laatste contact. Deze website
+    gebruikt geen advertentiecookies en volgt je niet.
+  </p>
+
+  <h2>Zaken die AtrioNovo gebruiken</h2>
+  <p>
+    Voor zaken met een account bewaren we de gegevens die nodig zijn om de app te laten werken: je account, de
+    gegevens van je zaak, je agenda en je instellingen. We gebruiken die alleen om de dienst te leveren, te
+    factureren en ondersteuning te geven.
+  </p>
+
+  <h2>De klanten van die zaken</h2>
+  <p>
+    Wanneer een klant een zaak belt of online boekt, verwerkt AtrioNovo die gegevens (naam, telefoonnummer, e-mail,
+    de boeking en, bij een oproep, het gesprek en een samenvatting) in opdracht van die zaak. De zaak is dan
+    verantwoordelijk voor die gegevens; AtrioNovo is verwerker en gebruikt ze voor niets anders.
+  </p>
+
+  <h2>Met wie we gegevens delen</h2>
+  <p>We werken met deze dienstverleners, die gegevens alleen voor ons verwerken:</p>
+  <ul>
+    <li>Render (hosting en database, in Frankfurt, Duitsland)</li>
+    <li>Vapi (de telefonie en spraak van de AI-receptionist)</li>
+    <li>Resend (versturen van e-mails, zoals kastickets en facturen)</li>
+    <li>Stripe (betalingen, rechtstreeks op het account van de zaak)</li>
+    <li>Google Workspace (onze eigen e-mail)</li>
+  </ul>
+  <p>Waar een dienstverlener gegevens buiten de Europese Unie verwerkt, gebeurt dat met de standaardcontractbepalingen van de Europese Commissie.</p>
+
+  <h2>Je rechten</h2>
+  <p>
+    Je kan je gegevens inkijken, laten verbeteren of laten wissen, en je kan bezwaar maken tegen het gebruik
+    ervan. Mail ons op <a href={`mailto:${company.email}`}>{company.email}</a>. Ben je het niet eens met hoe we
+    met je gegevens omgaan, dan kan je een klacht indienen bij de Gegevensbeschermingsautoriteit
+    (<a href="https://www.gegevensbeschermingsautoriteit.be">gegevensbeschermingsautoriteit.be</a>).
+  </p>
+</Legal>

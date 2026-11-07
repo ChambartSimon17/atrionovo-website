@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtrioNovo website</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--p:#1F5F55;--p2:#174A42;--ps:#E3EEEA;--pb:#B9D5CB;--bg:#F6F4EF;--b:#E4E0D8;--sm:#EFECE6;--t:#1C2421;--m:#5B6661;--sand:#F3ECDF;--ws:#FAEEDA;--w:#633806;--dark:#16211E}
+*{box-sizing:border-box}
+body{margin:0;background:#D9D5CC;font-family:Inter,system-ui,sans-serif;color:var(--t)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.board{max-width:1320px;margin:28px auto;padding:0 16px}
+.board>h2{font-size:18px;font-weight:600;margin:40px 0 4px}
+.board>p{font-size:13.5px;color:#3d4642;margin:0 0 16px;line-height:1.6;max-width:900px}
+.page{background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.browser{height:34px;background:#ECE8E0;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--b)}
+.browser i{width:11px;height:11px;border-radius:50%;background:#D3CEC4;display:block}
+.browser span{margin-left:16px;font-size:12px;color:var(--m);background:#fff;border-radius:6px;padding:3px 14px}
+.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em}
+/* nav */
+nav{display:flex;align-items:center;gap:28px;padding:18px 32px;max-width:1240px;margin:0 auto}
+nav .links{display:flex;gap:24px;font-size:14px;color:var(--m);margin-left:24px}
+nav .links b{color:var(--t);font-weight:500}
+nav .right{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--p);color:#fff;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--t);border:1px solid var(--b)}
+.btn.light{background:#fff;color:var(--p)}
+/* logo */
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.3px}
+.logo svg{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:40px 32px 70px;max-width:1240px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--p);background:var(--ps);border-radius:999px;padding:6px 12px}
+.hero h1{font-size:60px;line-height:1.02;margin:18px 0 18px;font-weight:600}
+.hero p.lead{font-size:18px;line-height:1.55;color:var(--m);margin:0 0 26px;max-width:520px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:540px}
+.door{background:#fff;border:1px solid var(--b);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--t)}
+.door .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.door b{display:block;font-size:15px}
+.door small{color:var(--m);font-size:12.5px}
+.door .ti-arrow-right{margin-left:auto;color:var(--m)}
+.trust{display:flex;gap:18px;margin-top:22px;font-size:12.5px;color:var(--m)}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust i{color:var(--p)}
+/* devices */
+.stage{position:relative;height:500px}
+.laptop{position:absolute;right:-10px;top:20px;width:500px}
+.laptop .screen{background:#1C2421;border-radius:14px 14px 0 0;padding:10px}
+.laptop .base{height:14px;background:linear-gradient(#cfcac0,#b9b3a8);border-radius:0 0 14px 14px;margin:0 -24px}
+.app{background:var(--bg);border-radius:6px;overflow:hidden;font-size:10px}
+.phone{position:absolute;left:-40px;bottom:0;width:180px;background:#1C2421;border-radius:32px;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.phone .app{border-radius:25px;height:370px;padding:22px 12px 10px}
+.call{position:absolute;right:30px;bottom:30px;background:#fff;border:1px solid var(--b);border-radius:16px;padding:12px 14px;width:250px;box-shadow:0 18px 40px rgba(0,0,0,.12);font-size:12px}
+.mini-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid var(--b);margin-bottom:5px}
+.tag{font-size:8.5px;font-weight:600;border-radius:999px;padding:2px 7px}
+/* sections */
+section{padding:70px 0}
+.sec-title{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:600}
+.sec-sub{font-size:16.5px;color:var(--m);line-height:1.6;max-width:640px;margin:0 0 36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:#fff;border:1px solid var(--b);border-radius:20px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--ps);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--m);font-size:14px;line-height:1.55}
+.dark{background:var(--dark);color:#EAF1EE}
+.dark .sec-sub{color:#A9BDB6}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{border:1px solid #2C3B37;border-radius:18px;padding:20px;background:#1B2925}
+.step b{display:block;font-size:15px;margin:10px 0 4px}
+.step span{font-size:13.5px;color:#A9BDB6;line-height:1.5}
+.num{width:28px;height:28px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sector{border-radius:24px;padding:34px;position:relative;overflow:hidden;min-height:330px}
+.sector h3{font-size:30px;margin:12px 0 10px;font-weight:600}
+.sector ul{list-style:none;padding:0;margin:0 0 22px;font-size:14.5px;line-height:2}
+.sector li i{margin-right:8px}
+.quote{background:#fff;border:1px solid var(--b);border-radius:20px;padding:26px}
+.quote p{font-size:17px;line-height:1.55;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.stat{background:#fff;border:1px solid var(--b);border-radius:18px;padding:20px}
+.stat b{font-size:30px;display:block;color:var(--p)}
+.stat span{font-size:13px;color:var(--m)}
+.cta{background:var(--p);color:#fff;border-radius:28px;padding:48px;display:flex;align-items:center;gap:30px}
+.cta h3{font-size:36px;margin:0 0 8px;font-weight:600}
+.cta p{margin:0;color:#CFE3DC;font-size:16px}
+footer{padding:40px 32px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px;font-size:13.5px;color:var(--m)}
+footer b{color:var(--t);display:block;margin-bottom:8px}
+footer div{line-height:2}
+/* logo board */
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lcard{background:#fff;border-radius:18px;padding:26px;text-align:center}
+.lcard .mark{height:120px;display:flex;align-items:center;justify-content:center}
+.lcard h4{margin:12px 0 4px;font-size:15px}
+.lcard p{margin:0;font-size:12.5px;color:var(--m);line-height:1.5}
+.lrow{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.lrow div{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.note{background:#fff;border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.6}
+.note b{display:block;margin-bottom:4px}
+.note.q{background:var(--ps)}
+</style>
+</head>
+<body>
+
+<!-- ============ Shared SVG logo symbols ============ -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <!-- Concept A: Atrium (an arch/doorway with a new-day dot) -->
+  <symbol id="logoA" viewBox="0 0 48 48">
+   <rect width="48" height="48" rx="13" fill="#1F5F55"/>
+   <path d="M14 36V22a10 10 0 0 1 20 0v14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+   <path d="M21 36v-8a3 3 0 0 1 6 0v8" fill="none" stroke="#8FB9A8" stroke-width="3.2" stroke-linecap="round"/>
+   <circle cx="34" cy="13" r="3.2" fill="#D9C6A5"/>
+  </symbol>
+  <!-- Concept B: Open 'a' that is also a speech bubble -->
+  <symbol id="logoB" viewBox="0 0 48 48">
+   <rect width="48" height="48" rx="24" fill="#1F5F55"/>
+   <path d="M33 33V22.5a9 9 0 1 0-9 9h4" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+   <path d="M33 33l3.5 3.5" stroke="#D9C6A5" stroke-width="4.2" stroke-linecap="round"/>
+  </symbol>
+  <!-- Concept C: Two interlocking time slots forming an N/A -->
+  <symbol id="logoC" viewBox="0 0 48 48">
+   <rect width="48" height="48" rx="13" fill="#F3ECDF"/>
+   <rect x="11" y="12" width="10" height="24" rx="5" fill="#1F5F55"/>
+   <rect x="27" y="12" width="10" height="24" rx="5" fill="#8FB9A8"/>
+   <path d="M16 17l16 14" stroke="#F3ECDF" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="board">
+
+<h2>Mijn aanpak in het kort</h2>
+<p>Eén merk, twee duidelijke ingangen. De homepage blijft neutraal en laat je meteen kiezen: <b>restaurant</b> of <b>massage &amp; wellness</b>. Elke sector heeft een eigen pagina met eigen woorden, beelden en voorbeelden (couverts en tafels tegenover behandelingen en kamers). Advertenties en Google leiden rechtstreeks naar de juiste sectorpagina, zodat een restaurantuitbater nooit massages ziet, en omgekeerd. Later voeg je gewoon een derde deur toe (kappers, fysio…).</p>
+
+<div class="notes" style="margin-bottom:10px">
+<div class="note"><b>Pagina's</b>Home · Restaurants · Massage &amp; wellness · Prijzen · Demo aanvragen · Over ons / contact · Inloggen (naar de app) · Privacy &amp; voorwaarden. In het Nederlands, daarna Frans en Engels.</div>
+<div class="note"><b>Toestellen in beeld</b>Ja, maar spaarzaam: één laptop + gsm in de hero en per sectorpagina één iPad of gsm met hun eigen scherm (tafelplan of kamers). Ik teken ze na in HTML in onze huisstijl, dus scherp, licht en makkelijk aan te passen.</div>
+<div class="note"><b>Techniek</b>Een snelle statische site (Astro), gratis te hosten (bv. Cloudflare Pages of Render), atrionovo.com wijst ernaar. Een formulier "Demo aanvragen" stuurt een mail naar jou via Resend, dat we al hebben.</div>
+</div>
+
+<!-- ======================= HOMEPAGE ======================= -->
+<h2>1 · Homepage</h2>
+<p>De hero spreekt over "je zaak" en "je gasten of klanten", nooit over één sector. De twee deuren staan meteen in beeld.</p>
+
+<div class="page">
+<div class="browser"><i></i><i></i><i></i><span>atrionovo.com</span></div>
+
+<nav>
+ <div class="logo"><svg width="34" height="34"><use href="#logoA"/></svg>AtrioNovo</div>
+ <div class="links"><b>Restaurants</b><b>Massage &amp; wellness</b><span>Prijzen</span><span>Over ons</span></div>
+ <div class="right"><span style="color:var(--m)">Inloggen</span><a class="btn">Demo aanvragen</a></div>
+</nav>
+
+<div class="hero">
+ <div>
+  <span class="eyebrow"><i class="ti ti-sparkles"></i> AI-receptionist die 24/7 opneemt</span>
+  <h1 class="serif">Je telefoon neemt op.<br>Je agenda vult zich.</h1>
+  <p class="lead">AtrioNovo beantwoordt elke oproep, boekt meteen in je agenda en regelt de rest: online boeken, je team, afrekenen en facturen. Zodat jij je kan focussen op je gasten.</p>
+  <div class="doors">
+   <a class="door"><span class="ic" style="background:var(--sand);color:var(--w)"><i class="ti ti-tools-kitchen-2"></i></span><span><b>Voor restaurants</b><small>Reservaties, tafelplan</small></span><i class="ti ti-arrow-right"></i></a>
+   <a class="door"><span class="ic" style="background:var(--ps);color:var(--p)"><i class="ti ti-leaf"></i></span><span><b>Voor massage &amp; wellness</b><small>Afspraken, team, kassa</small></span><i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="trust"><span><i class="ti ti-language"></i> NL · FR · EN</span><span><i class="ti ti-map-pin"></i> Gemaakt in België</span><span><i class="ti ti-shield-check"></i> Data in de EU</span></div>
+ </div>
+
+ <div class="stage">
+  <div class="laptop"><div class="screen"><div class="app" style="padding:14px 16px;height:300px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="color:var(--m)">Vrijdag 6 november</div><div style="font-size:16px;font-weight:600">Goedenavond</div></div><span class="tag" style="background:var(--ps);color:var(--p)">AI actief</span></div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0">
+    <div style="background:var(--p);color:#fff;border-radius:9px;padding:8px"><div style="opacity:.8">Vandaag</div><b style="font-size:15px">48</b></div>
+    <div style="background:#fff;border:1px solid var(--b);border-radius:9px;padding:8px"><div style="color:var(--m)">Door AI</div><b style="font-size:15px">19</b></div>
+    <div style="background:#fff;border:1px solid var(--b);border-radius:9px;padding:8px"><div style="color:var(--m)">Online</div><b style="font-size:15px">12</b></div>
+    <div style="background:#fff;border:1px solid var(--b);border-radius:9px;padding:8px"><div style="color:var(--m)">Gemist</div><b style="font-size:15px">0</b></div>
+   </div>
+   <div class="mini-row"><b>19:00</b><span style="flex:1">Familie Peeters · 4</span><span class="tag" style="background:var(--ps);color:var(--p)">via AI</span></div>
+   <div class="mini-row"><b>19:15</b><span style="flex:1">Lien Wouters · 2</span><span class="tag" style="background:#E6F1FB;color:#0C447C">online</span></div>
+   <div class="mini-row"><b>19:30</b><span style="flex:1">Jonas De Smet · 6</span><span class="tag" style="background:var(--ps);color:var(--p)">via AI</span></div>
+   <div class="mini-row"><b>20:00</b><span style="flex:1">Sarah Claes · 2</span><span class="tag" style="background:#F1EFE8;color:#444441">app</span></div>
+  </div></div><div class="base"></div></div>
+
+  <div class="phone"><div class="app">
+   <div style="font-size:13px;font-weight:600;margin-bottom:8px">Gesprekken</div>
+   <div class="mini-row" style="flex-direction:column;align-items:flex-start;gap:2px"><b>+32 470 12 34 56</b><span style="color:var(--m)">Tafel voor 4 om 19u geboekt</span><span class="tag" style="background:var(--ps);color:var(--p)">Geboekt · 1:42</span></div>
+   <div class="mini-row" style="flex-direction:column;align-items:flex-start;gap:2px"><b>Marie Dupont</b><span style="color:var(--m)">Vraagt naar glutenvrij menu</span><span class="tag" style="background:var(--ws);color:var(--w)">Terugbellen</span></div>
+   <div class="mini-row" style="flex-direction:column;align-items:flex-start;gap:2px"><b>+32 495 88 77 66</b><span style="color:var(--m)">Afspraak verplaatst naar za</span><span class="tag" style="background:var(--ps);color:var(--p)">Gewijzigd · 0:58</span></div>
+  </div></div>
+
+  <div class="call"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center"><i class="ti ti-phone"></i></span><b>Inkomende oproep · 22:41</b></div><div style="color:var(--m);line-height:1.5">"Goedenavond, u spreekt met de receptie. Voor hoeveel personen mag ik noteren?"</div></div>
+ </div>
+</div>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <h2 class="sec-title serif">Alles van je receptie, in één app</h2>
+  <p class="sec-sub">Of je nu tafels of behandelingen verkoopt: dezelfde basis, aangepast aan jouw zaak.</p>
+  <div class="grid3">
+   <div class="feat"><div class="ic"><i class="ti ti-phone-call"></i></div><h3>AI-receptionist</h3><p>Neemt dag en nacht op in het Nederlands, Frans en Engels, boekt, verplaatst en annuleert. Wat hij niet weet, zet hij klaar om terug te bellen.</p></div>
+   <div class="feat"><div class="ic"><i class="ti ti-calendar-event"></i></div><h3>Agenda en online boeken</h3><p>Eén agenda voor telefoon, website en walk-ins. Nooit dubbel geboekt, altijd met de juiste tafel, kamer of therapeut.</p></div>
+   <div class="feat"><div class="ic"><i class="ti ti-receipt-euro"></i></div><h3>Afrekenen en facturen</h3><p>QR-betaling, kaartterminal of cash. Kasticket of factuur met btw voor zakelijke klanten, klaar voor je boekhouder.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="wrap">
+  <h2 class="sec-title serif">Zo werkt een oproep</h2>
+  <p class="sec-sub">Je klanten bellen zoals altijd. Het verschil: er wordt altijd opgenomen.</p>
+  <div class="steps">
+   <div class="step"><span class="num">1</span><b>De klant belt</b><span>Op je gewone nummer, ook om 23u of tijdens de drukte.</span></div>
+   <div class="step"><span class="num">2</span><b>AtrioNovo neemt op</b><span>Vriendelijk, in de taal van de klant, met jouw openingsuren en aanbod.</span></div>
+   <div class="step"><span class="num">3</span><b>Meteen geboekt</b><span>Alleen op momenten die echt vrij zijn. De klant krijgt een bevestiging.</span></div>
+   <div class="step"><span class="num">4</span><b>Jij ziet alles</b><span>Melding op je gsm, het gesprek in de app, terugbellen waar nodig.</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2 class="sec-title serif">Gemaakt voor jouw zaak</h2>
+  <p class="sec-sub">Kies je sector. Je ziet alleen wat voor jou telt.</p>
+  <div class="split">
+   <div class="sector" style="background:var(--sand)">
+    <span class="eyebrow" style="background:#fff;color:var(--w)"><i class="ti ti-tools-kitchen-2"></i> Restaurants</span>
+    <h3 class="serif">Elke tafel bezet, geen gemiste oproep</h3>
+    <ul><li><i class="ti ti-check" style="color:var(--w)"></i>Reservaties via telefoon, website en Google</li><li><i class="ti ti-check" style="color:var(--w)"></i>Tafelplan met live status per zaal</li><li><i class="ti ti-check" style="color:var(--w)"></i>Walk-ins, no-shows en vaste gasten</li></ul>
+    <a class="btn" style="background:var(--w)">Bekijk voor restaurants <i class="ti ti-arrow-right"></i></a>
+   </div>
+   <div class="sector" style="background:var(--ps)">
+    <span class="eyebrow" style="background:#fff"><i class="ti ti-leaf"></i> Massage &amp; wellness</span>
+    <h3 class="serif">Rust in je agenda, tijd voor je klanten</h3>
+    <ul><li><i class="ti ti-check" style="color:var(--p)"></i>Afspraken met de juiste therapeut en kamer</li><li><i class="ti ti-check" style="color:var(--p)"></i>Roosters, afwezigheden en prikklok</li><li><i class="ti ti-check" style="color:var(--p)"></i>Afrekenen, fooien en facturen</li></ul>
+    <a class="btn">Bekijk voor salons <i class="ti ti-arrow-right"></i></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="cta"><div style="flex:1"><h3 class="serif">Hoor zelf hoe het klinkt</h3><p>Bel onze demo-lijn of plan 20 minuten met ons. We zetten je zaak op in één dag.</p></div><a class="btn light">Demo aanvragen <i class="ti ti-arrow-right"></i></a></div>
+ </div>
+</section>
+
+<footer>
+ <div><div class="logo" style="margin-bottom:10px"><svg width="30" height="30"><use href="#logoA"/></svg>AtrioNovo</div>De AI-receptionist en boekingsapp voor Belgische zaken.<br>hallo@atrionovo.com</div>
+ <div><b>Product</b>Restaurants<br>Massage &amp; wellness<br>Prijzen</div>
+ <div><b>Bedrijf</b>Over ons<br>Contact<br>Inloggen</div>
+ <div><b>Juridisch</b>Privacy<br>Voorwaarden<br>Cookies</div>
+</footer>
+</div>
+
+<!-- ======================= SECTOR PAGES ======================= -->
+<h2>2 · De twee sectorpagina's</h2>
+<p>Zelfde opbouw, volledig andere woorden en beelden. De restaurantpagina gebruikt zand- en terracottatinten en spreekt over couverts, zalen en tafels. De salonpagina blijft groen en rustig, en spreekt over behandelingen, therapeuten en kamers. Het andere type zaak wordt er niet vermeld, alleen een klein linkje "Ander type zaak?" onderaan.</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+
+<div class="page">
+<div class="browser"><i></i><i></i><i></i><span>atrionovo.com/restaurants</span></div>
+<nav style="padding:14px 22px"><div class="logo" style="font-size:16px"><svg width="28" height="28"><use href="#logoA"/></svg>AtrioNovo <span style="font-size:11px;color:var(--w);background:var(--sand);border-radius:999px;padding:3px 8px;font-weight:600">Restaurants</span></div><div class="right"><a class="btn" style="padding:8px 14px;font-size:12.5px;background:var(--w)">Demo</a></div></nav>
+<div style="padding:10px 26px 30px">
+ <h1 class="serif" style="font-size:36px;line-height:1.05;margin:6px 0 10px">Volle zaal.<br>Zonder de telefoon op te nemen.</h1>
+ <p style="color:var(--m);font-size:14px;line-height:1.55;margin:0 0 16px">De AI neemt reservaties aan tijdens de service, plaatst ze aan de juiste tafel en houdt je zaal in balans.</p>
+ <div style="background:#1E2A27;border-radius:16px;padding:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+  <div style="aspect-ratio:1;border-radius:50%;background:#9CC3B5;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#103F37">T1</div>
+  <div style="aspect-ratio:1;border-radius:10px;background:#2F7A6C;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff">T2</div>
+  <div style="aspect-ratio:1;border-radius:10px;background:#F0C978;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#5A3504">T3</div>
+  <div style="aspect-ratio:1;border-radius:50%;background:#E9E4DA;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#3B3F3C">T4</div>
+  <div style="aspect-ratio:1;border-radius:10px;background:#2F7A6C;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff">T5</div>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;font-size:12px">
+  <div class="feat" style="padding:12px"><b>Couverts</b><br><span style="color:var(--m)">per service</span></div>
+  <div class="feat" style="padding:12px"><b>No-shows</b><br><span style="color:var(--m)">per gast bijgehouden</span></div>
+  <div class="feat" style="padding:12px"><b>Vaste gasten</b><br><span style="color:var(--m)">allergieën, voorkeur</span></div>
+ </div>
+</div>
+</div>
+
+<div class="page">
+<div class="browser"><i></i><i></i><i></i><span>atrionovo.com/massage</span></div>
+<nav style="padding:14px 22px"><div class="logo" style="font-size:16px"><svg width="28" height="28"><use href="#logoA"/></svg>AtrioNovo <span style="font-size:11px;color:var(--p);background:var(--ps);border-radius:999px;padding:3px 8px;font-weight:600">Massage &amp; wellness</span></div><div class="right"><a class="btn" style="padding:8px 14px;font-size:12.5px">Demo</a></div></nav>
+<div style="padding:10px 26px 30px">
+ <h1 class="serif" style="font-size:36px;line-height:1.05;margin:6px 0 10px">Jij masseert.<br>Wij nemen de telefoon op.</h1>
+ <p style="color:var(--m);font-size:14px;line-height:1.55;margin:0 0 16px">Ook als je handen bezet zijn: de AI boekt de juiste behandeling bij een vrije therapeut, in een vrije kamer.</p>
+ <div style="background:#fff;border:1px solid var(--b);border-radius:16px;padding:12px;font-size:12px">
+  <div style="display:grid;grid-template-columns:60px repeat(5,1fr);gap:4px;align-items:center">
+   <span></span><b style="text-align:center;color:var(--m)">ma</b><b style="text-align:center;color:var(--m)">di</b><b style="text-align:center;color:var(--m)">wo</b><b style="text-align:center;color:var(--m)">do</b><b style="text-align:center;color:var(--m)">vr</b>
+   <b>Noi</b><span style="background:var(--ps);color:var(--p);border-radius:6px;text-align:center;padding:5px 0">10–18</span><span style="background:var(--ps);color:var(--p);border-radius:6px;text-align:center;padding:5px 0">10–18</span><span style="border:1px dashed var(--b);border-radius:6px;text-align:center;padding:5px 0;color:#B7B2A8">–</span><span style="background:var(--ps);color:var(--p);border-radius:6px;text-align:center;padding:5px 0">12–20</span><span style="background:var(--ps);color:var(--p);border-radius:6px;text-align:center;padding:5px 0">10–16</span>
+   <b>Ploy</b><span style="background:#FCEBEB;color:#A32D2D;border-radius:6px;text-align:center;padding:5px 0">Ziek</span><span style="background:#FCEBEB;color:#A32D2D;border-radius:6px;text-align:center;padding:5px 0">Ziek</span><span style="background:var(--ps);color:var(--p);border-radius:6px;text-align:center;padding:5px 0">10–18</span><span style="background:var(--ps);color:var(--p);border-radius:6px;text-align:center;padding:5px 0">10–18</span><span style="background:var(--ps);color:var(--p);border-radius:6px;text-align:center;padding:5px 0">10–18</span>
+  </div>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;font-size:12px">
+  <div class="feat" style="padding:12px"><b>Roosters</b><br><span style="color:var(--m)">en afwezigheden</span></div>
+  <div class="feat" style="padding:12px"><b>Prikklok</b><br><span style="color:var(--m)">pincode + foto</span></div>
+  <div class="feat" style="padding:12px"><b>Afrekenen</b><br><span style="color:var(--m)">fooi, factuur</span></div>
+ </div>
+</div>
+</div>
+
+</div>
+
+<!-- ======================= LOGO ======================= -->
+<h2>3 · Logo: drie richtingen</h2>
+<p><b>AtrioNovo</b> = <i>atrium</i> (de ontvangsthal, de receptie van een huis) + <i>novo</i> (nieuw). Een nieuwe manier van ontvangen. Daar haal ik de logo's uit. Alle drie werken klein (app-icoon, favicon) en in de kleuren van de app.</p>
+<div class="logos">
+ <div class="lcard"><div class="mark"><svg width="110" height="110"><use href="#logoA"/></svg></div><h4>A · De deur</h4><p>Een boog als ingang van een atrium, met een kleinere deur erin: welkom. Het zandkleurige stipje is "nieuw", een ochtendzon. Rustig en warm, past bij restaurant én wellness.</p>
+ <div class="lrow"><div style="background:#1F5F55"><svg width="40" height="40"><use href="#logoA"/></svg></div><div style="background:#16211E"><svg width="40" height="40"><use href="#logoA"/></svg></div></div></div>
+ <div class="lcard"><div class="mark"><svg width="110" height="110"><use href="#logoB"/></svg></div><h4>B · Het gesprek</h4><p>Een kleine "a" die ook een tekstballon is: de receptionist die antwoordt. Duidelijker over de AI, iets technischer van uitstraling.</p>
+ <div class="lrow"><div style="background:#F6F4EF"><svg width="40" height="40"><use href="#logoB"/></svg></div><div style="background:#16211E"><svg width="40" height="40"><use href="#logoB"/></svg></div></div></div>
+ <div class="lcard"><div class="mark"><svg width="110" height="110"><use href="#logoC"/></svg></div><h4>C · De agenda</h4><p>Twee tijdsloten die samen een N vormen: plannen en boeken. Grafisch en modern, maar minder warm en minder "ontvangst".</p>
+ <div class="lrow"><div style="background:#1F5F55"><svg width="40" height="40"><use href="#logoC"/></svg></div><div style="background:#fff;border:1px solid #E4E0D8"><svg width="40" height="40"><use href="#logoC"/></svg></div></div></div>
+</div>
+
+<div class="notes" style="margin-top:22px">
+<div class="note q"><b>Mijn voorkeur: A, de deur</b>Het vertelt wat de naam betekent (atrium = ontvangst), werkt voor elk type zaak en blijft herkenbaar als klein app-icoon. Ik werk het daarna verder uit: woordmerk, varianten, app-icoon.</div>
+<div class="note"><b>Lettertype</b>Titels in Fraunces (warm, verfijnd: past bij horeca en wellness), tekst in Inter zoals de app. Kleuren: eucalyptusgroen, zand en een donkergroen voor contrast.</div>
+<div class="note"><b>Wat ik van jou nodig heb</b>Welk logo (A, B, C of een mix)? Heb je al echte klanten of cijfers voor citaten en statistieken? Komt er een demo-telefoonnummer? En prijzen tonen of "op aanvraag"?</div>
+</div>
+
+</div>
+</body>
+</html>

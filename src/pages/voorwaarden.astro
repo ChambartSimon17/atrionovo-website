@@ -1,0 +1,61 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../site.js";
+---
+
+<Legal
+  title="Algemene voorwaarden"
+  description="De voorwaarden van het AtrioNovo-abonnement."
+  updated="november 2026"
+>
+  <p>
+    Deze voorwaarden gelden voor het abonnement op AtrioNovo, aangeboden door {company.name}{company.address && `, ${company.address}`}{company.enterpriseNumber && `, ondernemingsnummer ${company.enterpriseNumber}`}.
+  </p>
+
+  <h2>1. De dienst</h2>
+  <p>
+    AtrioNovo is een app met een AI-receptionist, een agenda, online boeken en, naargelang het pakket, extra
+    functies zoals een tafelplan, roosters, afrekenen en facturen. Het abonnement geldt per vestiging.
+  </p>
+
+  <h2>2. Proefperiode en abonnement</h2>
+  <p>
+    Je kan AtrioNovo 14 dagen gratis proberen. Daarna loopt het abonnement per maand en wordt het telkens
+    verlengd, tot je het opzegt. Je kan opzeggen tegen het einde van elke maand. Betaal je per jaar, dan loopt het
+    abonnement per jaar.
+  </p>
+
+  <h2>3. Prijzen en betaling</h2>
+  <p>
+    De prijzen staan op <a href="/prijzen">atrionovo.com/prijzen</a>. Belminuten boven je pakket rekenen we aan
+    tegen het tarief op die pagina. Prijswijzigingen melden we minstens 30 dagen op voorhand.
+  </p>
+
+  <h2>4. Jouw verantwoordelijkheid</h2>
+  <p>
+    Je zorgt dat de gegevens van je zaak (openingsuren, aanbod, prijzen) kloppen. De AI-receptionist werkt met die
+    gegevens. Je blijft zelf verantwoordelijk voor je boekingen, je kastickets en facturen, en je boekhouding.
+  </p>
+
+  <h2>5. Beschikbaarheid</h2>
+  <p>
+    We doen ons best om AtrioNovo altijd beschikbaar te houden, maar kunnen geen ononderbroken werking beloven.
+    Gepland onderhoud melden we vooraf.
+  </p>
+
+  <h2>6. Aansprakelijkheid</h2>
+  <p>
+    Onze aansprakelijkheid is beperkt tot het bedrag dat je in de twaalf maanden vóór het schadegeval voor het
+    abonnement betaald hebt, behalve bij opzet of zware fout.
+  </p>
+
+  <h2>7. Gegevens</h2>
+  <p>
+    Hoe we met gegevens omgaan, lees je in onze <a href="/privacy">privacyverklaring</a>. Bij het einde van het
+    abonnement kan je je gegevens exporteren; daarna wissen we ze binnen 90 dagen, behalve wat we wettelijk moeten
+    bewaren.
+  </p>
+
+  <h2>8. Recht en geschillen</h2>
+  <p>Op deze voorwaarden is het Belgisch recht van toepassing.</p>
+</Legal>

@@ -1,0 +1,215 @@
+---
+import Base from "../layouts/Base.astro";
+import Device from "../components/Device.astro";
+import Screens from "../components/Screens.astro";
+import Icon from "../components/Icon.astro";
+import Conversation from "../components/Conversation.astro";
+import Plans from "../components/Plans.astro";
+import DemoCall from "../components/DemoCall.astro";
+
+const features = [
+  ["phone", "Afspraken per telefoon", "Ook als je handen vol olie zitten: de AI boekt de juiste behandeling bij een vrije therapeut, in een vrije kamer."],
+  ["globeLink", "Online boeken", "Een boekingspagina voor je website, verbonden met dezelfde agenda. Nooit dubbel geboekt."],
+  ["door", "Kamers en behandelingen", "Welke massage in welke kamer kan, wie ze geeft en hoe lang ze duurt. De agenda houdt er rekening mee."],
+  ["users", "Klantenkaarten", "Elke klant met zijn bezoeken, voorkeuren en notities. Je weet meteen wie er terugkomt."],
+  ["bell", "Meldingen", "Een melding op je gsm bij elke nieuwe boeking of wanneer iemand teruggebeld wil worden."],
+  ["chart", "Inzicht", "Omzet, bezetting van je kamers en therapeuten, en hoe je klanten boeken."],
+];
+---
+
+<Base
+  sector="massage"
+  title="Afspraken, team en kassa voor massagesalons"
+  description="Een AI-receptionist die afspraken boekt bij de juiste therapeut en kamer, roosters, afwezigheden en een prikklok, en afrekenen met kastickets en facturen. Voor massagesalons en wellness in België."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><Icon name="leaf" size={15} /> Voor massage &amp; wellness</span>
+        <h1 class="serif">Jij masseert.<br />Wij nemen de telefoon op.</h1>
+        <p class="lead">
+          AtrioNovo boekt elke oproep bij een vrije therapeut in een vrije kamer, regelt de roosters van je team en
+          rekent af na de behandeling. Zodat er rust is in je agenda en tijd voor je klanten.
+        </p>
+        <div class="buttons">
+          <a class="btn" href="/demo?sector=massage">Demo aanvragen</a>
+          <a class="btn ghost" href="#functies">Bekijk de functies</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <Device kind="tablet" class="tablet"><Screens screen="schedule" sector="massage" /></Device>
+        <Device kind="phone" class="phone"><Screens screen="checkout" sector="massage" /></Device>
+      </div>
+    </div>
+  </section>
+
+  <section id="functies" class="tight">
+    <div class="wrap">
+      <h2 class="section-title serif">Je salon, van boeking tot betaling</h2>
+      <p class="section-sub">Alles wat je nodig hebt om je agenda vol en je dag rustig te houden.</p>
+      <div class="grid-3">
+        {features.map(([icon, title, text]) => (
+          <div class="card">
+            <div class="icon"><Icon name={icon} /></div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2 class="section-title serif">Je team en je kassa, geregeld</h2>
+      <p class="section-sub">Wat een salon met meerdere therapeuten elke dag nodig heeft.</p>
+      <div class="team-grid">
+        <div class="card big">
+          <div class="icon"><Icon name="calendar" /></div>
+          <h3>Roosters en afwezigheden</h3>
+          <p>Een vaste week per therapeut, andere uren op een dag, ziek of verlof in één tik. De AI en je website boeken alleen wie echt werkt. Afspraken op een ziektedag geef je met één tik aan een vrije collega.</p>
+        </div>
+        <div class="card big">
+          <div class="icon"><Icon name="clock" /></div>
+          <h3>Prikklok met pincode en foto</h3>
+          <p>Een iPad aan de receptie: naam, eigen pincode, selfie, klaar. Je ziet wie er is, wie te laat kwam en hoeveel uren er gewerkt zijn, klaar voor de loonadministratie.</p>
+        </div>
+        <div class="card big">
+          <div class="icon"><Icon name="card" /></div>
+          <h3>Afrekenen en facturen</h3>
+          <p>Producten en fooi erbij, betalen met QR-code, je eigen terminal of cash. Een kasticket per mail, of een factuur met btw voor zelfstandigen die ze willen aftrekken.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title serif">Een receptionist die nooit een behandeling onderbreekt</h2>
+        <p class="section-sub">
+          De AI kent je behandelingen, je therapeuten en je kamers. Hij spreekt Nederlands, Frans en Engels, en
+          boekt alleen wat echt kan.
+        </p>
+        <ul class="check-list dark-list">
+          <li><Icon name="check" size={16} />Boekt, verplaatst en annuleert afspraken</li>
+          <li><Icon name="check" size={16} />Kiest zelf een vrije therapeut en kamer</li>
+          <li><Icon name="check" size={16} />Stelt een ander moment voor als het volzet is</li>
+          <li><Icon name="check" size={16} />Zet vragen die hij niet kan beantwoorden klaar om terug te bellen</li>
+        </ul>
+      </div>
+      <Conversation
+        lines={[
+          { from: "ai", text: "Goedemiddag, Lotus Spa. Waarmee kan ik u helpen?" },
+          { from: "caller", text: "Kan ik zaterdagochtend een Thaise massage van anderhalf uur boeken?" },
+          { from: "ai", text: "Zaterdag heb ik om tien uur of om half twaalf nog plaats voor een Thaise massage van 90 minuten. Wat past u?" },
+          { from: "caller", text: "Tien uur, graag." },
+          { from: "ai", text: "Genoteerd: zaterdag om tien uur, Thaise massage van 90 minuten. Tot dan!" },
+        ]}
+        note="Afspraak aangemaakt · kamer 2 · 0:54"
+      />
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <h2 class="section-title serif">Eenvoudige prijzen</h2>
+      <p class="section-sub">Per maand, per salon. Maandelijks opzegbaar, 14 dagen gratis proberen.</p>
+      <Plans sector="massage" />
+    </div>
+  </section>
+
+  <DemoCall sector="massage" />
+</Base>
+
+<style>
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(40px, 5.2vw, 60px);
+    line-height: 1.03;
+    margin: 18px 0;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .stage {
+    position: relative;
+    height: 460px;
+  }
+
+  .stage :global(.tablet) {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 86%;
+  }
+
+  .stage :global(.phone) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32%;
+  }
+
+  .tight {
+    padding-top: 40px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .big p {
+    font-size: 15.5px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .dark-list :global(svg) {
+    color: var(--sage);
+  }
+
+  .dark-list li {
+    font-size: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .split,
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stage {
+      height: 400px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .stage {
+      height: 300px;
+    }
+  }
+</style>

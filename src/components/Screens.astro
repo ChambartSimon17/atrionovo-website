@@ -1,0 +1,187 @@
+---
+// The app screens shown on the website, redrawn from the
+// app: the day overview, the call log, the floor plan of
+// a restaurant, the team schedule and the checkout of a
+// salon. Example names and numbers only.
+const { screen, sector = "restaurant" } = Astro.props;
+
+const restaurantRows = [
+  ["19:00", "Familie Peeters", "4 pers.", "AI"],
+  ["19:15", "Lien Wouters", "2 pers.", "Online"],
+  ["19:30", "Jonas De Smet", "6 pers.", "AI"],
+  ["20:00", "Sarah Claes", "2 pers.", "App"],
+  ["20:30", "Tom Janssens", "3 pers.", "AI"],
+];
+
+const salonRows = [
+  ["10:00", "Lien Wouters", "Thaise massage 90 min", "AI"],
+  ["11:00", "Sarah Claes", "Voetreflex 60 min", "Online"],
+  ["13:30", "An Peeters", "Hot stones 75 min", "AI"],
+  ["15:00", "Tom Janssens", "Sportmassage 60 min", "App"],
+  ["16:30", "Eva Maes", "Thaise massage 60 min", "AI"],
+];
+
+const rows = sector === "restaurant" ? restaurantRows : salonRows;
+
+const tables = [
+  { n: "T1", shape: "round", state: "seated" },
+  { n: "T2", shape: "square", state: "reserved" },
+  { n: "T3", shape: "square", state: "arriving" },
+  { n: "T4", shape: "round", state: "free" },
+  { n: "T5", shape: "long", state: "seated" },
+  { n: "T6", shape: "square", state: "free" },
+  { n: "T7", shape: "round", state: "reserved" },
+  { n: "T8", shape: "square", state: "seated" },
+];
+
+const schedule = [
+  { name: "Noi", days: ["10–18", "10–18", "–", "12–20", "10–16"] },
+  { name: "Ploy", days: ["Ziek", "Ziek", "10–18", "10–18", "10–18"] },
+  { name: "Mali", days: ["–", "12–20", "12–20", "Verlof", "Verlof"] },
+  { name: "Anong", days: ["14–20", "–", "9–13", "14–20", "14–20"] },
+];
+---
+
+{screen === "dashboard" && (
+  <div class="pad">
+    <div class="row between">
+      <div>
+        <div class="muted">Vrijdag 6 november</div>
+        <div class="h">{sector === "restaurant" ? "Goedenavond" : "Goedemiddag"}</div>
+      </div>
+      <span class="tag green">AI actief</span>
+    </div>
+    <div class="tiles">
+      <div class="tile primary"><span>{sector === "restaurant" ? "Couverts" : "Afspraken"}</span><b>{sector === "restaurant" ? "86" : "14"}</b></div>
+      <div class="tile"><span>Door AI</span><b>{sector === "restaurant" ? "19" : "6"}</b></div>
+      <div class="tile"><span>Online</span><b>{sector === "restaurant" ? "12" : "4"}</b></div>
+      <div class="tile"><span>Gemist</span><b>0</b></div>
+    </div>
+    {rows.map(([time, name, detail, source]) => (
+      <div class="item">
+        <b>{time}</b>
+        <span class="grow">{name} <span class="muted">· {detail}</span></span>
+        <span class:list={["tag", source === "AI" ? "green" : source === "Online" ? "blue" : "grey"]}>{source === "AI" ? "via AI" : source.toLowerCase()}</span>
+      </div>
+    ))}
+  </div>
+)}
+
+{screen === "calls" && (
+  <div>
+    <div class="h" style="margin-bottom:8px">Gesprekken</div>
+    <div class="call"><b>+32 470 12 34 56</b><span class="muted">{sector === "restaurant" ? "Tafel voor 4 om 19u geboekt" : "Thaise massage za 10u geboekt"}</span><span class="tag green">Geboekt · 1:42</span></div>
+    <div class="call"><b>Marie Dupont</b><span class="muted">{sector === "restaurant" ? "Vraagt naar een glutenvrij menu" : "Vraagt of er cadeaubonnen zijn"}</span><span class="tag sand">Terugbellen</span></div>
+    <div class="call"><b>+32 495 88 77 66</b><span class="muted">{sector === "restaurant" ? "Reservatie verplaatst naar 20u" : "Afspraak verplaatst naar dinsdag"}</span><span class="tag green">Gewijzigd · 0:58</span></div>
+    <div class="call"><b>Jan Vermeulen</b><span class="muted">Annuleert, ziek</span><span class="tag grey">Geannuleerd · 0:41</span></div>
+  </div>
+)}
+
+{screen === "floor" && (
+  <div class="floor">
+    <div class="row between light"><b>Zaal</b><span>21:05 · 62 couverts</span></div>
+    <div class="tables">
+      {tables.map((table) => (
+        <div class:list={["table", table.shape, table.state]}>{table.n}</div>
+      ))}
+    </div>
+    <div class="legend">
+      <span><i class="free"></i>Vrij</span><span><i class="reserved"></i>Gereserveerd</span><span><i class="arriving"></i>Komt eraan</span><span><i class="seated"></i>Aan tafel</span>
+    </div>
+  </div>
+)}
+
+{screen === "schedule" && (
+  <div class="pad">
+    <div class="row between"><div class="h">Team</div><span class="muted">9 – 13 november</span></div>
+    <div class="sched">
+      <span></span>{["ma", "di", "wo", "do", "vr"].map((day) => <b class="muted center">{day}</b>)}
+      {schedule.map((person) => (
+        <>
+          <b>{person.name}</b>
+          {person.days.map((value) => (
+            <span class:list={["cell", value === "Ziek" ? "sick" : value === "Verlof" ? "leave" : value === "–" ? "off" : "on"]}>{value}</span>
+          ))}
+        </>
+      ))}
+    </div>
+    <div class="warn">2 afspraken van Ploy vallen op ziektedagen · <u>Herplannen</u></div>
+  </div>
+)}
+
+{screen === "checkout" && (
+  <div>
+    <div class="h" style="margin-bottom:8px">Afrekenen</div>
+    <div class="box">
+      <div class="row between"><span>Thaise massage 90 min</span><b>€ 85,00</b></div>
+      <div class="row between"><span>Hot stones</span><b>€ 10,00</b></div>
+      <div class="muted" style="margin-top:6px">Fooi voor Noi</div>
+      <div class="tips"><span>Geen</span><span>5%</span><span class="on">10%</span><span>€ …</span></div>
+      <div class="row between total"><b>Totaal</b><b>€ 104,50</b></div>
+    </div>
+    <div class="muted" style="margin:8px 0 4px">Bewijs voor de klant</div>
+    <div class="seg"><span>Geen</span><span>Kasticket</span><span class="on">Factuur</span></div>
+    <div class="methods"><span class="on">QR-code</span><span>Terminal</span><span>Contant</span></div>
+    <div class="pay">QR-code tonen</div>
+  </div>
+)}
+
+<style>
+  .pad { padding: 14px 16px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .between { justify-content: space-between; }
+  .grow { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .muted { color: var(--muted); }
+  .center { text-align: center; }
+  .h { font-size: 15px; font-weight: 600; }
+  .tag { font-size: 9px; font-weight: 600; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+  .green { background: var(--primary-soft); color: var(--primary); }
+  .blue { background: #e6f1fb; color: #0c447c; }
+  .grey { background: #f1efe8; color: #444441; }
+  .sand { background: #faeeda; color: #633806; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .tile { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px; }
+  .tile span { display: block; color: var(--muted); font-size: 9.5px; }
+  .tile b { font-size: 15px; }
+  .tile.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .tile.primary span { color: rgba(255,255,255,.75); }
+
+  .item { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 6px 9px; margin-bottom: 5px; }
+
+  .call { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; margin-bottom: 5px; }
+
+  .floor { background: #1e2a27; height: 100%; padding: 14px 16px; color: #e9e4da; }
+  .light { color: #afc0b9; margin-bottom: 12px; }
+  .light b { color: #fff; font-size: 14px; }
+  .tables { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .table { aspect-ratio: 1.45; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; border-radius: 10px; }
+  .table.round { border-radius: 999px; }
+  .table.long { grid-column: span 2; aspect-ratio: auto; }
+  .free { background: #e9e4da; color: #3b3f3c; }
+  .reserved { background: #9cc3b5; color: #103f37; }
+  .arriving { background: #f0c978; color: #5a3504; }
+  .seated { background: #2f7a6c; color: #fff; }
+  .legend { display: flex; gap: 12px; margin-top: 14px; color: #afc0b9; font-size: 10px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+  .sched { display: grid; grid-template-columns: 48px repeat(5, 1fr); gap: 4px; align-items: center; margin-top: 10px; }
+  .cell { border-radius: 6px; padding: 5px 0; text-align: center; font-weight: 600; font-size: 10px; }
+  .cell.on { background: var(--primary-soft); color: var(--primary); }
+  .cell.off { border: 1px dashed var(--border); color: #b7b2a8; }
+  .cell.sick { background: #fcebeb; color: #a32d2d; }
+  .cell.leave { background: var(--sand-soft); color: #633806; }
+  .warn { margin-top: 10px; background: #faeeda; color: #633806; border-radius: 8px; padding: 7px 9px; font-weight: 500; }
+
+  .box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .box .row { padding: 2px 0; }
+  .tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px; }
+  .tips span, .seg span, .methods span { text-align: center; border: 1px solid var(--border); border-radius: 7px; padding: 4px 0; font-weight: 600; font-size: 9.5px; background: #fff; }
+  .tips .on, .methods .on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .total { border-top: 1px solid var(--divider); margin-top: 6px; padding-top: 6px !important; font-size: 12px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: #ece8e0; border-radius: 8px; padding: 3px; }
+  .seg span { border: 0; background: transparent; color: var(--muted); }
+  .seg .on { background: #fff; color: var(--text); }
+  .methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+  .pay { margin-top: 8px; background: var(--primary); color: #fff; border-radius: 9px; padding: 7px; text-align: center; font-weight: 600; }
+</style>

@@ -1,0 +1,325 @@
+/* ======================================================
+   AtrioNovo website: shared look
+   ======================================================
+   The colours of the app (Eucalyptus): green, sage, sand
+   on a warm off-white. Titles in Fraunces, text in Inter.
+
+   A sector page sets data-sector on <body>; the accent
+   colour follows it (restaurants: terracotta, massage:
+   green).
+   ====================================================== */
+
+:root {
+  --primary: #1f5f55;
+  --primary-dark: #174a42;
+  --primary-soft: #e3eeea;
+  --primary-border: #b9d5cb;
+  --sage: #8fb9a8;
+  --sand: #d9c6a5;
+  --sand-soft: #f3ecdf;
+  --terracotta: #8a4b22;
+  --terracotta-soft: #f6e9dc;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --border: #e4e0d8;
+  --divider: #efece6;
+  --text: #1c2421;
+  --muted: #5b6661;
+  --dark: #16211e;
+  --dark-muted: #a9bdb6;
+
+  --accent: var(--primary);
+  --accent-dark: var(--primary-dark);
+  --accent-soft: var(--primary-soft);
+
+  --radius: 20px;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body[data-sector="restaurant"] {
+  --accent: var(--terracotta);
+  --accent-dark: #6f3b19;
+  --accent-soft: var(--terracotta-soft);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grid and flex children may shrink below their content
+   (long words, device mockups). */
+.wrap > *,
+[class*="grid"] > * {
+  min-width: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.serif {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.lead {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn.ghost:hover {
+  background: var(--surface);
+}
+
+.btn.light {
+  background: #fff;
+  color: var(--accent);
+}
+
+/* Sections */
+
+section {
+  padding: 88px 0;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 0 40px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+.card .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.dark {
+  background: var(--dark);
+  color: #eaf1ee;
+}
+
+.dark .section-sub {
+  color: var(--dark-muted);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.check-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 5px 0;
+}
+
+.check-list svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+/* Call to action band */
+
+.cta {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 28px;
+  padding: 52px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.cta h2 {
+  font-size: clamp(28px, 3.5vw, 38px);
+  margin-bottom: 8px;
+}
+
+.cta p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+}
+
+/* Forms */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: 15px var(--sans);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+/* Small screens */
+
+@media (max-width: 900px) {
+  section {
+    padding: 64px 0;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,50 @@
+---
+import Base from "./Base.astro";
+
+// A plain text page (privacy, terms).
+const { title, description, updated } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <section class="legal">
+    <div class="wrap narrow">
+      <h1 class="serif">{title}</h1>
+      <p class="updated">Laatst bijgewerkt: {updated}</p>
+      <slot />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    padding: 64px 0 96px;
+  }
+
+  .narrow {
+    max-width: 760px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 4.5vw, 48px);
+    margin-bottom: 8px;
+  }
+
+  .updated {
+    color: var(--muted);
+    margin: 0 0 32px;
+  }
+
+  .legal :global(h2) {
+    font-size: 21px;
+    margin: 32px 0 8px;
+  }
+
+  .legal :global(p),
+  .legal :global(li) {
+    color: #36403c;
+  }
+
+  .legal :global(ul) {
+    padding-left: 20px;
+  }
+</style>

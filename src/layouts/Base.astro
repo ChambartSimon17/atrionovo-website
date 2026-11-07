@@ -1,0 +1,301 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import Icon from "../components/Icon.astro";
+
+// ======================================================
+// Base layout
+// ======================================================
+//
+// sector: undefined on the general pages, "restaurant" or
+// "massage" on a sector page. A sector page shows its own
+// badge next to the logo, its own links and its accent
+// colour; it never links to the other sector except for
+// a small "Ander type zaak?" in the footer.
+// ======================================================
+
+const {
+  title,
+  description,
+  sector,
+} = Astro.props;
+
+const demoHref = sector ? `/demo?sector=${sector}` : "/demo";
+
+const links = sector === "restaurant"
+  ? [
+      { href: "/restaurants#functies", label: "Functies" },
+      { href: "/restaurants#ai", label: "AI-receptionist" },
+      { href: "/prijzen?sector=restaurant", label: "Prijzen" },
+    ]
+  : sector === "massage"
+    ? [
+        { href: "/massage#functies", label: "Functies" },
+        { href: "/massage#team", label: "Team en kassa" },
+        { href: "/prijzen?sector=massage", label: "Prijzen" },
+      ]
+    : [
+        { href: "/restaurants", label: "Restaurants" },
+        { href: "/massage", label: "Massage & wellness" },
+        { href: "/prijzen", label: "Prijzen" },
+        { href: "/demo#contact", label: "Contact" },
+      ];
+
+const badge = sector === "restaurant" ? "Restaurants" : sector === "massage" ? "Massage & wellness" : null;
+const pageTitle = title ? `${title} · AtrioNovo` : "AtrioNovo · AI-receptionist en boekingsapp";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#1F5F55" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-sector={sector}>
+    <header class="header">
+      <nav class="wrap nav">
+        <a href={sector === "restaurant" ? "/restaurants" : sector === "massage" ? "/massage" : "/"} class="home" aria-label="AtrioNovo">
+          <Logo />
+          {badge && <span class="badge">{badge}</span>}
+        </a>
+
+        <div class="links">
+          {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        </div>
+
+        <div class="actions">
+          <a class="btn" href={demoHref}>Demo aanvragen</a>
+        </div>
+
+        <details class="mobile">
+          <summary aria-label="Menu"><Icon name="menu" size={24} /></summary>
+          <div class="sheet">
+            {links.map((link) => <a href={link.href}>{link.label}</a>)}
+            <a class="btn" href={demoHref}>Demo aanvragen</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap grid">
+        <div>
+          <Logo size={30} />
+          <p>De AI-receptionist en boekingsapp voor Belgische zaken.</p>
+          <a href="mailto:simon@atrionovo.com">simon@atrionovo.com</a>
+        </div>
+        {sector ? (
+          <div>
+            <b>Product</b>
+            <a href={sector === "restaurant" ? "/restaurants" : "/massage"}>Overzicht</a>
+            <a href={sector === "restaurant" ? "/prijzen?sector=restaurant" : "/prijzen?sector=massage"}>Prijzen</a>
+            <a href={demoHref}>Demo aanvragen</a>
+          </div>
+        ) : (
+          <div>
+            <b>Product</b>
+            <a href="/restaurants">Restaurants</a>
+            <a href="/massage">Massage &amp; wellness</a>
+            <a href="/prijzen">Prijzen</a>
+          </div>
+        )}
+        <div>
+          <b>Bedrijf</b>
+          <a href="/demo#contact">Contact</a>
+          {sector && <a href="/">Ander type zaak?</a>}
+        </div>
+        <div>
+          <b>Juridisch</b>
+          <a href="/privacy">Privacy</a>
+          <a href="/voorwaarden">Voorwaarden</a>
+        </div>
+      </div>
+      <div class="wrap copy">© {new Date().getFullYear()} AtrioNovo · Gemaakt in België</div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 244, 239, 0.88);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 72px;
+  }
+
+  .home {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+
+  .links {
+    display: flex;
+    gap: 26px;
+    font-size: 15px;
+    margin-left: 12px;
+  }
+
+  .links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .links a:hover {
+    color: var(--text);
+  }
+
+  .actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 15px;
+  }
+
+  .actions .btn {
+    padding: 11px 18px;
+  }
+
+  .mobile {
+    display: none;
+    margin-left: auto;
+  }
+
+  .mobile summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 66px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .sheet a {
+    padding: 12px 10px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .sheet .btn {
+    margin-top: 6px;
+    color: #fff;
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 0 28px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .footer .grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .footer .grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer p {
+    margin: 10px 0 0;
+    max-width: 280px;
+  }
+
+  .footer b {
+    color: var(--text);
+  }
+
+  .footer a {
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    color: var(--text);
+  }
+
+  .copy {
+    margin-top: 36px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .links,
+    .actions {
+      display: none;
+    }
+
+    .mobile {
+      display: block;
+    }
+
+    .footer .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .badge {
+      display: none;
+    }
+  }
+</style>

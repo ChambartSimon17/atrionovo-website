@@ -1,0 +1,238 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../site.js";
+
+// Demo request and contact. The form posts to the
+// AtrioNovo backend, which mails it to the team.
+---
+
+<Base
+  title="Demo aanvragen"
+  description="Plan een demo van 20 minuten. We tonen de app en zetten je zaak op in één dag."
+>
+  <section class="page">
+    <div class="wrap grid">
+      <div>
+        <h1 class="serif">Plan een demo van 20 minuten</h1>
+        <p class="lead">We tonen je de app met jouw soort zaak, beantwoorden je vragen en zetten je zaak op in één dag. Je probeert daarna 14 dagen gratis.</p>
+
+        <ul class="check-list points">
+          <li><Icon name="check" size={16} />Geen opstartkosten, maandelijks opzegbaar</li>
+          <li><Icon name="check" size={16} />Je houdt je eigen telefoonnummer</li>
+          <li><Icon name="check" size={16} />Nederlands, Frans of Engels</li>
+        </ul>
+
+        <div id="contact" class="contact">
+          <h2>Liever meteen contact?</h2>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={18} /> {site.email}</a>
+          {site.demoPhone && (
+            <a href={`tel:${site.demoPhone.replace(/\s/g, "")}`}><Icon name="phone" size={18} /> Bel onze demo-receptionist: {site.demoPhone}</a>
+          )}
+        </div>
+      </div>
+
+      <form class="card form" id="demo-form" data-api={site.apiUrl} novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Naam</label>
+            <input id="name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="business">Naam van je zaak</label>
+            <input id="business" name="business" autocomplete="organization" required />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Telefoon</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="sector">Type zaak</label>
+            <select id="sector" name="sector">
+              <option value="restaurant">Restaurant</option>
+              <option value="massage">Massage &amp; wellness</option>
+              <option value="other">Iets anders</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="plan">Pakket</label>
+            <select id="plan" name="plan">
+              <option value="">Weet ik nog niet</option>
+              <option value="start">Start</option>
+              <option value="pro">Pro</option>
+              <option value="groei">Groei</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Bericht (optioneel)</label>
+          <textarea id="message" name="message" rows="4" placeholder="Bv. hoeveel tafels of therapeuten, wanneer je wil starten"></textarea>
+        </div>
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn" type="submit">Demo aanvragen</button>
+        <p class="small">Door te versturen ga je akkoord dat we je contacteren over AtrioNovo. Lees onze <a href="/privacy">privacyverklaring</a>.</p>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById("demo-form") as HTMLFormElement;
+  const status = form.querySelector(".status") as HTMLElement;
+  const params = new URLSearchParams(location.search);
+
+  for (const key of ["sector", "plan"]) {
+    const value = params.get(key);
+    const select = form.elements.namedItem(key) as HTMLSelectElement | null;
+
+    if (value && select && [...select.options].some((option) => option.value === value)) {
+      select.value = value;
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    if (!data.name || !data.business || !String(data.email).includes("@")) {
+      status.textContent = "Vul je naam, je zaak en een geldig e-mailadres in.";
+      status.className = "status error";
+      return;
+    }
+
+    const button = form.querySelector("button") as HTMLButtonElement;
+    button.disabled = true;
+    status.textContent = "Versturen…";
+    status.className = "status";
+
+    try {
+      const response = await fetch(`${form.dataset.api}/public/demo-request`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error();
+      }
+
+      form.reset();
+      status.textContent = "Bedankt! We nemen binnen één werkdag contact met je op.";
+      status.className = "status ok";
+    } catch {
+      status.textContent = "Dat lukte niet. Probeer opnieuw of mail ons op simon@atrionovo.com.";
+      status.className = "status error";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .page {
+    padding: 64px 0 96px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  h1 {
+    font-size: clamp(34px, 4.5vw, 50px);
+    margin-bottom: 16px;
+  }
+
+  .points {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .contact {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact h2 {
+    font-size: 18px;
+  }
+
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 30px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+
+  .small {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .status {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+
+  .status.ok {
+    color: var(--primary);
+  }
+
+  .status.error {
+    color: #a32d2d;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .form {
+      padding: 22px;
+    }
+  }
+</style>
