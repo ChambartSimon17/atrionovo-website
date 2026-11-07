@@ -3,7 +3,7 @@ services:
   - type: web
     name: atrionovo-website
     runtime: static
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
     staticPublishPath: dist
     pullRequestPreviewsEnabled: false
     headers:
