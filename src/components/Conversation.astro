@@ -1,13 +1,16 @@
 ---
+import { ui } from "../i18n.js";
+
 // An example phone call with the AI receptionist, as chat
 // bubbles. lines: [{ from: "ai" | "caller", text }]
-const { lines, note } = Astro.props;
+
+const { lines, note, lang = "nl" } = Astro.props;
 ---
 
 <div class="conversation">
   {lines.map((line) => (
     <div class:list={["line", line.from]}>
-      <span class="who">{line.from === "ai" ? "AtrioNovo" : "Klant"}</span>
+      <span class="who">{line.from === "ai" ? "AtrioNovo" : ui[lang].caller}</span>
       <p>{line.text}</p>
     </div>
   ))}

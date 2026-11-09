@@ -1,0 +1,308 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../site.js";
+import { path } from "../i18n.js";
+
+// Demo request and contact. The form posts to the
+// AtrioNovo backend, which mails it to the team.
+
+const { lang = "nl" } = Astro.props;
+
+const copy = {
+  nl: {
+    "missing": "Vul je naam, je zaak en een geldig e-mailadres in.",
+    "sending": "Versturen…",
+    "thanks": "Bedankt! We nemen binnen één werkdag contact met je op.",
+    "failed": "Dat lukte niet. Probeer opnieuw of mail ons op simon@atrionovo.com.",
+    "title": "Demo aanvragen",
+    "description": "Plan een demo van 20 minuten. We tonen de app en zetten je zaak op in één dag.",
+    "h1": "Plan een demo van 20 minuten",
+    "lead": "We tonen je de app met jouw soort zaak, beantwoorden je vragen en zetten je zaak op in één dag. Je probeert daarna 14 dagen gratis.",
+    "p1": "Geen opstartkosten, maandelijks opzegbaar",
+    "p2": "Je houdt je eigen telefoonnummer",
+    "p3": "Nederlands, Frans of Engels",
+    "contactTitle": "Liever meteen contact?",
+    "callDemo": "Bel onze demo-receptionist:",
+    "name": "Naam",
+    "business": "Naam van je zaak",
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "sector": "Type zaak",
+    "restaurant": "Restaurant",
+    "massage": "Massage & wellness",
+    "other": "Iets anders",
+    "plan": "Pakket",
+    "dontKnow": "Weet ik nog niet",
+    "message": "Bericht (optioneel)",
+    "placeholder": "Bv. hoeveel tafels of therapeuten, wanneer je wil starten",
+    "submit": "Demo aanvragen",
+    "consent": "Door te versturen ga je akkoord dat we je contacteren over AtrioNovo. Lees onze",
+    "privacyLink": "privacyverklaring"
+  },
+  fr: {
+    "missing": "Indiquez votre nom, votre établissement et une adresse e-mail valide.",
+    "sending": "Envoi…",
+    "thanks": "Merci ! Nous vous contactons dans un délai d'un jour ouvrable.",
+    "failed": "Cela n'a pas fonctionné. Réessayez ou écrivez-nous à simon@atrionovo.com.",
+    "title": "Demander une démo",
+    "description": "Planifiez une démo de 20 minutes. Nous vous montrons l'application et configurons votre établissement en un jour.",
+    "h1": "Planifiez une démo de 20 minutes",
+    "lead": "Nous vous montrons l'application pour votre type d'établissement, répondons à vos questions et configurons votre établissement en un jour. Ensuite, vous essayez gratuitement pendant 14 jours.",
+    "p1": "Sans frais de mise en route, résiliable chaque mois",
+    "p2": "Vous gardez votre propre numéro",
+    "p3": "Néerlandais, français ou anglais",
+    "contactTitle": "Vous préférez un contact direct ?",
+    "callDemo": "Appelez notre réceptionniste de démo :",
+    "name": "Nom",
+    "business": "Nom de votre établissement",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "sector": "Type d'établissement",
+    "restaurant": "Restaurant",
+    "massage": "Massage & bien-être",
+    "other": "Autre",
+    "plan": "Formule",
+    "dontKnow": "Je ne sais pas encore",
+    "message": "Message (facultatif)",
+    "placeholder": "Par ex. combien de tables ou de thérapeutes, quand vous souhaitez démarrer",
+    "submit": "Demander une démo",
+    "consent": "En envoyant ce formulaire, vous acceptez que nous vous contactions au sujet d'AtrioNovo. Lisez notre",
+    "privacyLink": "déclaration de confidentialité"
+  },
+};
+
+const c = copy[lang];
+---
+
+<Base
+  lang={lang}
+  page="demo"
+  title={c.title}
+  description={c.description}
+>
+  <section class="page">
+    <div class="wrap grid">
+      <div>
+        <h1 class="serif">{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+
+        <ul class="check-list points">
+          <li><Icon name="check" size={16} />{c.p1}</li>
+          <li><Icon name="check" size={16} />{c.p2}</li>
+          <li><Icon name="check" size={16} />{c.p3}</li>
+        </ul>
+
+        <div id="contact" class="contact">
+          <h2>{c.contactTitle}</h2>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={18} /> {site.email}</a>
+          {site.demoPhone && (
+            <a href={`tel:${site.demoPhone.replace(/\s/g, "")}`}><Icon name="phone" size={18} /> {c.callDemo} {site.demoPhone}</a>
+          )}
+        </div>
+      </div>
+
+      <form class="card form" id="demo-form" data-api={site.apiUrl} data-missing={c.missing} data-sending={c.sending} data-thanks={c.thanks} data-failed={c.failed} novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">{c.name}</label>
+            <input id="name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="business">{c.business}</label>
+            <input id="business" name="business" autocomplete="organization" required />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">{c.email}</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">{c.phone}</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="sector">{c.sector}</label>
+            <select id="sector" name="sector">
+              <option value="restaurant">{c.restaurant}</option>
+              <option value="massage">{c.massage}</option>
+              <option value="other">{c.other}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="plan">{c.plan}</label>
+            <select id="plan" name="plan">
+              <option value="">{c.dontKnow}</option>
+              <option value="start">Start</option>
+              <option value="pro">Pro</option>
+              <option value="groei">Groei</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">{c.message}</label>
+          <textarea id="message" name="message" rows="4" placeholder={c.placeholder}></textarea>
+        </div>
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn" type="submit">{c.submit}</button>
+        <p class="small">{c.consent} <a href={path("privacy", lang)}>{c.privacyLink}</a>.</p>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById("demo-form") as HTMLFormElement;
+  const status = form.querySelector(".status") as HTMLElement;
+  const params = new URLSearchParams(location.search);
+
+  for (const key of ["sector", "plan"]) {
+    const value = params.get(key);
+    const select = form.elements.namedItem(key) as HTMLSelectElement | null;
+
+    if (value && select && [...select.options].some((option) => option.value === value)) {
+      select.value = value;
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    if (!data.name || !data.business || !String(data.email).includes("@")) {
+      status.textContent = form.dataset.missing ?? "";
+      status.className = "status error";
+      return;
+    }
+
+    const button = form.querySelector("button") as HTMLButtonElement;
+    button.disabled = true;
+    status.textContent = form.dataset.sending ?? "";
+    status.className = "status";
+
+    try {
+      const response = await fetch(`${form.dataset.api}/public/demo-request`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error();
+      }
+
+      form.reset();
+      status.textContent = form.dataset.thanks ?? "";
+      status.className = "status ok";
+    } catch {
+      status.textContent = form.dataset.failed ?? "";
+      status.className = "status error";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .page {
+    padding: 64px 0 96px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  h1 {
+    font-size: clamp(34px, 4.5vw, 50px);
+    margin-bottom: 16px;
+  }
+
+  .points {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .contact {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact h2 {
+    font-size: 18px;
+  }
+
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 30px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+
+  .small {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .status {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+
+  .status.ok {
+    color: var(--primary);
+  }
+
+  .status.error {
+    color: #a32d2d;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .form {
+      padding: 22px;
+    }
+  }
+</style>

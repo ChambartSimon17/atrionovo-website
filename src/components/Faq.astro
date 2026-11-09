@@ -1,0 +1,46 @@
+---
+// Questions and answers that open one by one.
+// items: [{ q, a }]; a may hold a link (HTML).
+const { title, items } = Astro.props;
+---
+
+<section class="faq">
+  <div class="wrap narrow">
+    <h2 class="section-title serif">{title}</h2>
+    {items.map(({ q, a }) => (
+      <details>
+        <summary>{q}</summary>
+        <p set:html={a} />
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+
+  details {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 10px;
+  }
+
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  details p {
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+
+  details p :global(a) {
+    color: var(--primary);
+    font-weight: 600;
+  }
+</style>

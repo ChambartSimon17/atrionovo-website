@@ -1,0 +1,67 @@
+---
+import Legal from "../../layouts/Legal.astro";
+import { company } from "../../site.js";
+---
+
+<Legal
+  lang="fr"
+  page="terms"
+  title="Conditions générales"
+  description="Les conditions de l'abonnement AtrioNovo."
+  updated="novembre 2026"
+>
+  <p>
+    Ces conditions s'appliquent à l'abonnement à AtrioNovo, proposé par {company.name}{company.address && `, ${company.address}`}{company.enterpriseNumber && `, numéro d'entreprise ${company.enterpriseNumber}`}.
+    En cas de différence entre les versions linguistiques, la version néerlandaise prévaut.
+  </p>
+
+  <h2>1. Le service</h2>
+  <p>
+    AtrioNovo est une application avec une réceptionniste IA, un agenda, la réservation en ligne et, selon la formule,
+    des fonctions supplémentaires comme un plan de salle, des horaires, l'encaissement et les factures. L'abonnement
+    s'applique par établissement.
+  </p>
+
+  <h2>2. Période d'essai et abonnement</h2>
+  <p>
+    Vous pouvez essayer AtrioNovo gratuitement pendant 14 jours. Ensuite, l'abonnement court par mois et est
+    reconduit à chaque fois, jusqu'à ce que vous le résiliiez. Vous pouvez résilier pour la fin de chaque mois. Si
+    vous payez à l'année, l'abonnement court par année.
+  </p>
+
+  <h2>3. Prix et paiement</h2>
+  <p>
+    Les prix figurent sur <a href="/fr/tarifs">atrionovo.com/fr/tarifs</a>. Les minutes d'appel au-delà de votre
+    formule sont facturées au tarif indiqué sur cette page. Toute modification de prix est annoncée au moins 30 jours
+    à l'avance.
+  </p>
+
+  <h2>4. Votre responsabilité</h2>
+  <p>
+    Vous veillez à ce que les données de votre établissement (horaires, offre, prix) soient correctes. La
+    réceptionniste IA travaille avec ces données. Vous restez vous-même responsable de vos réservations, de vos
+    tickets de caisse et factures, et de votre comptabilité.
+  </p>
+
+  <h2>5. Disponibilité</h2>
+  <p>
+    Nous faisons de notre mieux pour qu'AtrioNovo soit toujours disponible, mais ne pouvons pas garantir un
+    fonctionnement ininterrompu. La maintenance planifiée est annoncée à l'avance.
+  </p>
+
+  <h2>6. Responsabilité</h2>
+  <p>
+    Notre responsabilité est limitée au montant que vous avez payé pour l'abonnement au cours des douze mois précédant
+    le dommage, sauf en cas de dol ou de faute grave.
+  </p>
+
+  <h2>7. Données</h2>
+  <p>
+    La manière dont nous traitons les données est décrite dans notre
+    <a href="/fr/confidentialite">déclaration de confidentialité</a>. À la fin de l'abonnement, vous pouvez exporter
+    vos données ; nous les effaçons ensuite dans les 90 jours, sauf ce que nous devons conserver légalement.
+  </p>
+
+  <h2>8. Droit applicable et litiges</h2>
+  <p>Ces conditions sont régies par le droit belge.</p>
+</Legal>

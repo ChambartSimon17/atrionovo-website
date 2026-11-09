@@ -1,0 +1,186 @@
+---
+import Base from "../layouts/Base.astro";
+import Plans from "../components/Plans.astro";
+import Icon from "../components/Icon.astro";
+import DemoCall from "../components/DemoCall.astro";
+import Comparison from "../components/Comparison.astro";
+import Faq from "../components/Faq.astro";
+import { pricingNotes } from "../site.js";
+
+// One page for both sectors: a switch shows the features
+// and the comparison of restaurants or salons. ?sector=
+// picks the start.
+const { lang = "nl" } = Astro.props;
+
+const copy = {
+  nl: {
+    title: "Prijzen",
+    description: "Eén maandabonnement per vestiging, met de AI-receptionist inbegrepen. Maandelijks opzegbaar en 14 dagen gratis proberen.",
+    h1: "Eén abonnement, alles inbegrepen",
+    lead: "Per maand, per vestiging, met de AI-receptionist erbij. Geen opstartkosten, maandelijks opzegbaar.",
+    restaurant: "Restaurant",
+    massage: "Massage & wellness",
+    faqTitle: "Vragen over de prijs",
+    faq: [
+      { q: "Wat is een belminuut?", a: "Elke minuut dat de AI-receptionist met een klant aan de lijn is. Een reservatie of afspraak boeken duurt meestal één à twee minuten. Je ziet in de app hoeveel minuten je deze maand gebruikt hebt." },
+      { q: "Wat als ik meer minuten nodig heb?", a: "Dan blijft de AI gewoon opnemen. Minuten boven je pakket kosten € 0,20 per minuut, of je stapt over naar een groter pakket." },
+      { q: "Houd ik mijn eigen telefoonnummer?", a: "Ja. Je schakelt je nummer door naar AtrioNovo, altijd of alleen wanneer je niet opneemt. Je klanten merken niets." },
+      { q: "Kan ik opzeggen wanneer ik wil?", a: "Ja, maandelijks. Betaal je jaarlijks, dan krijg je twee maanden gratis." },
+      { q: "Rekenen jullie iets aan op betalingen?", a: "Nee. Betalingen met QR-code lopen via je eigen Stripe-account; je betaalt alleen de kosten van Stripe zelf." },
+      { q: "Zijn de prijzen inclusief btw?", a: "Nee, de prijzen zijn exclusief btw. Als onderneming kan je de btw meestal terugvorderen." },
+    ],
+  },
+  fr: {
+    title: "Tarifs",
+    description: "Un abonnement mensuel par établissement, réceptionniste IA comprise. Résiliable chaque mois, essai gratuit de 14 jours.",
+    h1: "Un abonnement, tout compris",
+    lead: "Par mois, par établissement, réceptionniste IA comprise. Sans frais de mise en route, résiliable chaque mois.",
+    restaurant: "Restaurant",
+    massage: "Massage & bien-être",
+    faqTitle: "Questions sur les tarifs",
+    faq: [
+      { q: "Qu'est-ce qu'une minute d'appel ?", a: "Chaque minute pendant laquelle la réceptionniste IA est en ligne avec un client. Une réservation prend généralement une à deux minutes. L'application vous montre combien de minutes vous avez utilisées ce mois-ci." },
+      { q: "Et si j'ai besoin de plus de minutes ?", a: "L'IA continue simplement de répondre. Les minutes au-delà de votre formule coûtent 0,20 € par minute, ou vous passez à une formule supérieure." },
+      { q: "Est-ce que je garde mon propre numéro ?", a: "Oui. Vous transférez votre numéro vers AtrioNovo, toujours ou seulement quand vous ne décrochez pas. Vos clients ne remarquent rien." },
+      { q: "Puis-je résilier quand je veux ?", a: "Oui, chaque mois. En payant à l'année, vous recevez deux mois gratuits." },
+      { q: "Prenez-vous une commission sur les paiements ?", a: "Non. Les paiements par QR code passent par votre propre compte Stripe ; vous ne payez que les frais de Stripe." },
+      { q: "Les prix sont-ils TVA comprise ?", a: "Non, les prix s'entendent hors TVA. En tant qu'entreprise, vous pouvez généralement récupérer la TVA." },
+    ],
+  },
+};
+
+const c = copy[lang];
+---
+
+<Base lang={lang} page="pricing" title={c.title} description={c.description}>
+  <section class="top">
+    <div class="wrap center">
+      <h1 class="serif">{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <div class="switch" role="tablist">
+        <button type="button" data-show="restaurant" role="tab">{c.restaurant}</button>
+        <button type="button" data-show="massage" role="tab">{c.massage}</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans-section">
+    <div class="wrap">
+      <div data-sector-view="restaurant" style="--accent: var(--terracotta); --accent-dark: #6f3b19; --accent-soft: var(--terracotta-soft)">
+        <Plans sector="restaurant" lang={lang} />
+        <ul class="notes">
+          {pricingNotes[lang].map((note) => <li><Icon name="check" size={16} />{note}</li>)}
+        </ul>
+        <Comparison sector="restaurant" lang={lang} />
+      </div>
+      <div data-sector-view="massage" hidden>
+        <Plans sector="massage" lang={lang} />
+        <ul class="notes">
+          {pricingNotes[lang].map((note) => <li><Icon name="check" size={16} />{note}</li>)}
+        </ul>
+        <Comparison sector="massage" lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <Faq title={c.faqTitle} items={c.faq} />
+
+  <DemoCall lang={lang} />
+</Base>
+
+<script>
+  const views = document.querySelectorAll("[data-sector-view]");
+  const buttons = document.querySelectorAll("[data-show]");
+
+  function show(sector) {
+    views.forEach((view) => {
+      view.hidden = view.getAttribute("data-sector-view") !== sector;
+    });
+    buttons.forEach((button) => {
+      button.setAttribute("aria-selected", String(button.getAttribute("data-show") === sector));
+    });
+  }
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => show(button.getAttribute("data-show")))
+  );
+
+  const requested = new URLSearchParams(location.search).get("sector");
+  show(requested === "massage" ? "massage" : "restaurant");
+</script>
+
+<style>
+  .top {
+    padding: 64px 0 24px;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .center .lead {
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    margin-bottom: 16px;
+  }
+
+  .switch {
+    display: inline-flex;
+    background: #ece8e0;
+    border-radius: 999px;
+    padding: 4px;
+    margin-top: 28px;
+  }
+
+  .switch button {
+    border: 0;
+    background: transparent;
+    font: 600 14.5px var(--sans);
+    color: var(--muted);
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .switch button[aria-selected="true"] {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .plans-section {
+    padding-top: 32px;
+  }
+
+  .notes {
+    list-style: none;
+    padding: 0;
+    margin: 32px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 28px;
+    max-width: 880px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .notes li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .notes :global(svg) {
+    color: var(--primary);
+    flex: none;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 700px) {
+    .notes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

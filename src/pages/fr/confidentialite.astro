@@ -1,0 +1,59 @@
+---
+import Legal from "../../layouts/Legal.astro";
+import { company } from "../../site.js";
+---
+
+<Legal
+  lang="fr"
+  page="privacy"
+  title="Déclaration de confidentialité"
+  description="Comment AtrioNovo traite les données des visiteurs, des établissements et de leurs clients."
+  updated="novembre 2026"
+>
+  <p>
+    {company.name}{company.address && `, ${company.address}`}{company.enterpriseNumber && `, numéro d'entreprise ${company.enterpriseNumber}`}
+    est responsable de ce site web et de l'application AtrioNovo. Pour toute question sur vos données, écrivez à
+    <a href={`mailto:${company.email}`}>{company.email}</a>.
+  </p>
+
+  <h2>Visiteurs de ce site</h2>
+  <p>
+    Si vous demandez une démo, nous conservons votre nom, votre établissement, votre adresse e-mail, votre numéro de
+    téléphone et votre message, afin de vous contacter au sujet d'AtrioNovo. Nous conservons ces données jusqu'à deux
+    ans après notre dernier contact. Ce site n'utilise pas de cookies publicitaires et ne vous suit pas.
+  </p>
+
+  <h2>Établissements qui utilisent AtrioNovo</h2>
+  <p>
+    Pour les établissements disposant d'un compte, nous conservons les données nécessaires au fonctionnement de
+    l'application : votre compte, les données de votre établissement, votre agenda et vos réglages. Nous les utilisons
+    uniquement pour fournir le service, facturer et assurer le support.
+  </p>
+
+  <h2>Les clients de ces établissements</h2>
+  <p>
+    Lorsqu'un client appelle un établissement ou réserve en ligne, AtrioNovo traite ces données (nom, numéro de
+    téléphone, e-mail, la réservation et, pour un appel, la conversation et un résumé) pour le compte de cet
+    établissement. L'établissement est alors responsable de ces données ; AtrioNovo est sous-traitant et ne les
+    utilise à aucune autre fin.
+  </p>
+
+  <h2>Avec qui nous partageons des données</h2>
+  <p>Nous travaillons avec ces prestataires, qui ne traitent les données que pour notre compte :</p>
+  <ul>
+    <li>Render (hébergement et base de données, à Francfort, Allemagne)</li>
+    <li>Vapi (la téléphonie et la voix de la réceptionniste IA)</li>
+    <li>Resend (envoi d'e-mails, comme les tickets de caisse et les factures)</li>
+    <li>Stripe (paiements, directement sur le compte de l'établissement)</li>
+    <li>Google Workspace (notre propre messagerie)</li>
+  </ul>
+  <p>Lorsqu'un prestataire traite des données en dehors de l'Union européenne, cela se fait au moyen des clauses contractuelles types de la Commission européenne.</p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez consulter, faire rectifier ou faire effacer vos données, et vous opposer à leur utilisation. Écrivez-nous
+    à <a href={`mailto:${company.email}`}>{company.email}</a>. Si vous n'êtes pas d'accord avec la manière dont nous
+    traitons vos données, vous pouvez introduire une plainte auprès de l'Autorité de protection des données
+    (<a href="https://www.autoriteprotectiondonnees.be">autoriteprotectiondonnees.be</a>).
+  </p>
+</Legal>

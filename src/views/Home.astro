@@ -1,0 +1,526 @@
+---
+import Base from "../layouts/Base.astro";
+import Device from "../components/Device.astro";
+import Screens from "../components/Screens.astro";
+import Icon from "../components/Icon.astro";
+import DemoCall from "../components/DemoCall.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Founder from "../components/Founder.astro";
+import Faq from "../components/Faq.astro";
+import { path } from "../i18n.js";
+
+const { lang = "nl" } = Astro.props;
+const restaurantsPath = path("restaurants", lang);
+const massagePath = path("massage", lang);
+
+
+const faq = {
+  nl: [
+    { q: "Houd ik mijn eigen telefoonnummer?", a: "Ja. Je schakelt je nummer door naar AtrioNovo: altijd, of alleen wanneer je zelf niet opneemt. Je klanten bellen gewoon naar het nummer dat ze kennen." },
+    { q: "Wat als de AI een vraag niet kan beantwoorden?", a: "Dan zegt hij dat eerlijk en noteert hij de vraag met het nummer van de klant. Jij krijgt een melding en belt terug wanneer het jou past." },
+    { q: "In welke talen spreekt de AI?", a: "In het Nederlands, Frans en Engels. Hij antwoordt in de taal waarin de klant begint." },
+    { q: "Kan de AI meerdere oproepen tegelijk aannemen?", a: "Ja. Ook als drie mensen tegelijk bellen tijdens de drukte, krijgt iedereen meteen antwoord." },
+    { q: "Boekt de AI ook als het eigenlijk volzet is?", a: "Nee. Hij boekt alleen op momenten die echt vrij zijn, met de juiste tafel, kamer of therapeut. Is het vol, dan stelt hij een ander uur voor." },
+    { q: "Werkt AtrioNovo samen met mijn huidige reservatiesysteem?", a: "AtrioNovo is zelf je agenda, voor telefoon, website en walk-ins samen. Zo boekt niemand dubbel. Bij de opstart helpen we je over te stappen." },
+    { q: "Hoe snel kan ik starten?", a: "Meestal binnen één dag. We zetten samen je zaak op: openingsuren, aanbod en regels. Daarna schakel je je nummer door en ben je klaar." },
+    { q: "Waar staan mijn gegevens?", a: "Op servers in de Europese Unie (Frankfurt). Je klantgegevens zijn van jou en we gebruiken ze voor niets anders. Meer in onze <a href=\"/privacy\">privacyverklaring</a>." },
+    { q: "Wat kost het?", a: "Vanaf € 79 per maand per vestiging, met de AI-receptionist inbegrepen. 14 dagen gratis proberen, maandelijks opzegbaar. Bekijk de <a href=\"/prijzen\">prijzen</a>." },
+  ],
+  fr: [
+    { q: "Est-ce que je garde mon propre numéro ?", a: "Oui. Vous transférez votre numéro vers AtrioNovo : toujours, ou seulement quand vous ne décrochez pas. Vos clients appellent simplement le numéro qu'ils connaissent." },
+    { q: "Que se passe-t-il si l'IA ne sait pas répondre ?", a: "Elle le dit honnêtement et note la question avec le numéro du client. Vous recevez une notification et rappelez quand cela vous convient." },
+    { q: "Quelles langues l'IA parle-t-elle ?", a: "Le néerlandais, le français et l'anglais. Elle répond dans la langue dans laquelle le client commence." },
+    { q: "L'IA peut-elle prendre plusieurs appels en même temps ?", a: "Oui. Même si trois personnes appellent en même temps pendant le rush, chacune reçoit une réponse immédiate." },
+    { q: "L'IA réserve-t-elle aussi quand c'est complet ?", a: "Non. Elle ne réserve que sur des créneaux vraiment libres, avec la bonne table, cabine ou thérapeute. Si c'est complet, elle propose une autre heure." },
+    { q: "AtrioNovo fonctionne-t-il avec mon système de réservation actuel ?", a: "AtrioNovo est lui-même votre agenda, pour le téléphone, le site web et les walk-ins réunis. Ainsi, personne ne réserve deux fois. Nous vous aidons à faire la transition au démarrage." },
+    { q: "En combien de temps puis-je démarrer ?", a: "Généralement en un jour. Nous configurons ensemble votre établissement : horaires, offre et règles. Ensuite, vous transférez votre numéro et c'est parti." },
+    { q: "Où sont stockées mes données ?", a: "Sur des serveurs dans l'Union européenne (Francfort). Les données de vos clients vous appartiennent et nous ne les utilisons pour rien d'autre. Plus d'infos dans notre <a href=\"/fr/confidentialite\">déclaration de confidentialité</a>." },
+    { q: "Combien ça coûte ?", a: "À partir de 79 € par mois par établissement, réceptionniste IA comprise. Essai gratuit de 14 jours, résiliable chaque mois. Voir les <a href=\"/fr/tarifs\">tarifs</a>." },
+  ],
+};
+
+const copy = {
+  nl: {
+    "description": "AtrioNovo neemt elke oproep op met een AI-receptionist, boekt meteen in je agenda en regelt online boeken, je team, afrekenen en facturen. Voor restaurants en massagesalons in België.",
+    "eyebrow": "AI-receptionist die 24/7 opneemt",
+    "h1a": "Je telefoon neemt op.",
+    "h1b": "Je agenda vult zich.",
+    "lead": "AtrioNovo beantwoordt elke oproep, boekt meteen in je agenda en regelt de rest: online boeken, je team,\n          afrekenen en facturen. Zodat jij je kan focussen op je gasten.",
+    "doorRestaurant": "Voor restaurants",
+    "doorRestaurantSub": "Reservaties en tafelplan",
+    "doorMassage": "Voor massage & wellness",
+    "doorMassageSub": "Afspraken, team en kassa",
+    "trustLanguages": "Nederlands, Frans, Engels",
+    "trustMade": "Gemaakt in België",
+    "trustData": "Gegevens in de EU",
+    "bubbleTitle": "Inkomende oproep · 22:41",
+    "bubbleText": "\"Goedenavond, u spreekt met de receptie. Waarmee kan ik u helpen?\"",
+    "featuresTitle": "Alles van je receptie, in één app",
+    "featuresSub": "Of je nu tafels of behandelingen verkoopt: dezelfde sterke basis, aangepast aan jouw zaak.",
+    "f1Title": "AI-receptionist",
+    "f1": "Neemt dag en nacht op in het Nederlands, Frans en Engels. Boekt, verplaatst en annuleert. Wat hij niet weet, zet hij klaar om terug te bellen.",
+    "f2Title": "Agenda en online boeken",
+    "f2": "Eén agenda voor telefoon, website en walk-ins. Nooit dubbel geboekt, altijd met de juiste tafel, kamer of therapeut.",
+    "f3Title": "Afrekenen en facturen",
+    "f3": "QR-betaling, kaartterminal of cash. Kasticket of factuur met btw voor zakelijke klanten, klaar voor je boekhouder.",
+    "stepsTitle": "Zo werkt een oproep",
+    "stepsSub": "Je klanten bellen zoals altijd, naar je gewone nummer. Het verschil: er wordt altijd opgenomen.",
+    "s1": "De klant belt",
+    "s1t": "Ook om 23u, op zondag of midden in de drukte.",
+    "s2": "AtrioNovo neemt op",
+    "s2t": "Vriendelijk, in de taal van de klant, met jouw openingsuren en aanbod.",
+    "s3": "Meteen geboekt",
+    "s3t": "Alleen op momenten die echt vrij zijn. De klant krijgt een bevestiging.",
+    "s4": "Jij ziet alles",
+    "s4t": "Een melding op je gsm, het gesprek in de app, terugbellen waar nodig.",
+    "sectorsTitle": "Gemaakt voor jouw zaak",
+    "sectorsSub": "Kies je sector. Je ziet alleen wat voor jou telt.",
+    "rTitle": "Elke tafel bezet, geen gemiste oproep",
+    "r1": "Reservaties via telefoon en website",
+    "r2": "Tafelplan met live status per zaal",
+    "r3": "Walk-ins, no-shows en vaste gasten",
+    "rBtn": "Bekijk voor restaurants",
+    "mTitle": "Rust in je agenda, tijd voor je klanten",
+    "m1": "Afspraken met de juiste therapeut en kamer",
+    "m2": "Roosters, afwezigheden en prikklok",
+    "m3": "Afrekenen, fooien en facturen",
+    "mBtn": "Bekijk voor salons"
+  },
+  fr: {
+    "description": "AtrioNovo répond à chaque appel avec une réceptionniste IA, réserve directement dans votre agenda et gère la réservation en ligne, votre équipe, l'encaissement et les factures. Pour les restaurants et salons de massage en Belgique.",
+    "eyebrow": "Une réceptionniste IA qui répond 24h/24",
+    "h1a": "Votre téléphone répond.",
+    "h1b": "Votre agenda se remplit.",
+    "lead": "AtrioNovo répond à chaque appel, réserve directement dans votre agenda et s'occupe du reste : réservation en ligne, votre équipe, encaissement et factures. Pour que vous puissiez vous concentrer sur vos clients.",
+    "doorRestaurant": "Pour les restaurants",
+    "doorRestaurantSub": "Réservations et plan de salle",
+    "doorMassage": "Pour massage & bien-être",
+    "doorMassageSub": "Rendez-vous, équipe et caisse",
+    "trustLanguages": "Néerlandais, français, anglais",
+    "trustMade": "Fait en Belgique",
+    "trustData": "Données dans l'UE",
+    "bubbleTitle": "Appel entrant · 22:41",
+    "bubbleText": "« Bonsoir, vous êtes bien à la réception. Comment puis-je vous aider ? »",
+    "featuresTitle": "Toute votre réception, dans une seule application",
+    "featuresSub": "Que vous vendiez des tables ou des soins : la même base solide, adaptée à votre établissement.",
+    "f1Title": "Réceptionniste IA",
+    "f1": "Répond jour et nuit en néerlandais, en français et en anglais. Réserve, déplace et annule. Ce qu'elle ne sait pas, elle le note pour que vous rappeliez.",
+    "f2Title": "Agenda et réservation en ligne",
+    "f2": "Un seul agenda pour le téléphone, le site web et les walk-ins. Jamais de double réservation, toujours la bonne table, cabine ou thérapeute.",
+    "f3Title": "Encaissement et factures",
+    "f3": "Paiement par QR code, terminal ou espèces. Ticket de caisse ou facture avec TVA pour les clients professionnels, prêts pour votre comptable.",
+    "stepsTitle": "Comment se passe un appel",
+    "stepsSub": "Vos clients appellent comme d'habitude, sur votre numéro habituel. La différence : on décroche toujours.",
+    "s1": "Le client appelle",
+    "s1t": "Même à 23h, le dimanche ou en plein rush.",
+    "s2": "AtrioNovo décroche",
+    "s2t": "Aimablement, dans la langue du client, avec vos horaires et votre offre.",
+    "s3": "Réservé immédiatement",
+    "s3t": "Uniquement sur des créneaux vraiment libres. Le client reçoit une confirmation.",
+    "s4": "Vous voyez tout",
+    "s4t": "Une notification sur votre téléphone, l'appel dans l'application, un rappel si nécessaire.",
+    "sectorsTitle": "Conçu pour votre établissement",
+    "sectorsSub": "Choisissez votre secteur. Vous ne voyez que ce qui compte pour vous.",
+    "rTitle": "Chaque table occupée, aucun appel manqué",
+    "r1": "Réservations par téléphone et sur le site",
+    "r2": "Plan de salle en temps réel par salle",
+    "r3": "Walk-ins, no-shows et clients fidèles",
+    "rBtn": "Voir pour les restaurants",
+    "mTitle": "Un agenda serein, du temps pour vos clients",
+    "m1": "Rendez-vous avec le bon thérapeute et la bonne cabine",
+    "m2": "Horaires, absences et pointeuse",
+    "m3": "Encaissement, pourboires et factures",
+    "mBtn": "Voir pour les salons"
+  },
+};
+
+const c = { ...copy[lang], faq: faq[lang], faqTitle: lang === "fr" ? "Questions fréquentes" : "Veelgestelde vragen" };
+---
+
+<Base
+  lang={lang}
+  page="home"
+  description={c.description}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><Icon name="sparkles" size={15} /> {c.eyebrow}</span>
+        <h1 class="serif">{c.h1a}<br />{c.h1b}</h1>
+        <p class="lead">
+          {c.lead}
+        </p>
+
+        <div class="doors">
+          <a class="door restaurant" href={restaurantsPath}>
+            <span class="door-icon"><Icon name="utensils" /></span>
+            <span><b>{c.doorRestaurant}</b><small>{c.doorRestaurantSub}</small></span>
+            <Icon name="arrow" size={18} />
+          </a>
+          <a class="door massage" href={massagePath}>
+            <span class="door-icon"><Icon name="leaf" /></span>
+            <span><b>{c.doorMassage}</b><small>{c.doorMassageSub}</small></span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </div>
+
+        <div class="trust">
+          <span><Icon name="globe" size={16} /> {c.trustLanguages}</span>
+          <span><Icon name="pin" size={16} /> {c.trustMade}</span>
+          <span><Icon name="shield" size={16} /> {c.trustData}</span>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <Device kind="laptop" class="laptop"><Screens screen="dashboard" sector="restaurant" lang={lang} /></Device>
+        <Device kind="phone" class="phone"><Screens screen="calls" sector="massage" lang={lang} /></Device>
+        <div class="bubble">
+          <span class="bubble-icon"><Icon name="phone" size={14} /></span>
+          <div>
+            <b>{c.bubbleTitle}</b>
+            <p>{c.bubbleText}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <h2 class="section-title serif">{c.featuresTitle}</h2>
+      <p class="section-sub">{c.featuresSub}</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon"><Icon name="phone" /></div>
+          <h3>{c.f1Title}</h3>
+          <p>{c.f1}</p>
+        </div>
+        <div class="card">
+          <div class="icon"><Icon name="calendar" /></div>
+          <h3>{c.f2Title}</h3>
+          <p>{c.f2}</p>
+        </div>
+        <div class="card">
+          <div class="icon"><Icon name="receipt" /></div>
+          <h3>{c.f3Title}</h3>
+          <p>{c.f3}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <h2 class="section-title serif">{c.stepsTitle}</h2>
+      <p class="section-sub">{c.stepsSub}</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><b>{c.s1}</b><span>{c.s1t}</span></div>
+        <div class="step"><span class="num">2</span><b>{c.s2}</b><span>{c.s2t}</span></div>
+        <div class="step"><span class="num">3</span><b>{c.s3}</b><span>{c.s3t}</span></div>
+        <div class="step"><span class="num">4</span><b>{c.s4}</b><span>{c.s4t}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section-title serif">{c.sectorsTitle}</h2>
+      <p class="section-sub">{c.sectorsSub}</p>
+      <div class="sectors">
+        <a class="sector restaurant" href={restaurantsPath}>
+          <span class="eyebrow"><Icon name="utensils" size={15} /> Restaurants</span>
+          <h3 class="serif">{c.rTitle}</h3>
+          <ul class="check-list">
+            <li><Icon name="check" size={16} />{c.r1}</li>
+            <li><Icon name="check" size={16} />{c.r2}</li>
+            <li><Icon name="check" size={16} />{c.r3}</li>
+          </ul>
+          <span class="btn">{c.rBtn} <Icon name="arrow" size={18} /></span>
+        </a>
+        <a class="sector massage" href={massagePath}>
+          <span class="eyebrow"><Icon name="leaf" size={15} /> Massage &amp; wellness</span>
+          <h3 class="serif">{c.mTitle}</h3>
+          <ul class="check-list">
+            <li><Icon name="check" size={16} />{c.m1}</li>
+            <li><Icon name="check" size={16} />{c.m2}</li>
+            <li><Icon name="check" size={16} />{c.m3}</li>
+          </ul>
+          <span class="btn">{c.mBtn} <Icon name="arrow" size={18} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Founder lang={lang} />
+
+  <Testimonials lang={lang} />
+
+  <Faq title={c.faqTitle} items={c.faq} />
+
+  <DemoCall lang={lang} />
+</Base>
+
+<style>
+  .hero {
+    padding: 48px 0 72px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(38px, 4.5vw, 56px);
+    line-height: 1.02;
+    margin: 18px 0;
+  }
+
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 28px;
+    max-width: 560px;
+  }
+
+  .door {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .door:hover {
+    border-color: var(--primary-border);
+    transform: translateY(-2px);
+  }
+
+  .door b {
+    display: block;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .door small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .door > svg {
+    margin-left: auto;
+    color: var(--muted);
+    flex: none;
+  }
+
+  .door-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .restaurant .door-icon {
+    background: var(--terracotta-soft);
+    color: var(--terracotta);
+  }
+
+  .massage .door-icon {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 24px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .trust span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .trust svg {
+    color: var(--primary);
+  }
+
+  .stage {
+    position: relative;
+    height: 480px;
+  }
+
+  .stage :global(.laptop) {
+    position: absolute;
+    right: 0;
+    top: 30px;
+    width: 88%;
+  }
+
+  .stage :global(.phone) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 34%;
+  }
+
+  .bubble {
+    position: absolute;
+    right: 4%;
+    bottom: 6px;
+    width: 260px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .bubble p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .bubble-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .features {
+    padding-top: 24px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .step {
+    border: 1px solid #2c3b37;
+    border-radius: 18px;
+    padding: 22px;
+    background: #1b2925;
+  }
+
+  .step b {
+    display: block;
+    font-size: 16px;
+    margin: 12px 0 4px;
+  }
+
+  .step span:last-child {
+    font-size: 14.5px;
+    color: var(--dark-muted);
+  }
+
+  .num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .sectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .sector {
+    border-radius: 26px;
+    padding: 36px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .sector h3 {
+    font-size: clamp(24px, 2.6vw, 30px);
+  }
+
+  .sector.restaurant {
+    background: var(--sand-soft);
+    --accent: var(--terracotta);
+    --accent-dark: #6f3b19;
+    --accent-soft: #fff;
+  }
+
+  .sector.massage {
+    background: var(--primary-soft);
+    --accent-soft: #fff;
+  }
+
+  .sector .btn {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .sectors {
+      grid-template-columns: 1fr;
+    }
+
+    .stage {
+      height: 400px;
+    }
+
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .doors {
+      grid-template-columns: 1fr;
+    }
+
+    .stage {
+      height: 300px;
+    }
+
+    .bubble {
+      display: none;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .sector {
+      padding: 26px 22px;
+    }
+  }
+</style>

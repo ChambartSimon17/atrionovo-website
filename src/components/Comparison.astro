@@ -1,0 +1,189 @@
+---
+import Icon from "./Icon.astro";
+import { comparison, plans } from "../site.js";
+
+// What separate tools cost a business per month, next to
+// AtrioNovo Pro, which does all of it.
+const { sector, lang = "nl" } = Astro.props;
+
+const words = {
+  nl: {
+    title: "Wat je nu betaalt voor losse tools",
+    sub: "Veel zaken betalen apart voor een telefoondienst, een boekingssysteem en een kassa. AtrioNovo Pro doet het allemaal, in één app.",
+    tools: {
+      phone: "AI-telefoonassistent of telefoondienst",
+      booking: { restaurant: "Reservatiesysteem met tafelplan", massage: "Boekingssoftware" },
+      till: "Kassasysteem",
+      staff: "Roosters en prikklok",
+    },
+    separate: "Losse tools",
+    total: "Totaal",
+    ours: "AtrioNovo Pro",
+    all: "Alles hierboven, in één app",
+    month: "/ maand",
+    note: "Indicatieve prijzen per maand van gangbare tools in België, exclusief btw. De echte prijs hangt af van de leverancier en je pakket.",
+  },
+  fr: {
+    title: "Ce que vous payez aujourd'hui pour des outils séparés",
+    sub: "Beaucoup d'établissements paient séparément un service téléphonique, un système de réservation et une caisse. AtrioNovo Pro fait tout cela, dans une seule application.",
+    tools: {
+      phone: "Assistant téléphonique IA ou permanence téléphonique",
+      booking: { restaurant: "Système de réservation avec plan de salle", massage: "Logiciel de réservation" },
+      till: "Système de caisse",
+      staff: "Horaires et pointeuse",
+    },
+    separate: "Outils séparés",
+    total: "Total",
+    ours: "AtrioNovo Pro",
+    all: "Tout ce qui précède, dans une seule application",
+    month: "/ mois",
+    note: "Prix mensuels indicatifs d'outils courants en Belgique, hors TVA. Le prix réel dépend du fournisseur et de la formule.",
+  },
+}[lang];
+
+const rows = comparison[sector].map((row) => ({
+  ...row,
+  label: typeof words.tools[row.key] === "string" ? words.tools[row.key] : words.tools[row.key][sector],
+}));
+
+const low = rows.reduce((sum, row) => sum + row.low, 0);
+const high = rows.reduce((sum, row) => sum + row.high, 0);
+const pro = plans.find((plan) => plan.id === "pro").price;
+---
+
+<div class="comparison">
+  <h2 class="section-title serif">{words.title}</h2>
+  <p class="section-sub">{words.sub}</p>
+
+  <div class="columns">
+    <div class="card separate">
+      <h3>{words.separate}</h3>
+      <ul>
+        {rows.map((row) => (
+          <li><span>{row.label}</span><b>€ {row.low} – {row.high}</b></li>
+        ))}
+      </ul>
+      <div class="total"><span>{words.total}</span><b>€ {low} – {high}<small>{words.month}</small></b></div>
+    </div>
+
+    <div class="card ours">
+      <h3>{words.ours}</h3>
+      <p class="all"><Icon name="check" size={18} />{words.all}</p>
+      <div class="price"><b>€ {pro}</b><span>{words.month}</span></div>
+    </div>
+  </div>
+
+  <p class="note">{words.note}</p>
+</div>
+
+<style>
+  .comparison {
+    margin-top: 72px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li,
+  .total {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--divider);
+    font-size: 15px;
+  }
+
+  li span {
+    color: var(--muted);
+  }
+
+  li b {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .total {
+    border-bottom: 0;
+    padding-top: 14px;
+    font-weight: 600;
+  }
+
+  .total b {
+    font-family: var(--serif);
+    font-size: 24px;
+    white-space: nowrap;
+  }
+
+  .total small {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  .ours {
+    border: 2px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .all {
+    display: flex;
+    gap: 8px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .all :global(svg) {
+    color: var(--accent);
+    flex: none;
+    margin-top: 3px;
+  }
+
+  .price {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .price b {
+    font-family: var(--serif);
+    font-size: 48px;
+    letter-spacing: -0.02em;
+  }
+
+  .price span {
+    color: var(--muted);
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 14px;
+  }
+
+  @media (max-width: 800px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

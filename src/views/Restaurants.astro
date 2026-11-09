@@ -1,0 +1,298 @@
+---
+import Base from "../layouts/Base.astro";
+import Device from "../components/Device.astro";
+import Screens from "../components/Screens.astro";
+import Icon from "../components/Icon.astro";
+import Conversation from "../components/Conversation.astro";
+import Plans from "../components/Plans.astro";
+import DemoCall from "../components/DemoCall.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Founder from "../components/Founder.astro";
+import { path } from "../i18n.js";
+
+
+const { lang = "nl" } = Astro.props;
+const demoHref = `${path("demo", lang)}?sector=restaurant`;
+
+const features = {
+  nl: [
+    ["phone", "Reservaties per telefoon", "De AI neemt op tijdens de service en boekt alleen tafels die echt vrij zijn, rekening houdend met je capaciteit en je openingsuren."],
+    ["layout", "Tafelplan met live status", "Zie per zaal welke tafels vrij, gereserveerd of bezet zijn. Verplaats een reservatie met een paar tikken."],
+    ["globeLink", "Online boeken", "Een reservatiepagina voor je website, verbonden met dezelfde agenda."],
+    ["users", "Vaste gasten", "Allergieën, verjaardagen en voorkeuren bij elke reservatie. Je weet meteen wie er terugkomt."],
+    ["clock", "Walk-ins en no-shows", "Plaats een walk-in in twee tikken en hou no-shows per gast bij."],
+    ["chart", "Inzicht per service", "Couverts, bezetting en hoe je gasten boeken: telefoon, website of AI."],
+  ],
+  fr: [
+    ["phone", "Réservations par téléphone", "L'IA répond pendant le service et ne réserve que des tables vraiment libres, en tenant compte de votre capacité et de vos horaires."],
+    ["layout", "Plan de salle en temps réel", "Voyez par salle quelles tables sont libres, réservées ou occupées. Déplacez une réservation en quelques gestes."],
+    ["globeLink", "Réservation en ligne", "Une page de réservation pour votre site web, reliée au même agenda."],
+    ["users", "Clients fidèles", "Allergies, anniversaires et préférences à chaque réservation. Vous savez tout de suite qui revient."],
+    ["clock", "Walk-ins et no-shows", "Placez un walk-in en deux gestes et suivez les no-shows par client."],
+    ["chart", "Analyse par service", "Couverts, taux d'occupation et comment vos clients réservent : téléphone, site web ou IA."],
+  ],
+}[lang];
+
+const conversation = {
+  nl: {
+    lines: [
+      { from: "ai", text: "Goedenavond, restaurant De Linde. Waarmee kan ik u helpen?" },
+      { from: "caller", text: "Hallo, hebt u zaterdag nog een tafel voor vier om acht uur?" },
+      { from: "ai", text: "Om acht uur zitten we vol, maar om kwart over zeven of half negen heb ik nog een tafel voor vier. Wat past u?" },
+      { from: "caller", text: "Half negen is prima. Eén persoon is allergisch aan noten." },
+      { from: "ai", text: "Genoteerd: zaterdag om half negen, vier personen, en een notenallergie. Tot zaterdag!" },
+    ],
+    note: "Reservatie aangemaakt · tafel 7 · 1:12",
+  },
+  fr: {
+    lines: [
+      { from: "ai", text: "Bonsoir, restaurant De Linde. Comment puis-je vous aider ?" },
+      { from: "caller", text: "Bonjour, auriez-vous encore une table pour quatre samedi à vingt heures ?" },
+      { from: "ai", text: "À vingt heures, nous sommes complets, mais j'ai encore une table pour quatre à dix-neuf heures quinze ou à vingt heures trente. Qu'est-ce qui vous convient ?" },
+      { from: "caller", text: "Vingt heures trente, parfait. Une personne est allergique aux noix." },
+      { from: "ai", text: "C'est noté : samedi à vingt heures trente, quatre personnes, et une allergie aux noix. À samedi !" },
+    ],
+    note: "Réservation créée · table 7 · 1:12",
+  },
+};
+
+const copy = {
+  nl: {
+    "title": "Reservaties en AI-receptionist voor restaurants",
+    "description": "Een AI-receptionist die reservaties aanneemt tijdens de service, een tafelplan met live status en online boeken. Voor restaurants in België.",
+    "eyebrow": "Voor restaurants",
+    "h1a": "Volle zaal.",
+    "h1b": "Zonder de telefoon op te nemen.",
+    "lead": "Tijdens de service rinkelt de telefoon het hardst. AtrioNovo neemt op, noteert de reservatie aan de juiste\n          tafel en houdt je zaal in balans. Jij blijft bij je gasten.",
+    "demo": "Demo aanvragen",
+    "seeFeatures": "Bekijk de functies",
+    "featuresTitle": "Van reservatie tot laatste tafel",
+    "featuresSub": "Alles wat je nodig hebt om je zaal te vullen en je service rustig te houden.",
+    "aiTitle": "Een receptionist die nooit in de keuken staat",
+    "aiSub": "De AI kent je openingsuren, je tafels en je regels. Hij spreekt Nederlands, Frans en Engels, en zegt\n          eerlijk wanneer iets niet kan.",
+    "ai1": "Boekt, verplaatst en annuleert reservaties",
+    "ai2": "Noteert allergieën en speciale wensen",
+    "ai3": "Stelt een ander uur voor als het vol zit",
+    "ai4": "Zet vragen die hij niet kan beantwoorden klaar om terug te bellen",
+    "startTitle": "In één dag aan de slag",
+    "st1": "We zetten je zaak op",
+    "st1t": "Openingsuren, zalen en tafels, je regels voor groepen. Samen in een half uur.",
+    "st2": "Je nummer schakelt door",
+    "st2t": "Je houdt je eigen nummer. Oproepen gaan naar AtrioNovo als je niet opneemt, of altijd.",
+    "st3": "Klaar voor de service",
+    "st3t": "Reservaties komen in de app op je iPhone of iPad, met een melding bij elke nieuwe.",
+    "pricesTitle": "Eenvoudige prijzen",
+    "pricesSub": "Per maand, per restaurant. Maandelijks opzegbaar, 14 dagen gratis proberen."
+  },
+  fr: {
+    "title": "Réservations et réceptionniste IA pour restaurants",
+    "description": "Une réceptionniste IA qui prend les réservations pendant le service, un plan de salle en temps réel et la réservation en ligne. Pour les restaurants en Belgique.",
+    "eyebrow": "Pour les restaurants",
+    "h1a": "Salle comble.",
+    "h1b": "Sans décrocher le téléphone.",
+    "lead": "C'est pendant le service que le téléphone sonne le plus. AtrioNovo décroche, note la réservation à la bonne table et équilibre votre salle. Vous restez auprès de vos clients.",
+    "demo": "Demander une démo",
+    "seeFeatures": "Voir les fonctionnalités",
+    "featuresTitle": "De la réservation à la dernière table",
+    "featuresSub": "Tout ce qu'il faut pour remplir votre salle et garder un service serein.",
+    "aiTitle": "Une réceptionniste qui n'est jamais en cuisine",
+    "aiSub": "L'IA connaît vos horaires, vos tables et vos règles. Elle parle néerlandais, français et anglais, et dit honnêtement quand quelque chose n'est pas possible.",
+    "ai1": "Réserve, déplace et annule des réservations",
+    "ai2": "Note les allergies et demandes particulières",
+    "ai3": "Propose une autre heure quand c'est complet",
+    "ai4": "Note les questions auxquelles elle ne peut pas répondre pour que vous rappeliez",
+    "startTitle": "Opérationnel en un jour",
+    "st1": "Nous configurons votre établissement",
+    "st1t": "Horaires, salles et tables, vos règles pour les groupes. Ensemble, en une demi-heure.",
+    "st2": "Votre numéro est transféré",
+    "st2t": "Vous gardez votre numéro. Les appels vont vers AtrioNovo quand vous ne décrochez pas, ou toujours.",
+    "st3": "Prêt pour le service",
+    "st3t": "Les réservations arrivent dans l'application sur votre iPhone ou iPad, avec une notification à chaque nouvelle.",
+    "pricesTitle": "Des tarifs simples",
+    "pricesSub": "Par mois, par restaurant. Résiliable chaque mois, essai gratuit de 14 jours."
+  },
+};
+
+const c = copy[lang];
+---
+
+<Base
+  lang={lang}
+  page="restaurants"
+  sector="restaurant"
+  title={c.title}
+  description={c.description}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><Icon name="utensils" size={15} /> {c.eyebrow}</span>
+        <h1 class="serif">{c.h1a}<br />{c.h1b}</h1>
+        <p class="lead">
+          {c.lead}
+        </p>
+        <div class="buttons">
+          <a class="btn" href={demoHref}>{c.demo}</a>
+          <a class="btn ghost" href="#functies">{c.seeFeatures}</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <Device kind="tablet" class="tablet"><Screens screen="floor" lang={lang} /></Device>
+        <Device kind="phone" class="phone"><Screens screen="calls" sector="restaurant" lang={lang} /></Device>
+      </div>
+    </div>
+  </section>
+
+  <section id="functies" class="tight">
+    <div class="wrap">
+      <h2 class="section-title serif">{c.featuresTitle}</h2>
+      <p class="section-sub">{c.featuresSub}</p>
+      <div class="grid-3">
+        {features.map(([icon, title, text]) => (
+          <div class="card">
+            <div class="icon"><Icon name={icon} /></div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="dark">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title serif">{c.aiTitle}</h2>
+        <p class="section-sub">
+          {c.aiSub}
+        </p>
+        <ul class="check-list dark-list">
+          <li><Icon name="check" size={16} />{c.ai1}</li>
+          <li><Icon name="check" size={16} />{c.ai2}</li>
+          <li><Icon name="check" size={16} />{c.ai3}</li>
+          <li><Icon name="check" size={16} />{c.ai4}</li>
+        </ul>
+      </div>
+      <Conversation lang={lang} lines={conversation[lang].lines} note={conversation[lang].note} />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section-title serif">{c.startTitle}</h2>
+      <div class="grid-3 steps">
+        <div class="card"><span class="num">1</span><h3>{c.st1}</h3><p>{c.st1t}</p></div>
+        <div class="card"><span class="num">2</span><h3>{c.st2}</h3><p>{c.st2t}</p></div>
+        <div class="card"><span class="num">3</span><h3>{c.st3}</h3><p>{c.st3t}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <h2 class="section-title serif">{c.pricesTitle}</h2>
+      <p class="section-sub">{c.pricesSub}</p>
+      <Plans sector="restaurant" lang={lang} />
+    </div>
+  </section>
+
+  <Founder lang={lang} />
+
+  <Testimonials sector="restaurant" lang={lang} />
+
+  <DemoCall sector="restaurant" lang={lang} />
+</Base>
+
+<style>
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(40px, 5.2vw, 60px);
+    line-height: 1.03;
+    margin: 18px 0;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .stage {
+    position: relative;
+    height: 460px;
+  }
+
+  .stage :global(.tablet) {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 86%;
+  }
+
+  .stage :global(.phone) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32%;
+  }
+
+  .tight {
+    padding-top: 40px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .dark-list :global(svg) {
+    color: var(--sage);
+  }
+
+  .dark-list li {
+    font-size: 16px;
+  }
+
+  .steps .num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .split {
+      grid-template-columns: 1fr;
+    }
+
+    .stage {
+      height: 400px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .stage {
+      height: 300px;
+    }
+  }
+</style>

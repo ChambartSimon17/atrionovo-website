@@ -1,0 +1,86 @@
+---
+import { testimonials } from "../site.js";
+import { ui } from "../i18n.js";
+
+// Reactions of customers (site.js). Without a sector all
+// of them are shown, with one only those of that sector.
+// Renders nothing while there are none.
+const { sector, lang = "nl" } = Astro.props;
+
+const shown = testimonials.filter((item) => !sector || item.sector === sector);
+---
+
+{shown.length > 0 && (
+  <section class="testimonials">
+    <div class="wrap">
+      <h2 class="section-title serif">{ui[lang].testimonialsTitle}</h2>
+      <div class="quotes">
+        {shown.map((item) => (
+          <figure class="card">
+            <blockquote>“{item.quote[lang] ?? item.quote.nl}”</blockquote>
+            <figcaption>
+              {item.photo ? <img src={item.photo} alt="" width="44" height="44" loading="lazy" /> : <span class="initial">{item.name[0]}</span>}
+              <span><b>{item.name}</b><small>{item.role[lang] ?? item.role.nl}, {item.business}</small></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  blockquote {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.55;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  figcaption img,
+  .initial {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+
+  .initial {
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  figcaption b {
+    display: block;
+    font-size: 15px;
+  }
+
+  figcaption small {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+</style>

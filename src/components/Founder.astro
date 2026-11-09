@@ -1,0 +1,111 @@
+---
+import { site } from "../site.js";
+
+// A note from the founder: who builds AtrioNovo and why.
+const { lang = "nl" } = Astro.props;
+
+const copy = {
+  nl: {
+    eyebrow: "Van de oprichter",
+    title: "Ik ken de keuken van binnenuit.",
+    paragraphs: [
+      "Het is acht uur, elke tafel zit vol en de bonnen blijven komen. Ergens achter de toog rinkelt de telefoon, en niemand kan opnemen. Aan de andere kant hangt iemand die zaterdag wilde komen eten. Die belt nu de zaak om de hoek.",
+      "Als chef heb ik dat moment talloze keren meegemaakt. In een salon is het niet anders: wie masseert, kan niet opnemen. Met mijn diploma toegepaste informatica wist ik dat dit beter kon. Zo is AtrioNovo ontstaan: een receptionist die altijd opneemt, zodat jij kan doen waar je goed in bent.",
+      "Ik zet elke zaak zelf mee op. Heb je een vraag, dan krijg je mij, geen callcenter.",
+    ],
+    role: "Oprichter · achtergrond als chef en in ICT",
+  },
+  fr: {
+    eyebrow: "Le mot du fondateur",
+    title: "Je connais la cuisine de l'intérieur.",
+    paragraphs: [
+      "Il est vingt heures, toutes les tables sont occupées et les bons n'arrêtent pas d'arriver. Quelque part derrière le comptoir, le téléphone sonne, et personne ne peut décrocher. Au bout du fil, quelqu'un voulait venir dîner samedi. Il appelle maintenant le restaurant d'à côté.",
+      "En tant que chef, j'ai vécu ce moment d'innombrables fois. Dans un salon, c'est pareil : quand on masse, on ne peut pas décrocher. Avec mon diplôme en informatique appliquée, je savais qu'on pouvait faire mieux. C'est ainsi qu'est né AtrioNovo : une réceptionniste qui répond toujours, pour que vous puissiez faire ce que vous faites de mieux.",
+      "Je configure moi-même chaque établissement avec vous. Une question ? C'est moi que vous avez au bout du fil, pas un call center.",
+    ],
+    role: "Fondateur · parcours de chef et en informatique",
+  },
+}[lang];
+---
+
+<section class="founder">
+  <div class="wrap">
+    <div class="card note">
+      <img src="/simon.jpg" alt="Simon Chambart" width="600" height="600" loading="lazy" />
+      <div>
+        <span class="eyebrow">{copy.eyebrow}</span>
+        <h2 class="serif">{copy.title}</h2>
+        {copy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="sign">
+          <b>Simon Chambart</b>
+          <span>{copy.role}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .note {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 48px;
+    align-items: center;
+    padding: 40px;
+    background: var(--sand-soft);
+    border: 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    margin: 16px 0 18px;
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #36403c;
+    margin: 0 0 14px;
+    max-width: 640px;
+  }
+
+  .sign {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 15px;
+  }
+
+  .sign span {
+    color: var(--muted);
+  }
+
+  .sign a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 800px) {
+    .note {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    img {
+      max-width: 200px;
+    }
+  }
+</style>

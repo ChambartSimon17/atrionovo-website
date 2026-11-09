@@ -1,33 +1,30 @@
 ---
 import Icon from "./Icon.astro";
-import { plans } from "../site.js";
+import { plans, planText } from "../site.js";
+import { path, ui } from "../i18n.js";
 
 // The monthly plans. sector picks the extra features of
 // that sector; without it the general features are shown.
-const { sector } = Astro.props;
+const { sector, lang = "nl" } = Astro.props;
 
-const demoHref = sector ? `/demo?sector=${sector}` : "/demo";
+const t = ui[lang];
+const demo = path("demo", lang);
+const demoHref = sector ? `${demo}?sector=${sector}` : demo;
 ---
 
 <div class="plans">
   {plans.map((plan) => {
-    const features = [
-      ...plan.common,
-      ...(sector === "restaurant" ? plan.restaurant : sector === "massage" ? plan.massage : []),
-    ];
-
-    if (!sector && plan.id === "pro") {
-      features.push("Tafelplan of rooster en prikklok", "Afrekenen, kastickets en facturen");
-    }
+    const text = planText[lang][plan.id];
+    const features = [...text.common, ...(text[sector ?? "general"] ?? [])];
 
     return (
       <div class:list={["plan", { featured: plan.featured }]}>
-        {plan.featured && <span class="flag">Meest gekozen</span>}
+        {plan.featured && <span class="flag">{t.mostChosen}</span>}
         <h3>{plan.name}</h3>
-        <p class="pitch">{plan.pitch}</p>
-        <div class="price"><b>€ {plan.price}</b><span>/ maand</span></div>
+        <p class="pitch">{text.pitch}</p>
+        <div class="price"><b>€ {plan.price}</b><span>{t.perMonth}</span></div>
         <a class:list={["btn", { ghost: !plan.featured }]} href={`${demoHref}${demoHref.includes("?") ? "&" : "?"}plan=${plan.id}`}>
-          14 dagen gratis proberen
+          {t.tryFree}
         </a>
         <ul class="check-list">
           {features.map((feature) => <li><Icon name="check" size={16} />{feature}</li>)}

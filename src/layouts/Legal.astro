@@ -2,14 +2,14 @@
 import Base from "./Base.astro";
 
 // A plain text page (privacy, terms).
-const { title, description, updated } = Astro.props;
+const { title, description, updated, lang = "nl", page } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} lang={lang} page={page}>
   <section class="legal">
     <div class="wrap narrow">
       <h1 class="serif">{title}</h1>
-      <p class="updated">Laatst bijgewerkt: {updated}</p>
+      <p class="updated">{lang === "fr" ? "Dernière mise à jour :" : "Laatst bijgewerkt:"} {updated}</p>
       <slot />
     </div>
   </section>

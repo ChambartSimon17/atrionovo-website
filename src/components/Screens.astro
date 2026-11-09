@@ -3,22 +3,123 @@
 // app: the day overview, the call log, the floor plan of
 // a restaurant, the team schedule and the checkout of a
 // salon. Example names and numbers only.
-const { screen, sector = "restaurant" } = Astro.props;
+const { screen, sector = "restaurant", lang = "nl" } = Astro.props;
+
+const words = {
+  nl: {
+    date: "Vrijdag 6 november",
+    evening: "Goedenavond",
+    afternoon: "Goedemiddag",
+    aiActive: "AI actief",
+    covers: "Couverts",
+    appointments: "Afspraken",
+    byAi: "Door AI",
+    online: "Online",
+    missed: "Gemist",
+    viaAi: "via AI",
+    app: "app",
+    people: "pers.",
+    calls: "Gesprekken",
+    callBooked: { restaurant: "Tafel voor 4 om 19u geboekt", massage: "Thaise massage za 10u geboekt" },
+    callQuestion: { restaurant: "Vraagt naar een glutenvrij menu", massage: "Vraagt of er cadeaubonnen zijn" },
+    callMoved: { restaurant: "Reservatie verplaatst naar 20u", massage: "Afspraak verplaatst naar dinsdag" },
+    callCancelled: "Annuleert, ziek",
+    booked: "Geboekt",
+    callBack: "Terugbellen",
+    changed: "Gewijzigd",
+    cancelled: "Geannuleerd",
+    room: "Zaal",
+    floorStatus: "21:05 · 62 couverts",
+    free: "Vrij",
+    reserved: "Gereserveerd",
+    arriving: "Komt eraan",
+    seated: "Aan tafel",
+    team: "Team",
+    week: "9 – 13 november",
+    days: ["ma", "di", "wo", "do", "vr"],
+    sick: "Ziek",
+    leave: "Verlof",
+    warn: "2 afspraken van Ploy vallen op ziektedagen",
+    reschedule: "Herplannen",
+    checkout: "Afrekenen",
+    tipFor: "Fooi voor Noi",
+    none: "Geen",
+    total: "Totaal",
+    proof: "Bewijs voor de klant",
+    receipt: "Kasticket",
+    invoice: "Factuur",
+    terminal: "Terminal",
+    cash: "Contant",
+    showQr: "QR-code tonen",
+    treatments: ["Thaise massage 90 min", "Voetreflex 60 min", "Hot stones 75 min", "Sportmassage 60 min", "Thaise massage 60 min"],
+    hotStones: "Hot stones",
+  },
+  fr: {
+    date: "Vendredi 6 novembre",
+    evening: "Bonsoir",
+    afternoon: "Bon après-midi",
+    aiActive: "IA active",
+    covers: "Couverts",
+    appointments: "Rendez-vous",
+    byAi: "Par l'IA",
+    online: "En ligne",
+    missed: "Manqués",
+    viaAi: "via IA",
+    app: "app",
+    people: "pers.",
+    calls: "Appels",
+    callBooked: { restaurant: "Table pour 4 à 19h réservée", massage: "Massage thaï sam. 10h réservé" },
+    callQuestion: { restaurant: "Demande un menu sans gluten", massage: "Demande s'il y a des bons cadeaux" },
+    callMoved: { restaurant: "Réservation déplacée à 20h", massage: "Rendez-vous déplacé à mardi" },
+    callCancelled: "Annule, malade",
+    booked: "Réservé",
+    callBack: "À rappeler",
+    changed: "Modifié",
+    cancelled: "Annulé",
+    room: "Salle",
+    floorStatus: "21:05 · 62 couverts",
+    free: "Libre",
+    reserved: "Réservée",
+    arriving: "Arrive",
+    seated: "À table",
+    team: "Équipe",
+    week: "9 – 13 novembre",
+    days: ["lu", "ma", "me", "je", "ve"],
+    sick: "Malade",
+    leave: "Congé",
+    warn: "2 rendez-vous de Ploy tombent sur des jours de maladie",
+    reschedule: "Replanifier",
+    checkout: "Encaisser",
+    tipFor: "Pourboire pour Noi",
+    none: "Aucun",
+    total: "Total",
+    proof: "Justificatif pour le client",
+    receipt: "Ticket",
+    invoice: "Facture",
+    terminal: "Terminal",
+    cash: "Espèces",
+    showQr: "Afficher le QR code",
+    treatments: ["Massage thaï 90 min", "Réflexologie 60 min", "Pierres chaudes 75 min", "Massage sportif 60 min", "Massage thaï 60 min"],
+    hotStones: "Pierres chaudes",
+  },
+};
+
+const w = words[lang];
 
 const restaurantRows = [
-  ["19:00", "Familie Peeters", "4 pers.", "AI"],
-  ["19:15", "Lien Wouters", "2 pers.", "Online"],
-  ["19:30", "Jonas De Smet", "6 pers.", "AI"],
-  ["20:00", "Sarah Claes", "2 pers.", "App"],
-  ["20:30", "Tom Janssens", "3 pers.", "AI"],
+  ["19:00", "Familie Peeters", `4 ${w.people}`, "AI"],
+  ["19:15", "Lien Wouters", `2 ${w.people}`, "Online"],
+  ["19:30", "Jonas De Smet", `6 ${w.people}`, "AI"],
+  ["20:00", "Sarah Claes", `2 ${w.people}`, "App"],
+  ["20:30", "Tom Janssens", `3 ${w.people}`, "AI"],
 ];
 
 const salonRows = [
-  ["10:00", "Lien Wouters", "Thaise massage 90 min", "AI"],
-  ["11:00", "Sarah Claes", "Voetreflex 60 min", "Online"],
-  ["13:30", "An Peeters", "Hot stones 75 min", "AI"],
-  ["15:00", "Tom Janssens", "Sportmassage 60 min", "App"],
-  ["16:30", "Eva Maes", "Thaise massage 60 min", "AI"],
+  ["10:00", "Lien Wouters", w.treatments[0], "AI"],
+  ["11:00", "Sarah Claes", w.treatments[1], "Online"],
+  ["13:30", "An Peeters", w.treatments[2], "AI"],
+  ["15:00", "Tom Janssens", w.treatments[3], "App"],
+  ["16:30", "Eva Maes", w.treatments[4], "AI"],
 ];
 
 const rows = sector === "restaurant" ? restaurantRows : salonRows;
@@ -34,10 +135,13 @@ const tables = [
   { n: "T8", shape: "square", state: "seated" },
 ];
 
+const S = w.sick;
+const L = w.leave;
+
 const schedule = [
   { name: "Noi", days: ["10–18", "10–18", "–", "12–20", "10–16"] },
-  { name: "Ploy", days: ["Ziek", "Ziek", "10–18", "10–18", "10–18"] },
-  { name: "Mali", days: ["–", "12–20", "12–20", "Verlof", "Verlof"] },
+  { name: "Ploy", days: [S, S, "10–18", "10–18", "10–18"] },
+  { name: "Mali", days: ["–", "12–20", "12–20", L, L] },
   { name: "Anong", days: ["14–20", "–", "9–13", "14–20", "14–20"] },
 ];
 ---
@@ -46,22 +150,22 @@ const schedule = [
   <div class="pad">
     <div class="row between">
       <div>
-        <div class="muted">Vrijdag 6 november</div>
-        <div class="h">{sector === "restaurant" ? "Goedenavond" : "Goedemiddag"}</div>
+        <div class="muted">{w.date}</div>
+        <div class="h">{sector === "restaurant" ? w.evening : w.afternoon}</div>
       </div>
-      <span class="tag green">AI actief</span>
+      <span class="tag green">{w.aiActive}</span>
     </div>
     <div class="tiles">
-      <div class="tile primary"><span>{sector === "restaurant" ? "Couverts" : "Afspraken"}</span><b>{sector === "restaurant" ? "86" : "14"}</b></div>
-      <div class="tile"><span>Door AI</span><b>{sector === "restaurant" ? "19" : "6"}</b></div>
-      <div class="tile"><span>Online</span><b>{sector === "restaurant" ? "12" : "4"}</b></div>
-      <div class="tile"><span>Gemist</span><b>0</b></div>
+      <div class="tile primary"><span>{sector === "restaurant" ? w.covers : w.appointments}</span><b>{sector === "restaurant" ? "86" : "14"}</b></div>
+      <div class="tile"><span>{w.byAi}</span><b>{sector === "restaurant" ? "19" : "6"}</b></div>
+      <div class="tile"><span>{w.online}</span><b>{sector === "restaurant" ? "12" : "4"}</b></div>
+      <div class="tile"><span>{w.missed}</span><b>0</b></div>
     </div>
     {rows.map(([time, name, detail, source]) => (
       <div class="item">
         <b>{time}</b>
         <span class="grow">{name} <span class="muted">· {detail}</span></span>
-        <span class:list={["tag", source === "AI" ? "green" : source === "Online" ? "blue" : "grey"]}>{source === "AI" ? "via AI" : source.toLowerCase()}</span>
+        <span class:list={["tag", source === "AI" ? "green" : source === "Online" ? "blue" : "grey"]}>{source === "AI" ? w.viaAi : source === "Online" ? w.online.toLowerCase() : w.app}</span>
       </div>
     ))}
   </div>
@@ -69,60 +173,60 @@ const schedule = [
 
 {screen === "calls" && (
   <div>
-    <div class="h" style="margin-bottom:8px">Gesprekken</div>
-    <div class="call"><b>+32 470 12 34 56</b><span class="muted">{sector === "restaurant" ? "Tafel voor 4 om 19u geboekt" : "Thaise massage za 10u geboekt"}</span><span class="tag green">Geboekt · 1:42</span></div>
-    <div class="call"><b>Marie Dupont</b><span class="muted">{sector === "restaurant" ? "Vraagt naar een glutenvrij menu" : "Vraagt of er cadeaubonnen zijn"}</span><span class="tag sand">Terugbellen</span></div>
-    <div class="call"><b>+32 495 88 77 66</b><span class="muted">{sector === "restaurant" ? "Reservatie verplaatst naar 20u" : "Afspraak verplaatst naar dinsdag"}</span><span class="tag green">Gewijzigd · 0:58</span></div>
-    <div class="call"><b>Jan Vermeulen</b><span class="muted">Annuleert, ziek</span><span class="tag grey">Geannuleerd · 0:41</span></div>
+    <div class="h" style="margin-bottom:8px">{w.calls}</div>
+    <div class="call"><b>+32 470 12 34 56</b><span class="muted">{w.callBooked[sector]}</span><span class="tag green">{w.booked} · 1:42</span></div>
+    <div class="call"><b>Marie Dupont</b><span class="muted">{w.callQuestion[sector]}</span><span class="tag sand">{w.callBack}</span></div>
+    <div class="call"><b>+32 495 88 77 66</b><span class="muted">{w.callMoved[sector]}</span><span class="tag green">{w.changed} · 0:58</span></div>
+    <div class="call"><b>Jan Vermeulen</b><span class="muted">{w.callCancelled}</span><span class="tag grey">{w.cancelled} · 0:41</span></div>
   </div>
 )}
 
 {screen === "floor" && (
   <div class="floor">
-    <div class="row between light"><b>Zaal</b><span>21:05 · 62 couverts</span></div>
+    <div class="row between light"><b>{w.room}</b><span>{w.floorStatus}</span></div>
     <div class="tables">
       {tables.map((table) => (
         <div class:list={["table", table.shape, table.state]}>{table.n}</div>
       ))}
     </div>
     <div class="legend">
-      <span><i class="free"></i>Vrij</span><span><i class="reserved"></i>Gereserveerd</span><span><i class="arriving"></i>Komt eraan</span><span><i class="seated"></i>Aan tafel</span>
+      <span><i class="free"></i>{w.free}</span><span><i class="reserved"></i>{w.reserved}</span><span><i class="arriving"></i>{w.arriving}</span><span><i class="seated"></i>{w.seated}</span>
     </div>
   </div>
 )}
 
 {screen === "schedule" && (
   <div class="pad">
-    <div class="row between"><div class="h">Team</div><span class="muted">9 – 13 november</span></div>
+    <div class="row between"><div class="h">{w.team}</div><span class="muted">{w.week}</span></div>
     <div class="sched">
-      <span></span>{["ma", "di", "wo", "do", "vr"].map((day) => <b class="muted center">{day}</b>)}
+      <span></span>{w.days.map((day) => <b class="muted center">{day}</b>)}
       {schedule.map((person) => (
         <>
           <b>{person.name}</b>
           {person.days.map((value) => (
-            <span class:list={["cell", value === "Ziek" ? "sick" : value === "Verlof" ? "leave" : value === "–" ? "off" : "on"]}>{value}</span>
+            <span class:list={["cell", value === S ? "sick" : value === L ? "leave" : value === "–" ? "off" : "on"]}>{value}</span>
           ))}
         </>
       ))}
     </div>
-    <div class="warn">2 afspraken van Ploy vallen op ziektedagen · <u>Herplannen</u></div>
+    <div class="warn">{w.warn} · <u>{w.reschedule}</u></div>
   </div>
 )}
 
 {screen === "checkout" && (
   <div>
-    <div class="h" style="margin-bottom:8px">Afrekenen</div>
+    <div class="h" style="margin-bottom:8px">{w.checkout}</div>
     <div class="box">
-      <div class="row between"><span>Thaise massage 90 min</span><b>€ 85,00</b></div>
-      <div class="row between"><span>Hot stones</span><b>€ 10,00</b></div>
-      <div class="muted" style="margin-top:6px">Fooi voor Noi</div>
-      <div class="tips"><span>Geen</span><span>5%</span><span class="on">10%</span><span>€ …</span></div>
-      <div class="row between total"><b>Totaal</b><b>€ 104,50</b></div>
+      <div class="row between"><span>{w.treatments[0]}</span><b>€ 85,00</b></div>
+      <div class="row between"><span>{w.hotStones}</span><b>€ 10,00</b></div>
+      <div class="muted" style="margin-top:6px">{w.tipFor}</div>
+      <div class="tips"><span>{w.none}</span><span>5%</span><span class="on">10%</span><span>€ …</span></div>
+      <div class="row between total"><b>{w.total}</b><b>€ 104,50</b></div>
     </div>
-    <div class="muted" style="margin:8px 0 4px">Bewijs voor de klant</div>
-    <div class="seg"><span>Geen</span><span>Kasticket</span><span class="on">Factuur</span></div>
-    <div class="methods"><span class="on">QR-code</span><span>Terminal</span><span>Contant</span></div>
-    <div class="pay">QR-code tonen</div>
+    <div class="muted" style="margin:8px 0 4px">{w.proof}</div>
+    <div class="seg"><span>{w.none}</span><span>{w.receipt}</span><span class="on">{w.invoice}</span></div>
+    <div class="methods"><span class="on">QR</span><span>{w.terminal}</span><span>{w.cash}</span></div>
+    <div class="pay">{w.showQr}</div>
   </div>
 )}
 

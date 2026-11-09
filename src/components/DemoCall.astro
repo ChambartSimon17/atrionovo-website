@@ -1,12 +1,16 @@
 ---
 import Icon from "./Icon.astro";
 import { site } from "../site.js";
+import { path, ui } from "../i18n.js";
 
 // The closing call to action: call the demo receptionist
 // (when a demo number is set) or ask for a demo.
-const { sector } = Astro.props;
+const { sector, lang = "nl" } = Astro.props;
 
-const demoHref = sector ? `/demo?sector=${sector}` : "/demo";
+const t = ui[lang];
+const demo = path("demo", lang);
+const demoHref = sector ? `${demo}?sector=${sector}` : demo;
+const callText = t.callDemo("{phone}", sector === "massage" ? t.appointment : t.table).split("{phone}");
 const phoneHref = site.demoPhone ? `tel:${site.demoPhone.replace(/\s/g, "")}` : null;
 ---
 
@@ -16,19 +20,19 @@ const phoneHref = site.demoPhone ? `tel:${site.demoPhone.replace(/\s/g, "")}` : 
       <div class="text">
         {phoneHref ? (
           <>
-            <h2 class="serif">Hoor zelf hoe het klinkt</h2>
-            <p>Bel onze demo-receptionist op <a href={phoneHref}>{site.demoPhone}</a> en boek een {sector === "massage" ? "afspraak" : "tafel"}. Of plan 20 minuten met ons.</p>
+            <h2 class="serif">{t.hearIt}</h2>
+            <p>{callText[0]}<a href={phoneHref}>{site.demoPhone}</a>{callText[1]}</p>
           </>
         ) : (
           <>
-            <h2 class="serif">Klaar om nooit meer een oproep te missen?</h2>
-            <p>Plan 20 minuten met ons. We tonen de app en zetten je zaak op in één dag.</p>
+            <h2 class="serif">{t.neverMiss}</h2>
+            <p>{t.plan20}</p>
           </>
         )}
       </div>
       <div class="buttons">
-        {phoneHref && <a class="btn light" href={phoneHref}><Icon name="phone" size={18} /> Bel de demo</a>}
-        <a class:list={["btn", phoneHref ? "outline" : "light"]} href={demoHref}>Demo aanvragen <Icon name="arrow" size={18} /></a>
+        {phoneHref && <a class="btn light" href={phoneHref}><Icon name="phone" size={18} /> {t.callTheDemo}</a>}
+        <a class:list={["btn", phoneHref ? "outline" : "light"]} href={demoHref}>{t.requestDemo} <Icon name="arrow" size={18} /></a>
       </div>
     </div>
   </div>

@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
+import { languages, path, ui } from "../i18n.js";
 
 // ======================================================
 // Base layout
@@ -12,52 +13,69 @@ import Icon from "../components/Icon.astro";
 // badge next to the logo, its own links and its accent
 // colour; it never links to the other sector except for
 // a small "Ander type zaak?" in the footer.
+//
+// lang: "nl" or "fr". page: the key of this page in
+// i18n.js, for the language switch and hreflang.
 // ======================================================
 
 const {
   title,
   description,
   sector,
+  lang = "nl",
+  page = "home",
 } = Astro.props;
 
-const demoHref = sector ? `/demo?sector=${sector}` : "/demo";
+const t = ui[lang];
+const other = lang === "nl" ? "fr" : "nl";
+const restaurantsPath = path("restaurants", lang);
+const massagePath = path("massage", lang);
+const pricingPath = path("pricing", lang);
+const demoPath = path("demo", lang);
+const demoHref = sector ? `${demoPath}?sector=${sector}` : demoPath;
+const contactHref = `${demoPath}#contact`;
 
 const links = sector === "restaurant"
   ? [
-      { href: "/restaurants#functies", label: "Functies" },
-      { href: "/restaurants#ai", label: "AI-receptionist" },
-      { href: "/prijzen?sector=restaurant", label: "Prijzen" },
+      { href: `${restaurantsPath}#functies`, label: t.features },
+      { href: `${restaurantsPath}#ai`, label: t.aiReceptionist },
+      { href: `${pricingPath}?sector=restaurant`, label: t.pricing },
     ]
   : sector === "massage"
     ? [
-        { href: "/massage#functies", label: "Functies" },
-        { href: "/massage#team", label: "Team en kassa" },
-        { href: "/prijzen?sector=massage", label: "Prijzen" },
+        { href: `${massagePath}#functies`, label: t.features },
+        { href: `${massagePath}#team`, label: t.teamAndTill },
+        { href: `${pricingPath}?sector=massage`, label: t.pricing },
       ]
     : [
-        { href: "/restaurants", label: "Restaurants" },
-        { href: "/massage", label: "Massage & wellness" },
-        { href: "/prijzen", label: "Prijzen" },
-        { href: "/demo#contact", label: "Contact" },
+        { href: restaurantsPath, label: t.restaurants },
+        { href: massagePath, label: t.massage },
+        { href: pricingPath, label: t.pricing },
+        { href: contactHref, label: t.contact },
       ];
 
-const badge = sector === "restaurant" ? "Restaurants" : sector === "massage" ? "Massage & wellness" : null;
-const pageTitle = title ? `${title} · AtrioNovo` : "AtrioNovo · AI-receptionist en boekingsapp";
+const badge = sector === "restaurant" ? t.restaurants : sector === "massage" ? t.massage : null;
+const pageTitle = title ? `${title} · AtrioNovo` : t.defaultTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternates = languages.map((code) => ({ code, href: new URL(path(page, code), Astro.site) }));
+const sectorHome = sector === "restaurant" ? restaurantsPath : sector === "massage" ? massagePath : path("home", lang);
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "fr" ? "fr_BE" : "nl_BE"} />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#1F5F55" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,7 +88,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body data-sector={sector}>
     <header class="header">
       <nav class="wrap nav">
-        <a href={sector === "restaurant" ? "/restaurants" : sector === "massage" ? "/massage" : "/"} class="home" aria-label="AtrioNovo">
+        <a href={sectorHome} class="home" aria-label="AtrioNovo">
           <Logo />
           {badge && <span class="badge">{badge}</span>}
         </a>
@@ -80,14 +98,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </div>
 
         <div class="actions">
-          <a class="btn" href={demoHref}>Demo aanvragen</a>
+          <a class="lang" href={path(page, other)} hreflang={other} lang={other} title={t.otherLanguage}>{t.otherLanguageShort}</a>
+          <a class="btn" href={demoHref}>{t.requestDemo}</a>
         </div>
 
         <details class="mobile">
-          <summary aria-label="Menu"><Icon name="menu" size={24} /></summary>
+          <summary aria-label={t.menu}><Icon name="menu" size={24} /></summary>
           <div class="sheet">
             {links.map((link) => <a href={link.href}>{link.label}</a>)}
-            <a class="btn" href={demoHref}>Demo aanvragen</a>
+            <a href={path(page, other)} hreflang={other} lang={other}>{t.otherLanguage}</a>
+            <a class="btn" href={demoHref}>{t.requestDemo}</a>
           </div>
         </details>
       </nav>
@@ -101,36 +121,36 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <div class="wrap grid">
         <div>
           <Logo size={30} />
-          <p>De AI-receptionist en boekingsapp voor Belgische zaken.</p>
+          <p>{t.tagline}</p>
           <a href="mailto:simon@atrionovo.com">simon@atrionovo.com</a>
         </div>
         {sector ? (
           <div>
-            <b>Product</b>
-            <a href={sector === "restaurant" ? "/restaurants" : "/massage"}>Overzicht</a>
-            <a href={sector === "restaurant" ? "/prijzen?sector=restaurant" : "/prijzen?sector=massage"}>Prijzen</a>
-            <a href={demoHref}>Demo aanvragen</a>
+            <b>{t.product}</b>
+            <a href={sectorHome}>{t.overview}</a>
+            <a href={`${pricingPath}?sector=${sector}`}>{t.pricing}</a>
+            <a href={demoHref}>{t.requestDemo}</a>
           </div>
         ) : (
           <div>
-            <b>Product</b>
-            <a href="/restaurants">Restaurants</a>
-            <a href="/massage">Massage &amp; wellness</a>
-            <a href="/prijzen">Prijzen</a>
+            <b>{t.product}</b>
+            <a href={restaurantsPath}>{t.restaurants}</a>
+            <a href={massagePath}>{t.massage}</a>
+            <a href={pricingPath}>{t.pricing}</a>
           </div>
         )}
         <div>
-          <b>Bedrijf</b>
-          <a href="/demo#contact">Contact</a>
-          {sector && <a href="/">Ander type zaak?</a>}
+          <b>{t.company}</b>
+          <a href={contactHref}>{t.contact}</a>
+          {sector && <a href={path("home", lang)}>{t.otherBusiness}</a>}
         </div>
         <div>
-          <b>Juridisch</b>
-          <a href="/privacy">Privacy</a>
-          <a href="/voorwaarden">Voorwaarden</a>
+          <b>{t.legal}</b>
+          <a href={path("privacy", lang)}>{t.privacy}</a>
+          <a href={path("terms", lang)}>{t.terms}</a>
         </div>
       </div>
-      <div class="wrap copy">© {new Date().getFullYear()} AtrioNovo · Gemaakt in België</div>
+      <div class="wrap copy">© {new Date().getFullYear()} AtrioNovo · {t.madeIn}</div>
     </footer>
   </body>
 </html>
@@ -195,6 +215,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
   .actions .btn {
     padding: 11px 18px;
+  }
+
+  .lang {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 10px;
+  }
+
+  .lang:hover {
+    color: var(--text);
+    border-color: var(--text);
   }
 
   .mobile {

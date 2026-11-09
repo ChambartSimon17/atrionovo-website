@@ -1,0 +1,311 @@
+---
+import Base from "../layouts/Base.astro";
+import Device from "../components/Device.astro";
+import Screens from "../components/Screens.astro";
+import Icon from "../components/Icon.astro";
+import Conversation from "../components/Conversation.astro";
+import Plans from "../components/Plans.astro";
+import DemoCall from "../components/DemoCall.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Founder from "../components/Founder.astro";
+import { path } from "../i18n.js";
+
+
+const { lang = "nl" } = Astro.props;
+const demoHref = `${path("demo", lang)}?sector=massage`;
+
+const features = {
+  nl: [
+    ["phone", "Afspraken per telefoon", "Ook als je handen vol olie zitten: de AI boekt de juiste behandeling bij een vrije therapeut, in een vrije kamer."],
+    ["globeLink", "Online boeken", "Een boekingspagina voor je website, verbonden met dezelfde agenda. Nooit dubbel geboekt."],
+    ["door", "Kamers en behandelingen", "Welke massage in welke kamer kan, wie ze geeft en hoe lang ze duurt. De agenda houdt er rekening mee."],
+    ["users", "Klantenkaarten", "Elke klant met zijn bezoeken, voorkeuren en notities. Je weet meteen wie er terugkomt."],
+    ["bell", "Meldingen", "Een melding op je gsm bij elke nieuwe boeking of wanneer iemand teruggebeld wil worden."],
+    ["chart", "Inzicht", "Omzet, bezetting van je kamers en therapeuten, en hoe je klanten boeken."],
+  ],
+  fr: [
+    ["phone", "Rendez-vous par téléphone", "Même quand vous avez les mains pleines d'huile : l'IA réserve le bon soin chez un thérapeute libre, dans une cabine libre."],
+    ["globeLink", "Réservation en ligne", "Une page de réservation pour votre site web, reliée au même agenda. Jamais de double réservation."],
+    ["door", "Cabines et soins", "Quel massage dans quelle cabine, qui le donne et combien de temps il dure. L'agenda en tient compte."],
+    ["users", "Fiches clients", "Chaque client avec ses visites, ses préférences et vos notes. Vous savez tout de suite qui revient."],
+    ["bell", "Notifications", "Une notification sur votre téléphone à chaque nouvelle réservation ou quand quelqu'un souhaite être rappelé."],
+    ["chart", "Analyses", "Chiffre d'affaires, occupation de vos cabines et thérapeutes, et comment vos clients réservent."],
+  ],
+}[lang];
+
+const conversation = {
+  nl: {
+    lines: [
+      { from: "ai", text: "Goedemiddag, Lotus Spa. Waarmee kan ik u helpen?" },
+      { from: "caller", text: "Kan ik zaterdagochtend een Thaise massage van anderhalf uur boeken?" },
+      { from: "ai", text: "Zaterdag heb ik om tien uur of om half twaalf nog plaats voor een Thaise massage van 90 minuten. Wat past u?" },
+      { from: "caller", text: "Tien uur, graag." },
+      { from: "ai", text: "Genoteerd: zaterdag om tien uur, Thaise massage van 90 minuten. Tot dan!" },
+    ],
+    note: "Afspraak aangemaakt · kamer 2 · 0:54",
+  },
+  fr: {
+    lines: [
+      { from: "ai", text: "Bonjour, Lotus Spa. Comment puis-je vous aider ?" },
+      { from: "caller", text: "Puis-je réserver un massage thaï d'une heure et demie samedi matin ?" },
+      { from: "ai", text: "Samedi, j'ai encore de la place à dix heures ou à onze heures et demie pour un massage thaï de 90 minutes. Qu'est-ce qui vous convient ?" },
+      { from: "caller", text: "Dix heures, s'il vous plaît." },
+      { from: "ai", text: "C'est noté : samedi à dix heures, massage thaï de 90 minutes. À samedi !" },
+    ],
+    note: "Rendez-vous créé · cabine 2 · 0:54",
+  },
+};
+
+const copy = {
+  nl: {
+    "eyebrow": "Voor massage & wellness",
+    "demo": "Demo aanvragen",
+    "seeFeatures": "Bekijk de functies",
+    "title": "Afspraken, team en kassa voor massagesalons",
+    "description": "Een AI-receptionist die afspraken boekt bij de juiste therapeut en kamer, roosters, afwezigheden en een prikklok, en afrekenen met kastickets en facturen. Voor massagesalons en wellness in België.",
+    "h1a": "Jij masseert.",
+    "h1b": "Wij nemen de telefoon op.",
+    "lead": "AtrioNovo boekt elke oproep bij een vrije therapeut in een vrije kamer, regelt de roosters van je team en\n          rekent af na de behandeling. Zodat er rust is in je agenda en tijd voor je klanten.",
+    "featuresTitle": "Je salon, van boeking tot betaling",
+    "featuresSub": "Alles wat je nodig hebt om je agenda vol en je dag rustig te houden.",
+    "teamTitle": "Je team en je kassa, geregeld",
+    "teamSub": "Wat een salon met meerdere therapeuten elke dag nodig heeft.",
+    "t1": "Roosters en afwezigheden",
+    "t1t": "Een vaste week per therapeut, andere uren op een dag, ziek of verlof in één tik. De AI en je website boeken alleen wie echt werkt. Afspraken op een ziektedag geef je met één tik aan een vrije collega.",
+    "t2": "Prikklok met pincode en foto",
+    "t2t": "Een iPad aan de receptie: naam, eigen pincode, selfie, klaar. Je ziet wie er is, wie te laat kwam en hoeveel uren er gewerkt zijn, klaar voor de loonadministratie.",
+    "t3": "Afrekenen en facturen",
+    "t3t": "Producten en fooi erbij, betalen met QR-code, je eigen terminal of cash. Een kasticket per mail, of een factuur met btw voor zelfstandigen die ze willen aftrekken.",
+    "aiTitle": "Een receptionist die nooit een behandeling onderbreekt",
+    "aiSub": "De AI kent je behandelingen, je therapeuten en je kamers. Hij spreekt Nederlands, Frans en Engels, en\n          boekt alleen wat echt kan.",
+    "ai1": "Boekt, verplaatst en annuleert afspraken",
+    "ai2": "Kiest zelf een vrije therapeut en kamer",
+    "ai3": "Stelt een ander moment voor als het volzet is",
+    "ai4": "Zet vragen die hij niet kan beantwoorden klaar om terug te bellen",
+    "pricesTitle": "Eenvoudige prijzen",
+    "pricesSub": "Per maand, per salon. Maandelijks opzegbaar, 14 dagen gratis proberen."
+  },
+  fr: {
+    "eyebrow": "Pour massage & bien-être",
+    "demo": "Demander une démo",
+    "seeFeatures": "Voir les fonctionnalités",
+    "title": "Rendez-vous, équipe et caisse pour salons de massage",
+    "description": "Une réceptionniste IA qui réserve chez le bon thérapeute dans la bonne cabine, horaires, absences et pointeuse, et encaissement avec tickets de caisse et factures. Pour les salons de massage et de bien-être en Belgique.",
+    "h1a": "Vous massez.",
+    "h1b": "Nous décrochons le téléphone.",
+    "lead": "AtrioNovo réserve chaque appel chez un thérapeute libre dans une cabine libre, gère les horaires de votre équipe et encaisse après le soin. Pour un agenda serein et du temps pour vos clients.",
+    "featuresTitle": "Votre salon, de la réservation au paiement",
+    "featuresSub": "Tout ce qu'il faut pour un agenda rempli et une journée sereine.",
+    "teamTitle": "Votre équipe et votre caisse, réglées",
+    "teamSub": "Ce dont un salon avec plusieurs thérapeutes a besoin chaque jour.",
+    "t1": "Horaires et absences",
+    "t1t": "Une semaine type par thérapeute, d'autres heures un jour donné, maladie ou congé en un geste. L'IA et votre site ne réservent que ceux qui travaillent vraiment. Les rendez-vous d'un jour de maladie passent en un geste à un collègue libre.",
+    "t2": "Pointeuse avec code PIN et photo",
+    "t2t": "Un iPad à l'accueil : nom, code PIN personnel, selfie, c'est fait. Vous voyez qui est là, qui est arrivé en retard et combien d'heures ont été prestées, prêt pour le secrétariat social.",
+    "t3": "Encaissement et factures",
+    "t3t": "Produits et pourboire en plus, paiement par QR code, votre propre terminal ou en espèces. Un ticket de caisse par e-mail, ou une facture avec TVA pour les indépendants qui veulent la déduire.",
+    "aiTitle": "Une réceptionniste qui n'interrompt jamais un soin",
+    "aiSub": "L'IA connaît vos soins, vos thérapeutes et vos cabines. Elle parle néerlandais, français et anglais, et ne réserve que ce qui est vraiment possible.",
+    "ai1": "Réserve, déplace et annule des rendez-vous",
+    "ai2": "Choisit elle-même un thérapeute et une cabine libres",
+    "ai3": "Propose un autre moment quand c'est complet",
+    "ai4": "Note les questions auxquelles elle ne peut pas répondre pour que vous rappeliez",
+    "pricesTitle": "Des tarifs simples",
+    "pricesSub": "Par mois, par salon. Résiliable chaque mois, essai gratuit de 14 jours."
+  },
+};
+
+const c = copy[lang];
+---
+
+<Base
+  lang={lang}
+  page="massage"
+  sector="massage"
+  title={c.title}
+  description={c.description}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><Icon name="leaf" size={15} /> {c.eyebrow}</span>
+        <h1 class="serif">{c.h1a}<br />{c.h1b}</h1>
+        <p class="lead">
+          {c.lead}
+        </p>
+        <div class="buttons">
+          <a class="btn" href={demoHref}>{c.demo}</a>
+          <a class="btn ghost" href="#functies">{c.seeFeatures}</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <Device kind="tablet" class="tablet"><Screens screen="schedule" sector="massage" lang={lang} /></Device>
+        <Device kind="phone" class="phone"><Screens screen="checkout" sector="massage" lang={lang} /></Device>
+      </div>
+    </div>
+  </section>
+
+  <section id="functies" class="tight">
+    <div class="wrap">
+      <h2 class="section-title serif">{c.featuresTitle}</h2>
+      <p class="section-sub">{c.featuresSub}</p>
+      <div class="grid-3">
+        {features.map(([icon, title, text]) => (
+          <div class="card">
+            <div class="icon"><Icon name={icon} /></div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2 class="section-title serif">{c.teamTitle}</h2>
+      <p class="section-sub">{c.teamSub}</p>
+      <div class="team-grid">
+        <div class="card big">
+          <div class="icon"><Icon name="calendar" /></div>
+          <h3>{c.t1}</h3>
+          <p>{c.t1t}</p>
+        </div>
+        <div class="card big">
+          <div class="icon"><Icon name="clock" /></div>
+          <h3>{c.t2}</h3>
+          <p>{c.t2t}</p>
+        </div>
+        <div class="card big">
+          <div class="icon"><Icon name="card" /></div>
+          <h3>{c.t3}</h3>
+          <p>{c.t3t}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title serif">{c.aiTitle}</h2>
+        <p class="section-sub">
+          {c.aiSub}
+        </p>
+        <ul class="check-list dark-list">
+          <li><Icon name="check" size={16} />{c.ai1}</li>
+          <li><Icon name="check" size={16} />{c.ai2}</li>
+          <li><Icon name="check" size={16} />{c.ai3}</li>
+          <li><Icon name="check" size={16} />{c.ai4}</li>
+        </ul>
+      </div>
+      <Conversation lang={lang} lines={conversation[lang].lines} note={conversation[lang].note} />
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <h2 class="section-title serif">{c.pricesTitle}</h2>
+      <p class="section-sub">{c.pricesSub}</p>
+      <Plans sector="massage" lang={lang} />
+    </div>
+  </section>
+
+  <Founder lang={lang} />
+
+  <Testimonials sector="massage" lang={lang} />
+
+  <DemoCall sector="massage" lang={lang} />
+</Base>
+
+<style>
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(40px, 5.2vw, 60px);
+    line-height: 1.03;
+    margin: 18px 0;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .stage {
+    position: relative;
+    height: 460px;
+  }
+
+  .stage :global(.tablet) {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 86%;
+  }
+
+  .stage :global(.phone) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32%;
+  }
+
+  .tight {
+    padding-top: 40px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .big p {
+    font-size: 15.5px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .dark-list :global(svg) {
+    color: var(--sage);
+  }
+
+  .dark-list li {
+    font-size: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .split,
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stage {
+      height: 400px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .stage {
+      height: 300px;
+    }
+  }
+</style>
