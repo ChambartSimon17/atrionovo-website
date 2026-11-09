@@ -11,7 +11,7 @@ import { company } from "../../site.js";
   updated="novembre 2026"
 >
   <p>
-    {company.name}{company.address && `, ${company.address}`}{company.enterpriseNumber && `, numéro d'entreprise ${company.enterpriseNumber}`}
+    {company.name} (entreprise individuelle de {company.owner}), {company.address}, numéro d'entreprise {company.enterpriseNumber}, TVA {company.vatNumber},{" "}
     est responsable de ce site web et de l'application AtrioNovo. Pour toute question sur vos données, écrivez à
     <a href={`mailto:${company.email}`}>{company.email}</a>.
   </p>

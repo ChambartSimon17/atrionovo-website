@@ -15,12 +15,15 @@ export const site = {
   email: "simon@atrionovo.com",
 };
 
-// Who runs the site and the app, for the legal pages.
-// Fill in the address and enterprise number when known.
+// Who runs the site and the app: a sole proprietorship
+// of Simon Chambart, as registered in the KBO. Shown in
+// the footer and on the legal pages, as Belgian law asks.
 export const company = {
   name: "AtrioNovo",
-  address: "",
-  enterpriseNumber: "",
+  owner: "Simon Chambart",
+  address: "Komvest 116 bus A3, 8000 Brugge",
+  enterpriseNumber: "1020.561.744",
+  vatNumber: "BE 1020.561.744",
   email: "simon@atrionovo.com",
 };
 

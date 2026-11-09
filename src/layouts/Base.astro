@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
-import { site } from "../site.js";
+import { company, site } from "../site.js";
 import { languages, path, ui } from "../i18n.js";
 
 // ======================================================
@@ -177,7 +177,10 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
           <a href={path("terms", lang)}>{t.terms}</a>
         </div>
       </div>
-      <div class="wrap copy">© {new Date().getFullYear()} AtrioNovo · {t.madeIn}</div>
+      <div class="wrap copy">
+        <span>© {new Date().getFullYear()} {company.name} · {company.owner} · {company.address}</span>
+        <span>{t.enterpriseNumber} {company.enterpriseNumber} · {t.vat} {company.vatNumber} · {t.madeIn}</span>
+      </div>
     </footer>
   </body>
 </html>
@@ -342,6 +345,10 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
   .copy {
     margin-top: 36px;
     font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    justify-content: space-between;
   }
 
   @media (max-width: 900px) {

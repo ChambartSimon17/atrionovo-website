@@ -10,7 +10,7 @@ import { company } from "../site.js";
   updated="november 2026"
 >
   <p>
-    {company.name}{company.address && `, ${company.address}`}{company.enterpriseNumber && `, ondernemingsnummer ${company.enterpriseNumber}`}
+    {company.name} (eenmanszaak van {company.owner}), {company.address}, ondernemingsnummer {company.enterpriseNumber}, btw {company.vatNumber},{" "}
     is verantwoordelijk voor deze website en voor de AtrioNovo-app. Vragen over je gegevens stel je aan
     <a href={`mailto:${company.email}`}>{company.email}</a>.
   </p>

@@ -50,6 +50,8 @@ export const ui = {
     privacy: "Privacy",
     terms: "Voorwaarden",
     madeIn: "Gemaakt in België",
+    enterpriseNumber: "Ondernemingsnr.",
+    vat: "Btw",
     otherLanguage: "Français",
     otherLanguageShort: "FR",
     // Plans
@@ -90,6 +92,8 @@ export const ui = {
     privacy: "Confidentialité",
     terms: "Conditions",
     madeIn: "Fait en Belgique",
+    enterpriseNumber: "N° d'entreprise",
+    vat: "TVA",
     otherLanguage: "Nederlands",
     otherLanguageShort: "NL",
     mostChosen: "Le plus choisi",
