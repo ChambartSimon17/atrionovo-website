@@ -41,6 +41,9 @@ const faq = {
 
 const copy = {
   nl: {
+    "tryLabel": "Hoor het meteen voor jouw zaak:",
+    "tryPlaceholder": "Naam van je zaak",
+    "tryButton": "Probeer live",
     "description": "AtrioNovo neemt elke oproep op met een AI-receptionist, boekt meteen in je agenda en regelt online boeken, je team, afrekenen en facturen. Voor restaurants en massagesalons in België.",
     "eyebrow": "AI-receptionist die 24/7 opneemt",
     "h1a": "Je telefoon neemt op.",
@@ -87,6 +90,9 @@ const copy = {
     "mBtn": "Bekijk voor salons"
   },
   fr: {
+    "tryLabel": "Écoutez-la tout de suite pour votre établissement :",
+    "tryPlaceholder": "Nom de votre établissement",
+    "tryButton": "Essayer",
     "description": "AtrioNovo répond à chaque appel avec une réceptionniste IA, réserve directement dans votre agenda et gère la réservation en ligne, votre équipe, l'encaissement et les factures. Pour les restaurants et salons de massage en Belgique.",
     "eyebrow": "Une réceptionniste IA qui répond 24h/24",
     "h1a": "Votre téléphone répond.",
@@ -150,6 +156,15 @@ const c = { ...copy[lang], faq: faq[lang], faqTitle: lang === "fr" ? "Questions 
         <p class="lead">
           {c.lead}
         </p>
+
+        <form class="try" action={path("tryIt", lang)}>
+          <label for="try-q">{c.tryLabel}</label>
+          <div class="try-field">
+            <Icon name="search" size={20} />
+            <input id="try-q" name="q" placeholder={c.tryPlaceholder} autocomplete="off" />
+            <button class="btn" type="submit">{c.tryButton}</button>
+          </div>
+        </form>
 
         <div class="doors">
           <a class="door restaurant" href={restaurantsPath}>
@@ -276,6 +291,49 @@ const c = { ...copy[lang], faq: faq[lang], faqTitle: lang === "fr" ? "Questions 
     font-size: clamp(38px, 4.5vw, 56px);
     line-height: 1.02;
     margin: 18px 0;
+  }
+
+  .try {
+    margin-top: 26px;
+    max-width: 560px;
+  }
+
+  .try label {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .try-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 2px solid var(--primary-border);
+    border-radius: 999px;
+    padding: 6px 6px 6px 18px;
+    color: var(--muted);
+    box-shadow: 0 10px 30px rgba(31, 95, 85, 0.1);
+  }
+
+  .try-field:focus-within {
+    border-color: var(--primary);
+  }
+
+  .try-field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    font: 16px var(--sans);
+    color: var(--text);
+    background: none;
+  }
+
+  .try-field .btn {
+    padding: 12px 18px;
+    white-space: nowrap;
   }
 
   .doors {
@@ -503,6 +561,11 @@ const c = { ...copy[lang], faq: faq[lang], faqTitle: lang === "fr" ? "Questions 
   }
 
   @media (max-width: 600px) {
+    .try-field .btn {
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
     .doors {
       grid-template-columns: 1fr;
     }

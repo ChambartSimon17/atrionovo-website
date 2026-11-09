@@ -19,6 +19,7 @@ const routes = {
   massage: { nl: "/massage", fr: "/fr/massage" },
   pricing: { nl: "/prijzen", fr: "/fr/tarifs" },
   demo: { nl: "/demo", fr: "/fr/demo" },
+  tryIt: { nl: "/probeer", fr: "/fr/essayer" },
   privacy: { nl: "/privacy", fr: "/fr/confidentialite" },
   terms: { nl: "/voorwaarden", fr: "/fr/conditions" },
 };
@@ -38,6 +39,7 @@ export const ui = {
     aiReceptionist: "AI-receptionist",
     teamAndTill: "Team en kassa",
     requestDemo: "Demo aanvragen",
+    tryLive: "Probeer live",
     menu: "Menu",
     tagline: "De AI-receptionist en boekingsapp voor Belgische zaken.",
     product: "Product",
@@ -77,6 +79,7 @@ export const ui = {
     aiReceptionist: "Réceptionniste IA",
     teamAndTill: "Équipe et caisse",
     requestDemo: "Demander une démo",
+    tryLive: "Essayer en direct",
     menu: "Menu",
     tagline: "La réceptionniste IA et l'application de réservation pour les entreprises belges.",
     product: "Produit",

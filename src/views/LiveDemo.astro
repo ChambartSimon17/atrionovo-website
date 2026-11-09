@@ -1,0 +1,1383 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../site.js";
+import { path } from "../i18n.js";
+
+// ======================================================
+// Live demo
+// ======================================================
+//
+// "Hear it answer for your own business", in one card:
+//
+//   search   find the business (Google, via the backend)
+//   build    profile + website -> the assistant
+//   ready    check the business, set up the assistant
+//   phone    the number to call
+//   call     the conversation, live
+//   ended    summary, confirmation text, start for real
+//
+// All steps are in the page; the script shows one at a
+// time. Text from Google, the website or the call is only
+// ever set as text, never as HTML.
+// ======================================================
+
+const { lang = "nl" } = Astro.props;
+
+const copy = {
+  nl: {
+    title: "Probeer het live",
+    description: "Zoek je zaak, wij bouwen je eigen AI-receptionist en die belt je meteen op. Gratis, in twee minuten.",
+    searchTitle: "Hoor AtrioNovo opnemen voor jouw zaak",
+    searchSub: "Zoek je zaak. We bouwen je eigen assistent en die belt je meteen op. Gratis, in twee minuten.",
+    searchPlaceholder: "Naam van je zaak",
+    build: "Bouw mijn assistent",
+    noResults: "Geen zaak gevonden. Probeer met de gemeente erbij.",
+    google: "Gegevens van Google",
+    buildingTitle: "Je assistent wordt gebouwd",
+    buildingSub: "Meestal binnen een minuut. We lezen ook je website.",
+    stepProfile: "Bedrijfsprofiel ophalen",
+    stepWebsite: "Website lezen",
+    stepCompose: "Assistent samenstellen",
+    openNow: "Nu open",
+    closedNow: "Nu gesloten",
+    daysKnown: "{n} dagen bekend",
+    pagesRead: "{n} pagina's gelezen",
+    readyTitle: "Je assistent is klaar",
+    readySub: "Kijk je gegevens na en stel je assistent in.",
+    openingHours: "Openingsuren",
+    knows: "Wat de assistent weet over je zaak",
+    readOnWebsite: "Gelezen op je website",
+    noWebsite: "Geen website gevonden: de assistent werkt met je Google-profiel.",
+    settings: "Jouw assistent",
+    kind: "Type zaak",
+    kinds: { restaurant: "Restaurant", salon: "Salon of wellness", other: "Andere zaak" },
+    assistantName: "Naam",
+    voice: "Stem",
+    voices: { warm: "Sarah · warm", calm: "George · rustig" },
+    language: "Taal",
+    languages: { nl: "Nederlands", fr: "Frans", en: "Engels" },
+    callMe: "Laat me bellen",
+    phoneTitle: "Op welk nummer mogen we bellen?",
+    phoneSub: "{name} belt binnen enkele seconden. Neem op, speel een klant en maak een {booking}. Er wordt niets echt geboekt.",
+    bookingWord: { restaurant: "reservatie", salon: "afspraak", other: "afspraak" },
+    phonePlaceholder: "470 12 34 56",
+    callNow: "Bel me nu",
+    consent: "Je krijgt één oproep en een bevestiging per sms op dit nummer. We gebruiken het voor niets anders.",
+    callTitle: "Je assistent belt je",
+    callSubRinging: "Neem op en volg mee. Het gesprek verschijnt hier live.",
+    callSubLive: "Zet je telefoon op luidspreker en lees mee.",
+    status: { queued: "Bellen…", ringing: "Gaat over", "in-progress": "In gesprek", forwarding: "In gesprek", ended: "Afgelopen" },
+    tryAsking: "Probeer te vragen",
+    suggestions: {
+      restaurant: ["Reserveer een tafel voor vier, zaterdag om acht uur.", "Vraag of er een terras is.", "Vraag tot hoe laat de keuken open is."],
+      salon: ["Boek een massage voor morgenmiddag.", "Vraag naar de openingsuren in het weekend.", "Vraag of je een cadeaubon kan kopen."],
+      other: ["Maak een afspraak voor volgende week.", "Vraag naar de openingsuren.", "Vraag waar je kan parkeren."],
+    },
+    you: "Jij",
+    bookingTitle: { restaurant: "Reservatie", salon: "Afspraak", other: "Afspraak" },
+    fields: { name: "Naam", date: "Datum", time: "Uur", partySize: "Personen", service: "Behandeling", notes: "Notities" },
+    endedTitle: "Het gesprek is afgelopen.",
+    smsSent: "Kijk je sms: zo krijgen je klanten de bevestiging.",
+    noAnswer: "Je nam niet op. Probeer het opnieuw.",
+    summary: "Samenvatting",
+    startTitle: "Start met AtrioNovo voor {name}",
+    yourName: "Je naam",
+    emailPlaceholder: "naam@jouwzaak.be",
+    start: "14 dagen gratis proberen",
+    startNote: "We nemen binnen één werkdag contact op en zetten alles samen met je op.",
+    thanks: "Bedankt! We nemen binnen één werkdag contact met je op.",
+    talkFirst: "Liever eerst praten met Simon",
+    again: "Opnieuw bellen",
+    adjust: "Instellingen aanpassen",
+    readConversation: "Lees het gesprek",
+    otherBusiness: "Andere zaak",
+    back: "Terug",
+    errors: {
+      generic: "Er ging iets mis. Probeer het opnieuw.",
+      unavailable: "De live demo is even niet beschikbaar. Vraag een demo aan, dan bellen we je zelf.",
+      TOO_MANY_REQUESTS: "Je hebt de demo vandaag al een paar keer gebruikt. Probeer morgen opnieuw of vraag een demo aan.",
+      DEMO_DAILY_LIMIT: "De demo is vandaag erg druk. Probeer morgen opnieuw of vraag een demo aan.",
+      DEMO_PHONE_INVALID: "Gebruik een Belgisch, Nederlands, Luxemburgs of Frans nummer.",
+      DEMO_NOT_FOUND: "Deze demo is verlopen. Begin opnieuw.",
+      DEMO_CALL_FAILED: "De oproep kon niet starten. Probeer het opnieuw.",
+      VALIDATION_ERROR: "Kijk je gegevens na.",
+    },
+  },
+  fr: {
+    title: "Essayez en direct",
+    description: "Cherchez votre établissement, nous créons votre réceptionniste IA et elle vous appelle aussitôt. Gratuit, en deux minutes.",
+    searchTitle: "Écoutez AtrioNovo répondre pour votre établissement",
+    searchSub: "Cherchez votre établissement. Nous créons votre assistante et elle vous appelle aussitôt. Gratuit, en deux minutes.",
+    searchPlaceholder: "Nom de votre établissement",
+    build: "Créer mon assistante",
+    noResults: "Aucun établissement trouvé. Essayez en ajoutant la commune.",
+    google: "Données de Google",
+    buildingTitle: "Création de votre assistante",
+    buildingSub: "Généralement en moins d'une minute. Nous lisons aussi votre site web.",
+    stepProfile: "Récupération du profil",
+    stepWebsite: "Lecture du site web",
+    stepCompose: "Composition de l'assistante",
+    openNow: "Ouvert",
+    closedNow: "Fermé",
+    daysKnown: "{n} jours connus",
+    pagesRead: "{n} pages lues",
+    readyTitle: "Votre assistante est prête",
+    readySub: "Vérifiez vos informations et configurez votre assistante.",
+    openingHours: "Horaires",
+    knows: "Ce que l'assistante sait de votre établissement",
+    readOnWebsite: "Lu sur votre site",
+    noWebsite: "Aucun site trouvé : l'assistante utilise votre profil Google.",
+    settings: "Votre assistante",
+    kind: "Type d'établissement",
+    kinds: { restaurant: "Restaurant", salon: "Salon ou bien-être", other: "Autre" },
+    assistantName: "Nom",
+    voice: "Voix",
+    voices: { warm: "Sarah · chaleureuse", calm: "George · posé" },
+    language: "Langue",
+    languages: { nl: "Néerlandais", fr: "Français", en: "Anglais" },
+    callMe: "Appelez-moi",
+    phoneTitle: "À quel numéro pouvons-nous appeler ?",
+    phoneSub: "{name} appelle dans quelques secondes. Décrochez, jouez un client et faites {booking}. Rien n'est réservé pour de vrai.",
+    bookingWord: { restaurant: "une réservation", salon: "un rendez-vous", other: "un rendez-vous" },
+    phonePlaceholder: "470 12 34 56",
+    callNow: "Appelez-moi maintenant",
+    consent: "Vous recevez un appel et une confirmation par SMS sur ce numéro. Nous ne l'utilisons pour rien d'autre.",
+    callTitle: "Votre assistante vous appelle",
+    callSubRinging: "Décrochez et suivez. La conversation s'affiche ici en direct.",
+    callSubLive: "Mettez votre téléphone sur haut-parleur et suivez.",
+    status: { queued: "Appel…", ringing: "Ça sonne", "in-progress": "En ligne", forwarding: "En ligne", ended: "Terminé" },
+    tryAsking: "Essayez de demander",
+    suggestions: {
+      restaurant: ["Réservez une table pour quatre samedi à vingt heures.", "Demandez s'il y a une terrasse.", "Demandez jusqu'à quelle heure la cuisine est ouverte."],
+      salon: ["Réservez un massage pour demain après-midi.", "Demandez les horaires du week-end.", "Demandez si vous pouvez acheter un bon cadeau."],
+      other: ["Prenez rendez-vous pour la semaine prochaine.", "Demandez les horaires.", "Demandez où vous pouvez vous garer."],
+    },
+    you: "Vous",
+    bookingTitle: { restaurant: "Réservation", salon: "Rendez-vous", other: "Rendez-vous" },
+    fields: { name: "Nom", date: "Date", time: "Heure", partySize: "Personnes", service: "Soin", notes: "Notes" },
+    endedTitle: "L'appel est terminé.",
+    smsSent: "Regardez vos SMS : c'est la confirmation que vos clients reçoivent.",
+    noAnswer: "Vous n'avez pas décroché. Réessayez.",
+    summary: "Résumé",
+    startTitle: "Démarrer AtrioNovo pour {name}",
+    yourName: "Votre nom",
+    emailPlaceholder: "nom@votreetablissement.be",
+    start: "Essai gratuit de 14 jours",
+    startNote: "Nous vous contactons dans un délai d'un jour ouvrable et configurons tout avec vous.",
+    thanks: "Merci ! Nous vous contactons dans un délai d'un jour ouvrable.",
+    talkFirst: "Parler d'abord avec Simon",
+    again: "Rappeler",
+    adjust: "Modifier les réglages",
+    readConversation: "Lire la conversation",
+    otherBusiness: "Autre établissement",
+    back: "Retour",
+    errors: {
+      generic: "Une erreur s'est produite. Réessayez.",
+      unavailable: "La démo en direct n'est pas disponible pour le moment. Demandez une démo, nous vous appellerons.",
+      TOO_MANY_REQUESTS: "Vous avez déjà utilisé la démo plusieurs fois aujourd'hui. Réessayez demain ou demandez une démo.",
+      DEMO_DAILY_LIMIT: "La démo est très demandée aujourd'hui. Réessayez demain ou demandez une démo.",
+      DEMO_PHONE_INVALID: "Utilisez un numéro belge, néerlandais, luxembourgeois ou français.",
+      DEMO_NOT_FOUND: "Cette démo a expiré. Recommencez.",
+      DEMO_CALL_FAILED: "L'appel n'a pas pu démarrer. Réessayez.",
+      VALIDATION_ERROR: "Vérifiez vos informations.",
+    },
+  },
+}[lang];
+
+const demoHref = path("demo", lang);
+---
+
+<Base lang={lang} page="tryIt" title={copy.title} description={copy.description}>
+  <section class="live">
+    <div class="wrap">
+      <div class="panel" id="live-demo" data-api={site.apiUrl} data-lang={lang} data-copy={JSON.stringify(copy)}>
+        <div class="bar"><span id="progress"></span></div>
+
+        <!-- 1. Search -->
+        <div class="step" data-step="search">
+          <h1 class="serif">{copy.searchTitle}</h1>
+          <p class="sub">{copy.searchSub}</p>
+          <div class="search">
+            <Icon name="search" size={20} />
+            <input id="query" type="search" autocomplete="off" placeholder={copy.searchPlaceholder} aria-label={copy.searchPlaceholder} />
+          </div>
+          <ul class="results" id="results" role="listbox"></ul>
+          <p class="empty" id="no-results" hidden>{copy.noResults}</p>
+          <button class="btn wide" id="build" type="button" disabled>{copy.build} <Icon name="arrow" size={18} /></button>
+          <p class="google">{copy.google}</p>
+        </div>
+
+        <!-- 2. Build -->
+        <div class="step" data-step="build" hidden>
+          <h2 class="serif" id="build-title">{copy.buildingTitle}</h2>
+          <p class="sub">{copy.buildingSub}</p>
+          <ol class="checks">
+            <li data-check="profile"><span class="dot"></span><div><b>{copy.stepProfile}</b><div class="chips" id="profile-chips"></div></div></li>
+            <li data-check="website"><span class="dot"></span><div><b>{copy.stepWebsite}</b><div class="chips" id="website-chips"></div></div></li>
+            <li data-check="compose"><span class="dot"></span><div><b>{copy.stepCompose}</b></div></li>
+          </ol>
+        </div>
+
+        <!-- 3. Ready -->
+        <div class="step" data-step="ready" hidden>
+          <button class="back" type="button" data-go="search"><Icon name="back" size={18} /> {copy.otherBusiness}</button>
+          <h2 class="serif">{copy.readyTitle}</h2>
+          <p class="sub">{copy.readySub}</p>
+
+          <div class="business">
+            <h3 id="biz-name"></h3>
+            <p class="muted" id="biz-address"></p>
+            <div class="chips" id="biz-chips"></div>
+            <div class="photos" id="biz-photos"></div>
+            <p class="line" id="biz-phone"></p>
+            <details id="biz-hours-box">
+              <summary>{copy.openingHours}</summary>
+              <ul id="biz-hours"></ul>
+            </details>
+          </div>
+
+          <details class="knows">
+            <summary>{copy.knows}</summary>
+            <p class="muted" id="knows-type"></p>
+            <p class="label">{copy.readOnWebsite}</p>
+            <ul id="knows-pages"></ul>
+            <p class="excerpt" id="knows-excerpt"></p>
+          </details>
+
+          <div class="settings">
+            <p class="label">{copy.settings}</p>
+            <div class="grid">
+              <label>{copy.kind}
+                <select id="set-kind">
+                  {Object.entries(copy.kinds).map(([value, label]) => <option value={value}>{label}</option>)}
+                </select>
+              </label>
+              <label>{copy.assistantName}
+                <input id="set-name" maxlength="30" />
+              </label>
+              <label>{copy.voice}
+                <select id="set-voice">
+                  {Object.entries(copy.voices).map(([value, label]) => <option value={value}>{label}</option>)}
+                </select>
+              </label>
+              <label>{copy.language}
+                <select id="set-language">
+                  {Object.entries(copy.languages).map(([value, label]) => <option value={value}>{label}</option>)}
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn wide" type="button" data-go="phone"><Icon name="phone" size={18} /> {copy.callMe}</button>
+        </div>
+
+        <!-- 4. Phone -->
+        <div class="step" data-step="phone" hidden>
+          <button class="back" type="button" data-go="ready"><Icon name="back" size={18} /> {copy.back}</button>
+          <h2 class="serif">{copy.phoneTitle}</h2>
+          <p class="sub" id="phone-sub"></p>
+          <form id="phone-form" class="phone">
+            <select id="country" aria-label="Country">
+              <option value="BE">BE +32</option>
+              <option value="NL">NL +31</option>
+              <option value="LU">LU +352</option>
+              <option value="FR">FR +33</option>
+            </select>
+            <input id="phone" type="tel" autocomplete="tel" placeholder={copy.phonePlaceholder} required />
+          </form>
+          <button class="btn wide" type="submit" form="phone-form" id="call-now"><Icon name="phone" size={18} /> {copy.callNow}</button>
+          <p class="small">{copy.consent}</p>
+        </div>
+
+        <!-- 5. Call -->
+        <div class="step" data-step="call" hidden>
+          <h2 class="serif">{copy.callTitle}</h2>
+          <p class="sub" id="call-sub">{copy.callSubRinging}</p>
+          <div class="callbox">
+            <div class="call-head">
+              <span class="avatar" id="call-avatar"></span>
+              <div><b id="call-name"></b><small id="call-business"></small></div>
+              <span class="status" id="call-status"></span>
+            </div>
+            <div class="tips" id="tips">
+              <p class="label">{copy.tryAsking}</p>
+              <ul id="tip-list"></ul>
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- 6. Ended -->
+        <div class="step" data-step="ended" hidden>
+          <h2 class="serif">{copy.endedTitle}</h2>
+          <p class="note" id="ended-note"></p>
+          <div class="summary" id="summary-box" hidden>
+            <p class="label">{copy.summary}</p>
+            <p id="summary"></p>
+          </div>
+
+          <div class="start">
+            <h3 id="start-title"></h3>
+            <form id="lead-form">
+              <input id="lead-name" autocomplete="name" placeholder={copy.yourName} />
+              <input id="lead-email" type="email" autocomplete="email" placeholder={copy.emailPlaceholder} required />
+              <button class="btn wide" type="submit">{copy.start}</button>
+            </form>
+            <p class="small" id="lead-status">{copy.startNote}</p>
+            <a class="btn ghost wide" href={demoHref}>{copy.talkFirst}</a>
+            <div class="more">
+              <button type="button" class="link" id="again"><Icon name="phone" size={16} /> {copy.again}</button>
+              <button type="button" class="link" data-go="ready">{copy.adjust}</button>
+            </div>
+            <details class="transcript">
+              <summary>{copy.readConversation}</summary>
+              <div class="messages" id="final-messages"></div>
+            </details>
+          </div>
+        </div>
+
+        <p class="error" id="error" role="alert" hidden></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Message = { from: "ai" | "caller"; text: string };
+
+  const root = document.getElementById("live-demo") as HTMLElement;
+  const api = `${root.dataset.api}/public/live-demo`;
+  const lang = root.dataset.lang ?? "nl";
+  const t = JSON.parse(root.dataset.copy ?? "{}");
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const fill = (text: string, values: Record<string, string | number>) =>
+    text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+
+  function el(tag: string, className?: string, text?: string) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  const ORDER = ["search", "build", "ready", "phone", "call", "ended"];
+  let session: any = null;
+  let selected: { placeId: string; name: string } | null = null;
+  let googleToken = crypto.randomUUID();
+  let polling = 0;
+
+  function show(step: string) {
+    document.querySelectorAll<HTMLElement>("[data-step]").forEach((node) => {
+      node.hidden = node.dataset.step !== step;
+    });
+    $("progress").style.width = `${((ORDER.indexOf(step) + 1) / ORDER.length) * 100}%`;
+    hideError();
+
+    // Keep the top of the card in view, below the sticky header.
+    const top = root.getBoundingClientRect().top + window.scrollY - 96;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+  }
+
+  function showError(code?: string) {
+    const box = $("error");
+    box.textContent = t.errors[code ?? "generic"] ?? t.errors.generic;
+    box.hidden = false;
+  }
+
+  function hideError() {
+    $("error").hidden = true;
+  }
+
+  async function request(method: string, url: string, body?: unknown) {
+    const response = await fetch(`${api}${url}`, {
+      method,
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw Object.assign(new Error(data.message), { code: data.code });
+    }
+
+    return data;
+  }
+
+  // ---------- 1. Search ----------
+
+  const query = $<HTMLInputElement>("query");
+  const results = $("results");
+  let searchTimer = 0;
+
+  function renderResults(list: { placeId: string; name: string; address: string }[]) {
+    results.replaceChildren();
+    $("no-results").hidden = list.length > 0 || query.value.trim().length < 2;
+
+    for (const item of list) {
+      const li = el("li");
+      li.setAttribute("role", "option");
+      li.tabIndex = 0;
+      li.append(el("b", "", item.name), el("span", "", item.address));
+
+      const choose = () => {
+        selected = item;
+        query.value = item.name;
+        results.querySelectorAll("li").forEach((node) => node.classList.toggle("on", node === li));
+        ($("build") as HTMLButtonElement).disabled = false;
+      };
+
+      li.addEventListener("click", choose);
+      li.addEventListener("keydown", (event) => event.key === "Enter" && choose());
+      results.append(li);
+    }
+  }
+
+  query.addEventListener("input", () => {
+    selected = null;
+    ($("build") as HTMLButtonElement).disabled = true;
+    clearTimeout(searchTimer);
+
+    const value = query.value.trim();
+
+    if (value.length < 2) {
+      renderResults([]);
+      return;
+    }
+
+    searchTimer = window.setTimeout(async () => {
+      try {
+        const data = await request("GET", `/search?q=${encodeURIComponent(value)}&lang=${lang}&token=${googleToken}`);
+        if (query.value.trim() === value) renderResults(data.results);
+      } catch (error: any) {
+        showError(error.code);
+      }
+    }, 250);
+  });
+
+  // ---------- 2. Build ----------
+
+  function check(name: string, state: "busy" | "done") {
+    const item = root.querySelector(`[data-check="${name}"]`) as HTMLElement;
+    item.dataset.state = state;
+  }
+
+  function chip(text: string, className = "") {
+    return el("span", `chip ${className}`.trim(), text);
+  }
+
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  $("build").addEventListener("click", async () => {
+    if (!selected) return;
+
+    $("build-title").textContent = `${t.buildingTitle} · ${selected.name}`;
+    $("profile-chips").replaceChildren();
+    $("website-chips").replaceChildren();
+    ["profile", "website", "compose"].forEach((name) => delete (root.querySelector(`[data-check="${name}"]`) as HTMLElement).dataset.state);
+    show("build");
+    check("profile", "busy");
+
+    try {
+      const created = request("POST", "/sessions", { placeId: selected.placeId, language: lang, sessionToken: googleToken });
+      await wait(700);
+      check("website", "busy");
+      session = await created;
+      googleToken = crypto.randomUUID();
+    } catch (error: any) {
+      show("search");
+      showError(error.code);
+      return;
+    }
+
+    const { place, knowledge } = session;
+    const profileChips = $("profile-chips");
+    if (place.rating) profileChips.append(chip(`★ ${place.rating.toLocaleString(lang)} (${place.ratingCount})`, "star"));
+    if (place.openNow !== null) profileChips.append(chip(place.openNow ? t.openNow : t.closedNow));
+    if (place.openingHours.length) profileChips.append(chip(fill(t.daysKnown, { n: place.openingHours.length })));
+    check("profile", "done");
+
+    await wait(600);
+    $("website-chips").append(chip(fill(t.pagesRead, { n: knowledge.pages.length })));
+    check("website", "done");
+    check("compose", "busy");
+    await wait(900);
+    check("compose", "done");
+    await wait(400);
+
+    renderReady();
+    show("ready");
+  });
+
+  // ---------- 3. Ready ----------
+
+  function renderReady() {
+    const { place, knowledge, settings } = session;
+
+    $("biz-name").textContent = place.name;
+    $("biz-address").textContent = place.address;
+
+    const chips = $("biz-chips");
+    chips.replaceChildren();
+    if (place.rating) chips.append(chip(`★ ${place.rating.toLocaleString(lang)} (${place.ratingCount})`, "star"));
+    if (place.openNow !== null) chips.append(chip(place.openNow ? t.openNow : t.closedNow));
+
+    const photos = $("biz-photos");
+    photos.replaceChildren(
+      ...place.photos.map((src: string) => {
+        const img = el("img") as HTMLImageElement;
+        img.src = src;
+        img.alt = "";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        return img;
+      })
+    );
+    photos.hidden = place.photos.length === 0;
+
+    $("biz-phone").textContent = place.phone ? `☎ ${place.phone}` : "";
+    $("biz-hours").replaceChildren(...place.openingHours.map((line: string) => el("li", "", line)));
+    $("biz-hours-box").hidden = place.openingHours.length === 0;
+
+    $("knows-type").textContent = [knowledge.typeLabel, place.website].filter(Boolean).join(" · ");
+    $("knows-pages").replaceChildren(
+      ...(knowledge.pages.length
+        ? knowledge.pages.map((page: { url: string; title: string }) => el("li", "", page.title || page.url))
+        : [el("li", "", t.noWebsite)])
+    );
+    $("knows-excerpt").textContent = knowledge.excerpt ? `“${knowledge.excerpt}…”` : "";
+
+    ($("set-kind") as HTMLSelectElement).value = settings.kind;
+    ($("set-name") as HTMLInputElement).value = settings.assistantName;
+    ($("set-voice") as HTMLSelectElement).value = settings.voice;
+    ($("set-language") as HTMLSelectElement).value = settings.language;
+  }
+
+  async function saveSettings() {
+    const name = ($("set-name") as HTMLInputElement).value.trim();
+
+    try {
+      session = await request("PATCH", `/sessions/${session.id}`, {
+        kind: ($("set-kind") as HTMLSelectElement).value,
+        voice: ($("set-voice") as HTMLSelectElement).value,
+        language: ($("set-language") as HTMLSelectElement).value,
+        ...(name ? { assistantName: name } : {}),
+      });
+    } catch (error: any) {
+      showError(error.code);
+    }
+  }
+
+  ["set-kind", "set-voice", "set-language", "set-name"].forEach((id) =>
+    $(id).addEventListener("change", saveSettings)
+  );
+
+  // ---------- Navigation ----------
+
+  root.querySelectorAll<HTMLElement>("[data-go]").forEach((button) =>
+    button.addEventListener("click", async () => {
+      const step = button.dataset.go!;
+
+      if (step === "search") {
+        session = null;
+        selected = null;
+        query.value = "";
+        renderResults([]);
+        ($("build") as HTMLButtonElement).disabled = true;
+      }
+
+      if (step === "phone") {
+        await saveSettings();
+        $("phone-sub").textContent = fill(t.phoneSub, {
+          name: session.settings.assistantName,
+          booking: t.bookingWord[session.settings.kind],
+        });
+      }
+
+      if (step === "ready") renderReady();
+
+      show(step);
+      if (step === "phone") $("phone").focus();
+      if (step === "search") query.focus();
+    })
+  );
+
+  // ---------- 4. Phone ----------
+
+  async function startCall() {
+    const button = $("call-now") as HTMLButtonElement;
+    button.disabled = true;
+
+    try {
+      session = await request("POST", `/sessions/${session.id}/call`, {
+        phone: ($("phone") as HTMLInputElement).value,
+        country: ($("country") as HTMLSelectElement).value,
+      });
+      startCallScreen();
+    } catch (error: any) {
+      show("phone");
+      showError(error.code);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  $("phone-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    startCall();
+  });
+
+  // ---------- 5. Call ----------
+
+  function renderMessages(container: HTMLElement, messages: Message[]) {
+    container.replaceChildren(
+      ...messages.map((message) => {
+        const bubble = el("div", `bubble ${message.from}`);
+        bubble.append(
+          el("small", "", message.from === "ai" ? `${session.settings.assistantName} · ${session.place.name}` : t.you),
+          el("p", "", message.text)
+        );
+        return bubble;
+      })
+    );
+  }
+
+  function bookingCard(booking: any) {
+    const card = el("div", "booking");
+    card.append(el("b", "", t.bookingTitle[session.settings.kind]));
+    const list = el("dl");
+
+    for (const key of ["name", "date", "time", "partySize", "service", "notes"]) {
+      if (!booking[key]) continue;
+
+      let value = String(booking[key]);
+      if (key === "date") {
+        value = new Date(`${booking.date}T12:00:00`).toLocaleDateString(lang === "fr" ? "fr-BE" : "nl-BE", { weekday: "long", day: "numeric", month: "long" });
+      }
+
+      list.append(el("dt", "", t.fields[key]), el("dd", "", value));
+    }
+
+    card.append(list);
+    return card;
+  }
+
+  function elapsed(from: string | null) {
+    if (!from) return "";
+    const seconds = Math.max(0, Math.floor((Date.now() - new Date(from).getTime()) / 1000));
+    return ` · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  }
+
+  function renderCall() {
+    const call = session.call;
+    const live = call.status === "in-progress" || call.status === "forwarding";
+
+    $("call-status").textContent = `${t.status[call.status] ?? ""}${live ? elapsed(call.startedAt) : ""}`;
+    $("call-status").dataset.live = String(live);
+    $("call-sub").textContent = live ? t.callSubLive : t.callSubRinging;
+    $("tips").hidden = call.messages.length > 1;
+
+    const messages = $("messages");
+    const atBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 40;
+    renderMessages(messages, call.messages);
+    if (call.booking) messages.append(bookingCard(call.booking));
+    if (atBottom) messages.scrollTop = messages.scrollHeight;
+  }
+
+  function startCallScreen() {
+    $("call-avatar").textContent = session.settings.assistantName[0];
+    $("call-name").textContent = session.settings.assistantName;
+    $("call-business").textContent = session.place.name;
+    $("tip-list").replaceChildren(...t.suggestions[session.settings.kind].map((tip: string) => el("li", "", tip)));
+    renderCall();
+    show("call");
+
+    clearInterval(polling);
+    polling = window.setInterval(async () => {
+      try {
+        session = await request("GET", `/sessions/${session.id}`);
+      } catch (error: any) {
+        clearInterval(polling);
+        showError(error.code);
+        return;
+      }
+
+      renderCall();
+
+      if (session.call.status === "ended" || session.call.status === "failed") {
+        clearInterval(polling);
+        await wait(session.call.summary ? 1500 : 3500);
+        session = await request("GET", `/sessions/${session.id}`).catch(() => session);
+        showEnded();
+      }
+    }, 1000);
+  }
+
+  // ---------- 6. Ended ----------
+
+  function showEnded() {
+    const call = session.call;
+    const answered = Boolean(call.startedAt) || call.messages.length > 1;
+
+    $("ended-note").textContent = !answered ? t.noAnswer : call.smsSent ? t.smsSent : "";
+    $("ended-note").hidden = !$("ended-note").textContent;
+    $("summary").textContent = call.summary ?? "";
+    $("summary-box").hidden = !call.summary;
+    $("start-title").textContent = fill(t.startTitle, { name: session.place.name });
+    renderMessages($("final-messages"), call.messages);
+    (root.querySelector(".transcript") as HTMLElement).hidden = call.messages.length === 0;
+    show("ended");
+  }
+
+  $("again").addEventListener("click", () => {
+    show("phone");
+    $("phone").focus();
+  });
+
+  $("lead-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = $("lead-status");
+
+    try {
+      await request("POST", `/sessions/${session.id}/lead`, {
+        name: ($("lead-name") as HTMLInputElement).value,
+        email: ($("lead-email") as HTMLInputElement).value,
+      });
+      ($("lead-form") as HTMLFormElement).hidden = true;
+      status.textContent = t.thanks;
+      status.classList.add("ok");
+    } catch (error: any) {
+      showError(error.code);
+    }
+  });
+
+  // ---------- Start ----------
+
+  (async () => {
+    try {
+      const { available } = await request("GET", "/status");
+
+      if (!available) {
+        query.disabled = true;
+        showError("unavailable");
+        return;
+      }
+    } catch {
+      showError("unavailable");
+      return;
+    }
+
+    const preset = new URLSearchParams(location.search).get("q");
+
+    if (preset) {
+      query.value = preset;
+      query.dispatchEvent(new Event("input"));
+    }
+
+    query.focus();
+  })();
+</script>
+
+<style is:global>
+  .live {
+    padding: 48px 0 96px;
+    background: radial-gradient(ellipse at 70% 80%, rgba(143, 185, 168, 0.35), transparent 60%), var(--bg);
+  }
+
+  #live-demo {
+    max-width: 580px;
+    margin: 0 auto;
+    background: var(--dark);
+    color: #eaf1ee;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 30px 80px rgba(22, 33, 30, 0.25);
+  }
+
+  #live-demo .bar {
+    height: 4px;
+    background: #2a3a35;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  #live-demo .bar span {
+    display: block;
+    height: 100%;
+    width: 16%;
+    background: var(--sage);
+    border-radius: 999px;
+    transition: width 0.4s;
+  }
+
+  #live-demo h1,
+  #live-demo h2 {
+    font-size: clamp(26px, 4.4vw, 34px);
+    line-height: 1.15;
+    margin: 0 0 10px;
+  }
+
+  #live-demo .sub {
+    color: var(--dark-muted);
+    font-size: 16px;
+    margin: 0 0 22px;
+  }
+
+  #live-demo .muted {
+    color: var(--dark-muted);
+  }
+
+  #live-demo .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin: 0 0 10px;
+  }
+
+  #live-demo .wide {
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  #live-demo .btn {
+    background: var(--sage);
+    color: var(--dark);
+    padding: 16px 22px;
+    font-size: 16px;
+  }
+
+  #live-demo .btn:hover {
+    background: #a5cabb;
+  }
+
+  #live-demo .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  #live-demo .btn.ghost {
+    background: transparent;
+    color: #eaf1ee;
+    border: 1px solid #34453f;
+  }
+
+  #live-demo .back,
+  #live-demo .link {
+    background: none;
+    border: 0;
+    color: var(--dark-muted);
+    font: 500 14px var(--sans);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 18px;
+  }
+
+  #live-demo .back:hover,
+  #live-demo .link:hover {
+    color: #fff;
+  }
+
+  /* Search */
+
+  #live-demo .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #22302c;
+    border: 2px solid #34453f;
+    border-radius: 16px;
+    padding: 0 16px;
+    color: var(--dark-muted);
+  }
+
+  #live-demo .search:focus-within {
+    border-color: var(--sage);
+  }
+
+  #live-demo .search input {
+    flex: 1;
+    background: none;
+    border: 0;
+    outline: 0;
+    color: #fff;
+    font: 17px var(--sans);
+    padding: 16px 0;
+    min-width: 0;
+  }
+
+  #live-demo .results {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #live-demo .results li {
+    border: 1px solid #34453f;
+    border-radius: 14px;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #live-demo .results li:hover,
+  #live-demo .results li:focus,
+  #live-demo .results li.on {
+    border-color: var(--sage);
+    background: #1d2b27;
+    outline: 0;
+  }
+
+  #live-demo .results span {
+    color: var(--dark-muted);
+    font-size: 14px;
+  }
+
+  #live-demo .empty {
+    color: var(--dark-muted);
+    font-size: 14px;
+  }
+
+  #live-demo .google {
+    font-size: 12px;
+    color: #6f837c;
+    text-align: center;
+    margin: 14px 0 0;
+  }
+
+  /* Build */
+
+  #live-demo .checks {
+    list-style: none;
+    padding: 6px 18px;
+    margin: 0;
+    border: 1px solid #2c3b37;
+    border-radius: 20px;
+  }
+
+  #live-demo .checks li {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #2c3b37;
+    opacity: 0.45;
+    transition: opacity 0.3s;
+  }
+
+  #live-demo .checks li:last-child {
+    border-bottom: 0;
+  }
+
+  #live-demo .checks li[data-state] {
+    opacity: 1;
+  }
+
+  #live-demo .dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #34453f;
+    flex: none;
+    position: relative;
+  }
+
+  #live-demo [data-state="busy"] .dot {
+    border-color: var(--sage) transparent var(--sage) var(--sage);
+    animation: spin 0.8s linear infinite;
+  }
+
+  #live-demo [data-state="done"] .dot {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+
+  #live-demo [data-state="done"] .dot::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--dark);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  #live-demo .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  #live-demo .chip {
+    font-size: 13px;
+    border: 1px solid #34453f;
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: #d7e3de;
+  }
+
+  #live-demo .chip.star {
+    color: #f0c978;
+  }
+
+  /* Ready */
+
+  #live-demo .business {
+    border: 1px solid #2c3b37;
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  #live-demo .business h3 {
+    font-size: 21px;
+    margin: 0 0 4px;
+  }
+
+  #live-demo .business > p {
+    margin: 0;
+  }
+
+  #live-demo .photos {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 14px 0 6px;
+  }
+
+  #live-demo .photos img {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex: none;
+  }
+
+  #live-demo .line {
+    margin: 10px 0 0 !important;
+  }
+
+  #live-demo details {
+    margin-top: 10px;
+  }
+
+  #live-demo summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  #live-demo details ul {
+    padding-left: 18px;
+    color: var(--dark-muted);
+    font-size: 14px;
+    margin: 8px 0 0;
+  }
+
+  #live-demo .knows {
+    border-bottom: 1px solid #2c3b37;
+    padding: 16px 0;
+    margin: 6px 0 0;
+  }
+
+  #live-demo .knows .label {
+    margin-top: 12px;
+  }
+
+  #live-demo .excerpt {
+    font-size: 13.5px;
+    color: var(--dark-muted);
+    font-style: italic;
+  }
+
+  #live-demo .settings {
+    border: 1px solid #2c3b37;
+    border-radius: 20px;
+    padding: 18px;
+    margin-top: 16px;
+  }
+
+  #live-demo .settings .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  #live-demo .settings label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--dark-muted);
+  }
+
+  #live-demo select,
+  #live-demo input:not(#query) {
+    background: #22302c;
+    color: #fff;
+    border: 1px solid #34453f;
+    border-radius: 12px;
+    padding: 12px;
+    font: 15px var(--sans);
+    min-width: 0;
+  }
+
+  #live-demo select:focus,
+  #live-demo input:not(#query):focus {
+    outline: 2px solid var(--sage);
+    outline-offset: -1px;
+  }
+
+  /* Phone */
+
+  #live-demo .phone {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+  }
+
+  #live-demo .phone input {
+    font-size: 18px !important;
+  }
+
+  #live-demo .small {
+    font-size: 13px;
+    color: var(--dark-muted);
+    margin: 12px 0 0;
+  }
+
+  #live-demo .small.ok {
+    color: var(--sage);
+    font-weight: 600;
+  }
+
+  /* Call */
+
+  #live-demo .callbox {
+    border-radius: 24px;
+    padding: 18px;
+    background: linear-gradient(180deg, #22302c, #2b4a42);
+  }
+
+  #live-demo .call-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  #live-demo .call-head small {
+    display: block;
+    color: var(--dark-muted);
+  }
+
+  #live-demo .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    flex: none;
+    box-shadow: 0 0 0 6px rgba(143, 185, 168, 0.18);
+  }
+
+  #live-demo .status {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 14px;
+    color: var(--dark-muted);
+  }
+
+  #live-demo .status[data-live="true"] {
+    color: var(--sage);
+  }
+
+  #live-demo .tips ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #live-demo .tips li {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  #live-demo .messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 440px;
+    overflow-y: auto;
+  }
+
+  #live-demo .bubble {
+    max-width: 85%;
+    border-radius: 18px;
+    padding: 10px 14px;
+  }
+
+  #live-demo .bubble small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  #live-demo .bubble p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+
+  #live-demo .bubble.ai {
+    background: #f6f4ef;
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+  }
+
+  #live-demo .bubble.ai small {
+    color: var(--primary);
+  }
+
+  #live-demo .bubble.caller {
+    align-self: flex-end;
+    background: var(--sage);
+    color: var(--dark);
+    border-bottom-right-radius: 4px;
+  }
+
+  #live-demo .booking {
+    border: 1px solid var(--sage);
+    background: rgba(143, 185, 168, 0.12);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+
+  #live-demo .booking dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 16px;
+    margin: 8px 0 0;
+  }
+
+  #live-demo .booking dt {
+    color: var(--dark-muted);
+  }
+
+  #live-demo .booking dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Ended */
+
+  #live-demo .note {
+    color: var(--sage);
+    margin: 0 0 16px;
+  }
+
+  #live-demo .summary {
+    border: 1px solid #2c3b37;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  #live-demo .summary p:last-child {
+    margin: 0;
+  }
+
+  #live-demo .start {
+    border: 1px solid #2c3b37;
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  #live-demo .start h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+  }
+
+  #live-demo .start form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #live-demo .start form .wide {
+    margin-top: 4px;
+  }
+
+  #live-demo .more {
+    display: flex;
+    gap: 22px;
+    margin-top: 18px;
+    border-top: 1px solid #2c3b37;
+    padding-top: 16px;
+  }
+
+  #live-demo .more .link {
+    margin: 0;
+  }
+
+  #live-demo .transcript .messages {
+    margin-top: 12px;
+  }
+
+  #live-demo .error {
+    margin: 16px 0 0;
+    background: rgba(240, 120, 110, 0.12);
+    color: #f3b0a8;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+  }
+
+  @media (max-width: 600px) {
+    .live {
+      padding: 16px 0 64px;
+    }
+
+    #live-demo {
+      padding: 22px 18px;
+      border-radius: 24px;
+    }
+
+    #live-demo .settings .grid {
+      grid-template-columns: 1fr;
+    }
+
+    #live-demo .phone {
+      grid-template-columns: 104px 1fr;
+    }
+  }
+</style>

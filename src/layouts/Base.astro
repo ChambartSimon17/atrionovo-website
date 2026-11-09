@@ -99,6 +99,7 @@ const sectorHome = sector === "restaurant" ? restaurantsPath : sector === "massa
 
         <div class="actions">
           <a class="lang" href={path(page, other)} hreflang={other} lang={other} title={t.otherLanguage}>{t.otherLanguageShort}</a>
+          <a class="btn ghost" href={path("tryIt", lang)}>{t.tryLive}</a>
           <a class="btn" href={demoHref}>{t.requestDemo}</a>
         </div>
 
@@ -107,6 +108,7 @@ const sectorHome = sector === "restaurant" ? restaurantsPath : sector === "massa
           <div class="sheet">
             {links.map((link) => <a href={link.href}>{link.label}</a>)}
             <a href={path(page, other)} hreflang={other} lang={other}>{t.otherLanguage}</a>
+            <a href={path("tryIt", lang)}>{t.tryLive}</a>
             <a class="btn" href={demoHref}>{t.requestDemo}</a>
           </div>
         </details>
@@ -215,6 +217,10 @@ const sectorHome = sector === "restaurant" ? restaurantsPath : sector === "massa
 
   .actions .btn {
     padding: 11px 18px;
+  }
+
+  .actions .btn.ghost {
+    background: transparent;
   }
 
   .lang {

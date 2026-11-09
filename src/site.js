@@ -5,12 +5,13 @@
 // demoPhone: the number of the demo receptionist. Leave
 // it empty to hide "Bel onze demo" everywhere.
 //
-// apiUrl: the AtrioNovo backend that mails demo requests.
+// apiUrl: the AtrioNovo backend (demo requests, live demo).
+// PUBLIC_API_URL points it elsewhere, e.g. a local backend.
 // ======================================================
 
 export const site = {
   demoPhone: "",
-  apiUrl: "https://atrionovo-receptionist-backend.onrender.com",
+  apiUrl: import.meta.env.PUBLIC_API_URL ?? "https://atrionovo-receptionist-backend.onrender.com",
   email: "simon@atrionovo.com",
 };
 

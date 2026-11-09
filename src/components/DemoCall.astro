@@ -31,8 +31,9 @@ const phoneHref = site.demoPhone ? `tel:${site.demoPhone.replace(/\s/g, "")}` : 
         )}
       </div>
       <div class="buttons">
-        {phoneHref && <a class="btn light" href={phoneHref}><Icon name="phone" size={18} /> {t.callTheDemo}</a>}
-        <a class:list={["btn", phoneHref ? "outline" : "light"]} href={demoHref}>{t.requestDemo} <Icon name="arrow" size={18} /></a>
+        <a class="btn light" href={path("tryIt", lang)}><Icon name="phone" size={18} /> {t.tryLive}</a>
+        {phoneHref && <a class="btn outline" href={phoneHref}>{t.callTheDemo}</a>}
+        <a class="btn outline" href={demoHref}>{t.requestDemo} <Icon name="arrow" size={18} /></a>
       </div>
     </div>
   </div>
