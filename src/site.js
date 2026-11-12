@@ -31,49 +31,53 @@ export const company = {
 // text of each plan is in planText, per language.
 export const plans = [
   { id: "start", name: "Start", price: 79, minutes: 200 },
-  { id: "pro", name: "Pro", price: 149, minutes: 600, featured: true },
-  { id: "groei", name: "Groei", price: 249, minutes: 1500 },
+  { id: "pro", name: "Pro", price: 149, minutes: 450, featured: true },
+  { id: "groei", name: "Groei", price: 249, minutes: 900 },
 ];
 
+// Every plan has the whole app; the plans differ in call
+// minutes, SMS confirmations, a French-first receptionist
+// and support. A booking by phone takes about three
+// minutes, so 200 / 450 / 900 minutes is about 60 / 135 /
+// 270 bookings.
 export const planText = {
   nl: {
     start: {
       pitch: "Je telefoon altijd beantwoord, je agenda op orde.",
       common: [
-        "AI-receptionist, 200 belminuten",
-        "Agenda en online boeken",
+        "AI-receptionist, 200 belminuten (±60 telefonische boekingen)",
+        "100 sms-bevestigingen inbegrepen",
+        "Agenda, online boeken en klantenkaarten",
         "App voor iPhone en iPad",
-        "Meldingen bij elke nieuwe boeking",
-      ],
-    },
-    pro: {
-      pitch: "Alles om je zaak van de receptie tot de kassa te runnen.",
-      common: [
-        "AI-receptionist, 600 belminuten",
-        "Alles uit Start",
-        "Analyse en gespreksverslagen",
       ],
       restaurant: [
         "Tafelplan met live status",
-        "Walk-ins, no-shows en vaste gasten",
         "Afrekenen, kastickets en facturen",
       ],
       massage: [
         "Rooster, afwezigheden en prikklok",
         "Afrekenen met QR-code, terminal of cash",
-        "Kastickets en facturen met btw",
       ],
       general: [
         "Tafelplan of rooster en prikklok",
         "Afrekenen, kastickets en facturen",
       ],
     },
-    groei: {
-      pitch: "Voor drukke zaken en zaken met meerdere vestigingen.",
+    pro: {
+      pitch: "Voor de meeste zaken: genoeg minuten voor een volle week.",
       common: [
-        "AI-receptionist, 1.500 belminuten",
+        "AI-receptionist, 450 belminuten (±135 telefonische boekingen)",
+        "200 sms-bevestigingen inbegrepen",
+        "Alles uit Start",
+        "Receptionist die in het Frans opneemt, als je wil",
+      ],
+    },
+    groei: {
+      pitch: "Voor drukke zaken met veel telefoontjes.",
+      common: [
+        "AI-receptionist, 900 belminuten (±270 telefonische boekingen)",
+        "300 sms-bevestigingen inbegrepen",
         "Alles uit Pro",
-        "Meerdere vestigingen",
         "Voorrang bij support",
       ],
     },
@@ -82,40 +86,39 @@ export const planText = {
     start: {
       pitch: "Votre téléphone toujours décroché, votre agenda en ordre.",
       common: [
-        "Réceptionniste IA, 200 minutes d'appel",
-        "Agenda et réservation en ligne",
+        "Réceptionniste IA, 200 minutes d'appel (±60 réservations par téléphone)",
+        "100 confirmations par SMS incluses",
+        "Agenda, réservation en ligne et fiches clients",
         "Application pour iPhone et iPad",
-        "Notification à chaque nouvelle réservation",
-      ],
-    },
-    pro: {
-      pitch: "Tout pour gérer votre établissement, de l'accueil à la caisse.",
-      common: [
-        "Réceptionniste IA, 600 minutes d'appel",
-        "Tout ce qui est dans Start",
-        "Analyses et résumés d'appels",
       ],
       restaurant: [
         "Plan de salle en temps réel",
-        "Walk-ins, no-shows et clients fidèles",
         "Encaissement, tickets de caisse et factures",
       ],
       massage: [
         "Horaires, absences et pointeuse",
         "Paiement par QR code, terminal ou espèces",
-        "Tickets de caisse et factures avec TVA",
       ],
       general: [
         "Plan de salle ou horaires et pointeuse",
         "Encaissement, tickets de caisse et factures",
       ],
     },
-    groei: {
-      pitch: "Pour les établissements très fréquentés ou à plusieurs adresses.",
+    pro: {
+      pitch: "Pour la plupart des établissements : assez de minutes pour une semaine chargée.",
       common: [
-        "Réceptionniste IA, 1 500 minutes d'appel",
+        "Réceptionniste IA, 450 minutes d'appel (±135 réservations par téléphone)",
+        "200 confirmations par SMS incluses",
+        "Tout ce qui est dans Start",
+        "Réceptionniste qui décroche en français, si vous le souhaitez",
+      ],
+    },
+    groei: {
+      pitch: "Pour les établissements qui reçoivent beaucoup d'appels.",
+      common: [
+        "Réceptionniste IA, 900 minutes d'appel (±270 réservations par téléphone)",
+        "300 confirmations par SMS incluses",
         "Tout ce qui est dans Pro",
-        "Plusieurs établissements",
         "Support prioritaire",
       ],
     },
@@ -126,13 +129,13 @@ export const pricingNotes = {
   nl: [
     "14 dagen gratis proberen, zonder opstartkosten",
     "Maandelijks opzegbaar, jaarlijks betalen geeft 2 maanden gratis",
-    "Extra belminuten: € 0,20 per minuut boven je pakket",
+    "Extra belminuten: € 0,25 per minuut, extra sms'en: € 0,12 per sms",
     "Betaalkosten van Stripe betaal je rechtstreeks aan Stripe, zonder commissie van ons",
   ],
   fr: [
     "Essai gratuit de 14 jours, sans frais de mise en route",
     "Résiliable chaque mois, 2 mois offerts en paiement annuel",
-    "Minutes supplémentaires : 0,20 € par minute au-delà de votre formule",
+    "Minutes supplémentaires : 0,25 € par minute, SMS supplémentaires : 0,12 € par SMS",
     "Les frais Stripe sont payés directement à Stripe, sans commission de notre part",
   ],
 };
