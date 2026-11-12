@@ -128,13 +128,13 @@ export const planText = {
 export const pricingNotes = {
   nl: [
     "14 dagen gratis proberen, zonder opstartkosten",
-    "Maandelijks opzegbaar, jaarlijks betalen geeft 2 maanden gratis",
+    "Maandelijks opzegbaar, 1 maand gratis als je het jaar vooraf betaalt",
     "Extra belminuten: € 0,25 per minuut, extra sms'en: € 0,12 per sms",
     "Betaalkosten van Stripe betaal je rechtstreeks aan Stripe, zonder commissie van ons",
   ],
   fr: [
     "Essai gratuit de 14 jours, sans frais de mise en route",
-    "Résiliable chaque mois, 2 mois offerts en paiement annuel",
+    "Résiliable chaque mois, 1 mois offert si vous payez l'année à l'avance",
     "Minutes supplémentaires : 0,25 € par minute, SMS supplémentaires : 0,12 € par SMS",
     "Les frais Stripe sont payés directement à Stripe, sans commission de notre part",
   ],
