@@ -60,6 +60,22 @@ const { kind = "phone", class: className } = Astro.props;
     border-radius: 34px;
     padding: 8px;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.22);
+    container-type: inline-size;
+  }
+
+  /* The phone shrinks with the page, so shrink what is on
+     it too, like a screenshot, instead of squeezing the
+     text into a narrower screen. */
+  @container (max-width: 190px) {
+    .phone .screen { zoom: 0.85; }
+  }
+
+  @container (max-width: 160px) {
+    .phone .screen { zoom: 0.7; }
+  }
+
+  @container (max-width: 130px) {
+    .phone .screen { zoom: 0.58; }
   }
 
   .phone .screen {
