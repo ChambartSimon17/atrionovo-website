@@ -124,6 +124,7 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
 
         <div class="actions">
           <a class="lang" href={path(page, other)} hreflang={other} lang={other} title={t.otherLanguage}>{t.otherLanguageShort}</a>
+          <a class="login" href={site.appUrl}>{t.login}</a>
           <a class="btn ghost" href={path("tryIt", lang)}>{t.tryLive}</a>
           <a class="btn" href={demoHref}>{t.requestDemo}</a>
         </div>
@@ -134,6 +135,7 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
             {links.map((link) => <a href={link.href}>{link.label}</a>)}
             <a href={path(page, other)} hreflang={other} lang={other}>{t.otherLanguage}</a>
             <a href={path("tryIt", lang)}>{t.tryLive}</a>
+            <a href={site.appUrl}>{t.login}</a>
             <a class="btn" href={demoHref}>{t.requestDemo}</a>
           </div>
         </details>
@@ -259,6 +261,16 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 6px 10px;
+  }
+
+  .login {
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .login:hover {
+    text-decoration: underline;
   }
 
   .lang:hover {

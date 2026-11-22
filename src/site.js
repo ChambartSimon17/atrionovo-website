@@ -13,6 +13,8 @@ export const site = {
   demoPhone: "",
   apiUrl: import.meta.env.PUBLIC_API_URL ?? "https://atrionovo-receptionist-backend.onrender.com",
   email: "simon@atrionovo.com",
+  // The app in the browser, behind "Inloggen".
+  appUrl: import.meta.env.PUBLIC_APP_URL ?? "https://app.atrionovo.com",
 };
 
 // Who runs the site and the app: a sole proprietorship
