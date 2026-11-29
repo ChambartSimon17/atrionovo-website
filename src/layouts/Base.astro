@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
+import Analytics from "../components/Analytics.astro";
 import { company, site } from "../site.js";
 import { languages, path, ui } from "../i18n.js";
 
@@ -177,6 +178,7 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
           <b>{t.legal}</b>
           <a href={path("privacy", lang)}>{t.privacy}</a>
           <a href={path("terms", lang)}>{t.terms}</a>
+          {site.gaId && <a href="#" data-cookie-settings>{t.cookies}</a>}
         </div>
       </div>
       <div class="wrap copy">
@@ -184,6 +186,8 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
         <span>{t.enterpriseNumber} {company.enterpriseNumber} · {t.vat} {company.vatNumber} · {t.madeIn}</span>
       </div>
     </footer>
+
+    <Analytics lang={lang} />
   </body>
 </html>
 

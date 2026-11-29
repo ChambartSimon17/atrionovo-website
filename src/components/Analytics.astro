@@ -1,0 +1,164 @@
+---
+import { site } from "../site.js";
+
+// ======================================================
+// Google Analytics, only after consent
+// ======================================================
+//
+// Belgian and EU law ask for consent before analytics
+// cookies. So nothing of Google loads until the visitor
+// clicks "Akkoord" in the banner; the choice is kept in
+// localStorage ("atrionovo-consent": "yes" or "no").
+// A "Cookies" link in the footer (data-cookie-settings)
+// opens the banner again to change it.
+//
+// Without site.gaId the banner and the tag stay away.
+// ======================================================
+
+const { lang = "nl" } = Astro.props;
+const id = site.gaId;
+
+const text = {
+  nl: {
+    body: "We gebruiken Google Analytics om te zien hoe bezoekers de site gebruiken. Mag dat?",
+    more: "Meer info",
+    accept: "Akkoord",
+    decline: "Liever niet",
+  },
+  fr: {
+    body: "Nous utilisons Google Analytics pour voir comment les visiteurs utilisent le site. D'accord ?",
+    more: "En savoir plus",
+    accept: "Accepter",
+    decline: "Non merci",
+  },
+}[lang];
+const privacyHref = lang === "fr" ? "/fr/confidentialite" : "/privacy";
+---
+
+{id && (
+  <>
+    <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+      <p>
+        {text.body} <a href={privacyHref}>{text.more}</a>
+      </p>
+      <div class="buttons">
+        <button type="button" class="btn ghost" data-consent="no">{text.decline}</button>
+        <button type="button" class="btn" data-consent="yes">{text.accept}</button>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ id }}>
+      (function () {
+        var KEY = "atrionovo-consent";
+        var banner = document.getElementById("consent");
+        var loaded = false;
+
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag("js", new Date());
+          gtag("config", id, { anonymize_ip: true });
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+          document.head.appendChild(s);
+        }
+
+        function choose(value) {
+          try { localStorage.setItem(KEY, value); } catch (e) {}
+          banner.hidden = true;
+          if (value === "yes") {
+            load();
+          } else if (loaded) {
+            // Consent withdrawn: clear Google's cookies and
+            // reload, so the tag is gone.
+            document.cookie.split(";").forEach(function (c) {
+              var name = c.split("=")[0].trim();
+              if (name === "_ga" || name.indexOf("_ga_") === 0) {
+                var host = location.hostname.replace(/^www\./, "");
+                document.cookie = name + "=; Max-Age=0; path=/; domain=." + host;
+                document.cookie = name + "=; Max-Age=0; path=/";
+              }
+            });
+            location.reload();
+          }
+        }
+
+        var stored = null;
+        try { stored = localStorage.getItem(KEY); } catch (e) {}
+        if (stored === "yes") load();
+        else if (stored !== "no") banner.hidden = false;
+
+        banner.addEventListener("click", function (e) {
+          var value = e.target.getAttribute && e.target.getAttribute("data-consent");
+          if (value) choose(value);
+        });
+        document.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("[data-cookie-settings]")) {
+            e.preventDefault();
+            banner.hidden = false;
+          }
+        });
+      })();
+    </script>
+  </>
+)}
+
+<style>
+  .consent {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .buttons .btn {
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .buttons .btn.ghost {
+    background: transparent;
+  }
+
+  @media (max-width: 600px) {
+    .consent {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .buttons .btn {
+      flex: 1;
+    }
+  }
+</style>

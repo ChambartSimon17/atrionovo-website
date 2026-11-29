@@ -15,6 +15,10 @@ export const site = {
   email: "simon@atrionovo.com",
   // The app in the browser, behind "Inloggen".
   appUrl: import.meta.env.PUBLIC_APP_URL ?? "https://app.atrionovo.com",
+  // Google Analytics 4 measurement ID ("G-..."). Empty:
+  // no analytics and no cookie banner. It only loads after
+  // the visitor agrees (components/Analytics.astro).
+  gaId: import.meta.env.PUBLIC_GA_ID ?? "G-QTFYM1Q99D",
 };
 
 // Who runs the site and the app: a sole proprietorship
