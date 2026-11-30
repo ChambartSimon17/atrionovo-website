@@ -15,10 +15,10 @@ export const site = {
   email: "simon@atrionovo.com",
   // The app in the browser, behind "Inloggen".
   appUrl: import.meta.env.PUBLIC_APP_URL ?? "https://app.atrionovo.com",
-  // Google Analytics 4 measurement ID ("G-..."). Empty:
-  // no analytics and no cookie banner. It only loads after
-  // the visitor agrees (components/Analytics.astro).
-  gaId: import.meta.env.PUBLIC_GA_ID ?? "G-QTFYM1Q99D",
+  // Cloudflare Web Analytics token (from the JS snippet in
+  // the Cloudflare dashboard). Cookieless, so no banner.
+  // Empty: no analytics (components/Analytics.astro).
+  cfBeacon: import.meta.env.PUBLIC_CF_BEACON ?? "516c1eba60824b27a509f9a4bd6a1e50",
 };
 
 // Who runs the site and the app: a sole proprietorship

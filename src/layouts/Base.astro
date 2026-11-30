@@ -178,7 +178,6 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
           <b>{t.legal}</b>
           <a href={path("privacy", lang)}>{t.privacy}</a>
           <a href={path("terms", lang)}>{t.terms}</a>
-          {site.gaId && <a href="#" data-cookie-settings>{t.cookies}</a>}
         </div>
       </div>
       <div class="wrap copy">
@@ -187,7 +186,7 @@ const sectorHome =sector === "restaurant" ? restaurantsPath : sector === "massag
       </div>
     </footer>
 
-    <Analytics lang={lang} />
+    <Analytics />
   </body>
 </html>
 
