@@ -43,15 +43,15 @@ export const plans = [
 
 // Every plan has the whole app; the plans differ in call
 // minutes, SMS confirmations, a French-first receptionist
-// and support. A booking by phone takes about three
-// minutes, so 200 / 450 / 900 minutes is about 60 / 135 /
-// 270 bookings.
+// and support. A booking by phone takes about two
+// minutes, so 200 / 450 / 900 minutes is about 100 / 225 /
+// 450 bookings.
 export const planText = {
   nl: {
     start: {
       pitch: "Je telefoon altijd beantwoord, je agenda op orde.",
       common: [
-        "AI-receptionist, 200 belminuten (±60 telefonische boekingen)",
+        "AI-receptionist, 200 belminuten (±100 telefonische boekingen)",
         "100 sms-bevestigingen inbegrepen",
         "Agenda, online boeken en klantenkaarten",
         "App voor iPhone en iPad",
@@ -72,7 +72,7 @@ export const planText = {
     pro: {
       pitch: "Voor de meeste zaken: genoeg minuten voor een volle week.",
       common: [
-        "AI-receptionist, 450 belminuten (±135 telefonische boekingen)",
+        "AI-receptionist, 450 belminuten (±225 telefonische boekingen)",
         "200 sms-bevestigingen inbegrepen",
         "Alles uit Start",
         "Receptionist die in het Frans opneemt, als je wil",
@@ -81,7 +81,7 @@ export const planText = {
     groei: {
       pitch: "Voor drukke zaken met veel telefoontjes.",
       common: [
-        "AI-receptionist, 900 belminuten (±270 telefonische boekingen)",
+        "AI-receptionist, 900 belminuten (±450 telefonische boekingen)",
         "300 sms-bevestigingen inbegrepen",
         "Alles uit Pro",
         "Voorrang bij support",
@@ -92,7 +92,7 @@ export const planText = {
     start: {
       pitch: "Votre téléphone toujours décroché, votre agenda en ordre.",
       common: [
-        "Réceptionniste IA, 200 minutes d'appel (±60 réservations par téléphone)",
+        "Réceptionniste IA, 200 minutes d'appel (±100 réservations par téléphone)",
         "100 confirmations par SMS incluses",
         "Agenda, réservation en ligne et fiches clients",
         "Application pour iPhone et iPad",
@@ -113,7 +113,7 @@ export const planText = {
     pro: {
       pitch: "Pour la plupart des établissements : assez de minutes pour une semaine chargée.",
       common: [
-        "Réceptionniste IA, 450 minutes d'appel (±135 réservations par téléphone)",
+        "Réceptionniste IA, 450 minutes d'appel (±225 réservations par téléphone)",
         "200 confirmations par SMS incluses",
         "Tout ce qui est dans Start",
         "Réceptionniste qui décroche en français, si vous le souhaitez",
@@ -122,7 +122,7 @@ export const planText = {
     groei: {
       pitch: "Pour les établissements qui reçoivent beaucoup d'appels.",
       common: [
-        "Réceptionniste IA, 900 minutes d'appel (±270 réservations par téléphone)",
+        "Réceptionniste IA, 900 minutes d'appel (±450 réservations par téléphone)",
         "300 confirmations par SMS incluses",
         "Tout ce qui est dans Pro",
         "Support prioritaire",
@@ -135,13 +135,13 @@ export const pricingNotes = {
   nl: [
     "14 dagen gratis proberen, zonder opstartkosten",
     "Maandelijks opzegbaar, 1 maand gratis als je het jaar vooraf betaalt",
-    "Extra belminuten: € 0,25 per minuut, extra sms'en: € 0,12 per sms",
+    "Extra belminuten: € 0,25 per minuut, extra sms'en: € 0,15 per sms",
     "Betaalkosten van Stripe betaal je rechtstreeks aan Stripe, zonder commissie van ons",
   ],
   fr: [
     "Essai gratuit de 14 jours, sans frais de mise en route",
     "Résiliable chaque mois, 1 mois offert si vous payez l'année à l'avance",
-    "Minutes supplémentaires : 0,25 € par minute, SMS supplémentaires : 0,12 € par SMS",
+    "Minutes supplémentaires : 0,25 € par minute, SMS supplémentaires : 0,15 € par SMS",
     "Les frais Stripe sont payés directement à Stripe, sans commission de notre part",
   ],
 };
